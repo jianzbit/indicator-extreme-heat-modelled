@@ -45,11 +45,16 @@ def main():
     log_path = work / "run.log"
     start = time.time()
     with log_path.open("wb") as log:
-        proc = subprocess.Popen([sys.executable, str(ROOT / "scripts/global_wbgt.py"),
-                                 "--work", str(work), "--workers", "20"],
+        command = [sys.executable, str(ROOT / "scripts/global_wbgt.py"),
+                   "--work", str(work), "--workers", str(transfer.get("workers", 20))]
+        if transfer.get("fragment_limit"):
+            command += ["--fragment-limit", str(transfer["fragment_limit"])]
+        env = dict(os.environ, WBGT_DEDUP_MEMORY=transfer.get("dedup_memory", "32GB"),
+                   WBGT_DEDUP_THREADS=str(transfer.get("dedup_threads", 16)))
+        proc = subprocess.Popen(command, env=env,
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         while proc.poll() is None:
-            if time.time()-start > 19800:
+            if time.time()-start > transfer.get("max_run_seconds", 19800):
                 os.killpg(proc.pid, signal.SIGTERM)
                 try:
                     proc.wait(timeout=30)

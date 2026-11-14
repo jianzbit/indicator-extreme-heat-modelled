@@ -1,0 +1,14 @@
+test_195_country_outputs_and_null_boundary (test_global_wbgt.GlobalChecks.test_195_country_outputs_and_null_boundary) ... ok
+test_country_overlap_is_not_double_counted (test_global_wbgt.GlobalChecks.test_country_overlap_is_not_double_counted) ... ok
+test_global_id_dedup_and_conflicts (test_global_wbgt.GlobalChecks.test_global_id_dedup_and_conflicts) ... ok
+test_original_geometry_scanner_matches_scalar_pilot (test_global_wbgt.GlobalChecks.test_original_geometry_scanner_matches_scalar_pilot) ... ok
+test_vector_lookup_agrees_with_retained_pilot (test_global_wbgt.GlobalChecks.test_vector_lookup_agrees_with_retained_pilot) ... ok
+test_conflicting_id_aborts (test_heat_overlay.HeatOverlayChecks.test_conflicting_id_aborts) ... ok
+test_real_grid_mask_and_conservation (test_heat_overlay.HeatOverlayChecks.test_real_grid_mask_and_conservation) ... ok
+test_strict_thresholds_and_precedence (test_heat_overlay.HeatOverlayChecks.test_strict_thresholds_and_precedence) ... ok
+test_unknowns_and_return_level_order (test_heat_overlay.HeatOverlayChecks.test_unknowns_and_return_level_order) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.715s
+
+OK

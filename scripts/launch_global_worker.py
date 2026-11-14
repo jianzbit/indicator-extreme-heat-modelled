@@ -20,8 +20,12 @@ REGION = "us-west-2"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launch", action="store_true")
+    parser.add_argument("--plan", choices=["global32", "free-tier-benchmark"], default="global32")
     args = parser.parse_args()
     state = ROOT / "data/infrastructure"
+    small = args.plan == "free-tier-benchmark"
+    if small:
+        state = state / "free-tier-benchmark"
     state.mkdir(parents=True, exist_ok=True)
     receipt_path = state / "launch-receipt.json"
     if receipt_path.exists():
@@ -30,10 +34,13 @@ def main():
             print(json.dumps(receipt, indent=2))
             return
     else:
-        receipt = {"client_token": "wbgt-global-20261114-" + hashlib.sha256(str(time.time_ns()).encode()).hexdigest()[:16],
-                   "region": REGION, "instance_type": "c7i.8xlarge", "max_hours": 6,
-                   "compute_usd_per_hour": 1.428, "max_instance_time_usd": 8.568,
-                   "root_gib": 400, "network_ingress": "none", "worker_credentials": "none"}
+        receipt = {"client_token": "wbgt-20261114-" + hashlib.sha256(str(time.time_ns()).encode()).hexdigest()[:16],
+                   "plan": args.plan, "region": REGION,
+                   "instance_type": "m7i-flex.large" if small else "c7i.8xlarge", "max_hours": 1 if small else 6,
+                   "compute_usd_per_hour": 0.09576 if small else 1.428,
+                   "max_instance_time_usd": 0.09576 if small else 8.568,
+                   "root_gib": 40 if small else 400,
+                   "network_ingress": "none", "worker_credentials": "none"}
         receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     # Package public-source bytes and code, excluding credentials and all infrastructure state.
     archive = state / "task.tar.gz"
@@ -71,7 +78,10 @@ def main():
     def signed(operation, key):
         return s3.generate_presigned_url(operation, Params={"Bucket":bucket,"Key":key}, ExpiresIn=25200)
     transfer = {"progress_put_url": signed("put_object", "output/progress.json"),
-                "result_put_url": signed("put_object", "output/global-output.tar.gz")}
+                "result_put_url": signed("put_object", "output/global-output.tar.gz"),
+                "workers": 1 if small else 20, "fragment_limit": 1 if small else None,
+                "dedup_memory": "2GB" if small else "32GB", "dedup_threads": 2 if small else 16,
+                "max_run_seconds": 2700 if small else 19800}
     task_url = signed("get_object", "input/task.tar.gz")
     transfer_b64 = base64.b64encode(json.dumps(transfer).encode()).decode()
     task_b64 = base64.b64encode(task_url.encode()).decode()
@@ -79,7 +89,7 @@ def main():
     userdata = f'''#!/bin/bash
 set -eu
 umask 077
-shutdown -h +360
+shutdown -h +{60 if small else 360}
 trap 'shutdown -h now' EXIT
 mkdir -p /opt/wbgt
 dnf install -y python3.12 python3.12-pip >/opt/wbgt/install.log 2>&1
@@ -104,18 +114,19 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
         receipt["security_group_id"] = sg
         receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     ami = session.client("ssm").get_parameter(Name="/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64")["Parameter"]["Value"]
-    params = {"ImageId":ami,"InstanceType":"c7i.8xlarge","MinCount":1,"MaxCount":1,
+    params = {"ImageId":ami,"InstanceType":receipt["instance_type"],"MinCount":1,"MaxCount":1,
               "ClientToken":receipt["client_token"],"UserData":userdata,
               "InstanceInitiatedShutdownBehavior":"terminate",
               "MetadataOptions":{"HttpEndpoint":"disabled"},
               "NetworkInterfaces":[{"DeviceIndex":0,"SubnetId":subnet["SubnetId"],
                                     "Groups":[receipt["security_group_id"]],"AssociatePublicIpAddress":True}],
-              "BlockDeviceMappings":[{"DeviceName":"/dev/xvda","Ebs":{"VolumeSize":400,"VolumeType":"gp3",
-                                      "Throughput":250,"Iops":6000,"Encrypted":True,"DeleteOnTermination":True}}],
+              "BlockDeviceMappings":[{"DeviceName":"/dev/xvda","Ebs":{"VolumeSize":receipt["root_gib"],"VolumeType":"gp3",
+                                      "Throughput":125 if small else 250,"Iops":3000 if small else 6000,
+                                      "Encrypted":True,"DeleteOnTermination":True}}],
               "TagSpecifications":[{"ResourceType":"instance","Tags":[
-                  {"Key":"Name","Value":"wbgt-global-20261114"},
+                  {"Key":"Name","Value":"wbgt-"+args.plan+"-20261114"},
                   {"Key":"Indicator","Value":"p-1057ea4f934b286c7612"},
-                  {"Key":"MaxRuntimeHours","Value":"6"}]}]}
+                  {"Key":"MaxRuntimeHours","Value":str(receipt["max_hours"])}]}]}
     result = ec2.run_instances(**params)["Instances"][0]
     receipt.update(instance_id=result["InstanceId"],ami=ami,launched_at=result["LaunchTime"].isoformat(),
                    subnet_id=subnet["SubnetId"],progress_key="output/progress.json",

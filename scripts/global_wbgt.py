@@ -268,7 +268,7 @@ def aggregate_bucket(work, bucket, ambiguous_country, signature):
     con.execute("SET memory_limit=?", [os.environ.get("WBGT_DEDUP_MEMORY", "32GB")])
     con.execute("SET temp_directory=?", [str(scratch)])
     con.execute("SET max_temp_directory_size='200GB'")
-    con.execute("SET threads=16")
+    con.execute("SET threads=?", [int(os.environ.get("WBGT_DEDUP_THREADS", "16"))])
     con.execute("SET preserve_insertion_order=false")
     query = """WITH grouped AS (
         SELECT id,min(country) lo_country,max(country) hi_country,
@@ -434,10 +434,21 @@ def main():
                     "elapsed_seconds": time.time()-start}
         save(work / "progress.json", progress)
         print(json.dumps(progress), flush=True)
-    result = publish_tables(work, boundaries, aggregates, sum(f["rows"] for f in files), signature)
     if args.fragment_limit:
-        result["status"] = "partial_fragment_benchmark_only"
+        source_rows = sum(f["rows"] for f in files)
+        unique_ids = sum(a["unique_ids"] for a in aggregates)
+        assert sum(a["raw_rows"] for a in aggregates) == source_rows
+        result = {"status": "partial_fragment_benchmark_only", "run_signature": signature,
+                  "source_rows": source_rows, "unique_ids": unique_ids,
+                  "fragments_processed": len(files), "global_manifest_fragments": len(manifest["files"]),
+                  "duplicate_rows_removed": source_rows-unique_ids,
+                  "conflicting_ids": sum(a["conflicting_ids"] for a in aggregates),
+                  "elapsed_seconds": time.time()-start,
+                  "national_results_available": False,
+                  "limitation": "Purposive fragment benchmark only; no country coverage or global exposure estimate."}
         save(work / "outputs/validation.json", result)
+    else:
+        result = publish_tables(work, boundaries, aggregates, sum(f["rows"] for f in files), signature)
     save(work / "progress.json", {"phase": "completed", "scope": result["status"],
                                   "elapsed_seconds": time.time()-start})
     print(json.dumps(result), flush=True)

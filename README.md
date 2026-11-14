@@ -4,7 +4,7 @@ This private personal development repository contains the independently adopted 
 
 The pilot selected 2,831 building records in a small rectangle; all sampled the same medium-hazard heat cell. The results have no national or global representativeness claim. No global building overlay has been run.
 
-Current global execution status: **awaiting a usable paid compute account**. AWS rejected the 32-vCPU launch because the configured account only permits Free Tier instances. No EC2 worker started. Nine preflight checks passed. See `results/global-launch-status.json` and `results/global-preflight-tests.txt`.
+Current global execution status: **full scan not started**. AWS rejected the original 32-vCPU launch because the account is on the free plan. A free-plan-compatible 2-vCPU/8-GiB one-fragment benchmark is now available; upgrading is one option, not a prerequisite for all compute routes. Nine preflight checks pass. See `docs/COMPUTE_ALTERNATIVES.md` and the original launch receipt in `results/global-launch-status.json`.
 
 - [Indicator Card and ten-step method](docs/INDICATOR_CARD.md)
 - [Global run specification and national output schema](docs/GLOBAL_RUN_SPEC.md)
