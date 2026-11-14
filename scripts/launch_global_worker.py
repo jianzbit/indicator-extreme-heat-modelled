@@ -21,11 +21,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launch", action="store_true")
     parser.add_argument("--plan", choices=["global32", "free-tier-benchmark"], default="global32")
+    parser.add_argument("--attempt", type=int, default=1)
     args = parser.parse_args()
     state = ROOT / "data/infrastructure"
     small = args.plan == "free-tier-benchmark"
     if small:
         state = state / "free-tier-benchmark"
+    if args.attempt != 1:
+        state = state / f"attempt-{args.attempt}"
     state.mkdir(parents=True, exist_ok=True)
     receipt_path = state / "launch-receipt.json"
     if receipt_path.exists():
@@ -92,6 +95,13 @@ umask 077
 shutdown -h +{60 if small else 360}
 trap 'shutdown -h now' EXIT
 mkdir -p /opt/wbgt
+python3 - <<'EARLY'
+import base64,json,urllib.request
+config=json.loads(base64.b64decode('{transfer_b64}'))
+data=json.dumps({{'worker_state':'bootstrapping','os_shutdown_timer_scheduled':True}}).encode()
+request=urllib.request.Request(config['progress_put_url'],data=data,method='PUT')
+with urllib.request.urlopen(request,timeout=30) as response: response.read()
+EARLY
 dnf install -y python3.12 python3.12-pip >/opt/wbgt/install.log 2>&1
 python3.12 - <<'BOOT'
 import base64,urllib.request
@@ -117,7 +127,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
     params = {"ImageId":ami,"InstanceType":receipt["instance_type"],"MinCount":1,"MaxCount":1,
               "ClientToken":receipt["client_token"],"UserData":userdata,
               "InstanceInitiatedShutdownBehavior":"terminate",
-              "MetadataOptions":{"HttpEndpoint":"disabled"},
+              "MetadataOptions":{"HttpEndpoint":"enabled","HttpTokens":"required","HttpPutResponseHopLimit":1},
               "NetworkInterfaces":[{"DeviceIndex":0,"SubnetId":subnet["SubnetId"],
                                     "Groups":[receipt["security_group_id"]],"AssociatePublicIpAddress":True}],
               "BlockDeviceMappings":[{"DeviceName":"/dev/xvda","Ebs":{"VolumeSize":receipt["root_gib"],"VolumeType":"gp3",
