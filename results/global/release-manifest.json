@@ -1,0 +1,79 @@
+{
+  "status": "audited_global_mapped_frame_ready_for_private_review",
+  "audit": {
+    "status": "passed",
+    "scope": "Complete mapped-source accounting and independent cell-class/export audit; physical accuracy not established",
+    "source_fragments": 512,
+    "source_rows": 2533842612,
+    "unique_gers_ids": 2533842612,
+    "assessed_buildings": 2533717520,
+    "unknown_buildings": 125092,
+    "global_class_counts_including_unassigned": {
+      "high": 664879818,
+      "medium": 1053421598,
+      "low": 568841416,
+      "very_low": 246574688,
+      "unknown": 125092
+    },
+    "country_rows": 223,
+    "main_national_rows": 195,
+    "source_cell_rows_checked": 1273990,
+    "missing_roster_boundaries": [
+      "PSE"
+    ],
+    "run_signature": "b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145",
+    "input_code_sha256": "0bf5c07f7cdd1f85fe91e9badd8993b081dcd09ec91754ff3eb49826d64f28b6",
+    "checks": [
+      "512 pinned source fragments accounted",
+      "all 16 identity buckets accounted",
+      "country/class/cell/global counts conserve",
+      "all source-cell classes match original heat bands",
+      "reported shares and missingness bounds recomputed",
+      "195-country roster and null boundary semantics",
+      "export hashes match retained bytes"
+    ]
+  },
+  "archive_uri": "s3://wbgt-global-884776996556-c0120956a1054900/output/global-output.tar.gz",
+  "archive_sha256": "aa3ebaace97d932b322ef896fff0b7d103e80c0573ab0d594ce6535d6186a9bb",
+  "archive_bytes": 208020768,
+  "private_repository": "https://github.com/jianzbit/indicator-extreme-heat-modelled",
+  "branch": "codex/global-wbgt",
+  "files": {
+    "results/global/outputs/countries.csv": {
+      "sha256": "a63e87bcc6e231e36506e6d87444991bebdf5e1e94fab75d4215c1ab4f17f72a",
+      "bytes": 50650
+    },
+    "results/global/outputs/country-hazard-classes.csv": {
+      "sha256": "d13d386589c229e472a088326eea937b60f8e831da07071006254ade98d752d2",
+      "bytes": 174054
+    },
+    "results/global/outputs/countries.json": {
+      "sha256": "5a2b85d44eb5ab346018ad9653b00a207e110e6f5ee35e1937c43b4201c16d60",
+      "bytes": 203624
+    },
+    "results/global/outputs/validation.json": {
+      "sha256": "60a538ce802721efbbd94bd206b348005c91949818d2c56dff68e5957af0ef91",
+      "bytes": 1755
+    },
+    "results/global/outputs/independent-export-audit.json": {
+      "sha256": "2d0cf10ab1eefc94a82b1e5cad60281dbb13e9f98e4858477a376cb21f1cdde9",
+      "bytes": 1157
+    },
+    "results/global/outputs/country-cell-counts.csv.gz": {
+      "sha256": "2848f6c8d3c568c99c131c8f98d7c561b401834771eafddda2837b9836daa97e",
+      "bytes": 6070074
+    },
+    "results/global/pins.json": {
+      "sha256": "c7607653e8e07c44801247c32462abb92e1ba959c4f4e8cc5c2f6b8a5b5d7f57",
+      "bytes": 733
+    },
+    "results/global/fragment-receipts.json": {
+      "sha256": "a525b001f6a0d4f571f783e05e2cb0317f2fbf4f9bc518c49ef35c71e275278a",
+      "bytes": 1360235
+    },
+    "results/global/README.md": {
+      "sha256": "f733751ee597f261736c4aef627aa2d48984ec69ca8cee09d5294b9068947b34",
+      "bytes": 2531
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "Complete mapped-source accounting and independent cell-class/export audit; physical accuracy not established",
+  "source_fragments": 512,
+  "source_rows": 2533842612,
+  "unique_gers_ids": 2533842612,
+  "assessed_buildings": 2533717520,
+  "unknown_buildings": 125092,
+  "global_class_counts_including_unassigned": {
+    "high": 664879818,
+    "medium": 1053421598,
+    "low": 568841416,
+    "very_low": 246574688,
+    "unknown": 125092
+  },
+  "country_rows": 223,
+  "main_national_rows": 195,
+  "source_cell_rows_checked": 1273990,
+  "missing_roster_boundaries": [
+    "PSE"
+  ],
+  "run_signature": "b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145",
+  "input_code_sha256": "0bf5c07f7cdd1f85fe91e9badd8993b081dcd09ec91754ff3eb49826d64f28b6",
+  "checks": [
+    "512 pinned source fragments accounted",
+    "all 16 identity buckets accounted",
+    "country/class/cell/global counts conserve",
+    "all source-cell classes match original heat bands",
+    "reported shares and missingness bounds recomputed",
+    "195-country roster and null boundary semantics",
+    "export hashes match retained bytes"
+  ]
+}

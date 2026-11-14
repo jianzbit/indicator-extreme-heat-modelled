@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "country_assignment_mutually_exclusive": true,
+    "source_row_conservation": true,
+    "unique_id_conservation": true
+  },
+  "country_boundary_count": 219,
+  "duplicate_rows_removed": 0,
+  "geographic_diagnostics": {
+    "__AMBIGUOUS__": 2877,
+    "__UNASSIGNED__": 5291271,
+    "__UNLOCATED__": 0
+  },
+  "global_class_counts_including_unassigned": {
+    "high": 664879818,
+    "low": 568841416,
+    "medium": 1053421598,
+    "unknown": 125092,
+    "very_low": 246574688
+  },
+  "identity_conflicts": 0,
+  "limitations": [
+    "Mapped building records, not a complete physical-stock census.",
+    "Historical climate baseline unresolved: catalog 1980-2009 versus report 1981-2010.",
+    "Exact-zero heat samples conservatively unknown; publisher mask semantics unverified.",
+    "Source-rule point classification differs from ADM2-maximum map.",
+    "Country boundaries and overlaps follow pinned Overture; sovereignty is not adjudicated.",
+    "Engineering consistency is separate from independent physical validation."
+  ],
+  "missing_roster_boundaries": [
+    "PSE"
+  ],
+  "national_roster_count": 195,
+  "output_sha256": {
+    "countries.csv": "a63e87bcc6e231e36506e6d87444991bebdf5e1e94fab75d4215c1ab4f17f72a",
+    "countries.json": "5a2b85d44eb5ab346018ad9653b00a207e110e6f5ee35e1937c43b4201c16d60",
+    "country-cell-counts.csv": "ec2b6b8a27593917b640a0242a9c5fb74f083a0a8ba89beaddbc78d7b9e84e41",
+    "country-hazard-classes.csv": "d13d386589c229e472a088326eea937b60f8e831da07071006254ade98d752d2"
+  },
+  "release": "2026-10-21.0",
+  "run_signature": "b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145",
+  "source_rows": 2533842612,
+  "status": "completed_global_mapped_frame",
+  "unique_gers_ids": 2533842612
+}

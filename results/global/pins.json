@@ -1,0 +1,13 @@
+{
+  "boundaries_sha256": "d79bb89d801fd56930ab59e161292ae3c738078898bc7b9680459a3b8c9971d9",
+  "code_sha256": "0bf5c07f7cdd1f85fe91e9badd8993b081dcd09ec91754ff3eb49826d64f28b6",
+  "fragment_limit": null,
+  "heat_sha256": {
+    "100": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a",
+    "20": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+    "5": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2"
+  },
+  "identity": "global UUID bytes, exact duplicates once, conflicting identity unknown",
+  "manifest_sha256": "25677a571eeafc562ba2a67dce6e3c470c96142b4a2e18444e9a61a55e71ba4d",
+  "point": "original unclipped polygon point_on_surface; wide antimeridian geometry unknown"
+}
