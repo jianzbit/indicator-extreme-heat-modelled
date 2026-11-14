@@ -1,0 +1,7 @@
+duckdb==2.0.0
+numpy==2.5.4
+rasterio==1.5.2
+shapely==2.2.0
+pyarrow==26.0.1
+pycountry==26.2.16
+boto3==1.44.3

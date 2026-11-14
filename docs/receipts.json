@@ -1,0 +1,96 @@
+{
+  "forge": {
+    "proposal": {
+      "id": "pi-1057ea4f934b286c761203194c2c6b8885d08a0feaedf13ff321a1dc66fc3dda",
+      "status": "needs_review",
+      "version": 1,
+      "inserted": true,
+      "kind": "prospective_indicator_intake",
+      "actor": "jian.zheng@building-insights.org",
+      "evidence_id": "81ab92d4f4d5aa970efcebc85ffd6b868d482fe64a5c43822453c43d8623ae83",
+      "evidence_provenance": {
+        "evidenceStatus": "caller_supplied_not_independently_verified",
+        "retrievalMethod": "external_web_text_extraction",
+        "excerptOnly": true,
+        "retrievalLimitations": "Catalog extracted with external web tool. Original GeoTIFFs and linked VITO report downloaded locally and fingerprinted; this excerpt is not their full text. The report states 1981-2010, conflicting with catalog metadata; publisher confirmation pending.",
+        "submittedBy": "jian.zheng@building-insights.org"
+      },
+      "scientific_validation": "not_established"
+    },
+    "proposal_ui": "https://forge.building-insights.org/indicators?indicator_category=prospective",
+    "work_session": "035fa6f0-dfde-4891-ac86-491cc5e4ac8c",
+    "evidence_id": "d00b2461-a46a-4b3f-b5e2-ebe37d6981db",
+    "artifact_ids": [
+      "56edc828-bb9c-40a3-87ca-c30a0259f182",
+      "3fcbb347-c6cf-4b06-ba03-7bc529de0cea"
+    ],
+    "finding_id": "79e6011c-eedb-4152-9fcc-41832611b2db",
+    "completion": {
+      "receipt": {
+        "id": "035fa6f0-dfde-4891-ac86-491cc5e4ac8c",
+        "kind": "work_session",
+        "status": "completed",
+        "created": true,
+        "actor": "jian.zheng@building-insights.org",
+        "record": {
+          "id": "035fa6f0-dfde-4891-ac86-491cc5e4ac8c",
+          "actor": "jian.zheng@building-insights.org",
+          "idempotency_key": "heat-wbgt-overture-proposal-20261114-start",
+          "request_hash": "f9b7c0b35b648908b301ed19246bf5f93cb8fbd5a81658a683c2a8456ea01fac",
+          "project_id": "indicator:6.1.5",
+          "indicator_id": "6.1.5",
+          "objective": "Prepare and register the user's proposed complementary indicator: latest Overture building representative-point counts and shares within World Bank 1980-2009 WBGT return-period hazard zones. Inspect original inputs, preserve existing 6.1.5, and save a needs-review proposal with implementation boundaries; no adoption or production publication.",
+          "harness": "Codex desktop",
+          "inspected_cards": [
+            {
+              "slug": "indicators/process",
+              "updated_at": "2026-11-12T15:25:17.811307Z"
+            },
+            {
+              "slug": "guidelines/methodology",
+              "updated_at": "2026-08-29T15:35:22.523747Z"
+            },
+            {
+              "slug": "indicators/6-1-5-buildings-in-extreme-heat-areas",
+              "updated_at": "2026-11-10T17:51:45.865649Z"
+            }
+          ],
+          "status": "completed",
+          "summary": "Completed the user-requested indicator proposal and bounded feasibility work: saved needs-review prospective indicator, inspected official original heat rasters and latest Overture metadata, created linked private GitHub issue #12, retained complete ten-step card and executable local prototype, and saved a 2,831-ID one-cell Singapore engineering pilot with explicit source conflicts and validation limits. No global result, adoption, new canonical repository or commit is claimed.",
+          "completion": {
+            "outcome": "completed",
+            "summary": "Completed the user-requested indicator proposal and bounded feasibility work: saved needs-review prospective indicator, inspected official original heat rasters and latest Overture metadata, created linked private GitHub issue #12, retained complete ten-step card and executable local prototype, and saved a 2,831-ID one-cell Singapore engineering pilot with explicit source conflicts and validation limits. No global result, adoption, new canonical repository or commit is claimed.",
+            "session_id": "035fa6f0-dfde-4891-ac86-491cc5e4ac8c",
+            "finding_ids": [
+              "79e6011c-eedb-4152-9fcc-41832611b2db"
+            ],
+            "artifact_ids": [
+              "56edc828-bb9c-40a3-87ca-c30a0259f182",
+              "3fcbb347-c6cf-4b06-ba03-7bc529de0cea"
+            ],
+            "idempotency_key": "heat-wbgt-proposal-20261114-finish"
+          },
+          "finish_key": "heat-wbgt-proposal-20261114-finish",
+          "finish_hash": "8da1cefc58a71999fc2130056b9e83c6a47656b699b5c5f4f7d37c2d689dc209",
+          "created_at": "2026-11-14T06:49:10.503Z",
+          "finished_at": "2026-11-14T06:57:31.396Z",
+          "finished_by": "jian.zheng@building-insights.org",
+          "challenge_code": null,
+          "challenge_status": "not_issued"
+        }
+      }
+    }
+  },
+  "github": {
+    "url": "https://github.com/Building-Insights-Together/indicator-6.1.5-extreme-heat/issues/12",
+    "issue_number": 12,
+    "repository": "Building-Insights-Together/indicator-6.1.5-extreme-heat",
+    "state": "open"
+  },
+  "implementation": {
+    "state": "local_uncommitted_prototype",
+    "global_overlay_executed": false,
+    "portfolio_adoption": false,
+    "new_repository_provisioned": false
+  }
+}

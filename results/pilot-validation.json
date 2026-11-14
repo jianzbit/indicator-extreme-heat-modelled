@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "reference": "Independent affine inverse/floor/NumPy indexing and vectorized category rule",
+  "building_ids": 2831,
+  "occupied_heat_cells": 1,
+  "sample_value_disagreements": 0,
+  "category_disagreements": 0,
+  "centroid_category_disagreements": 0,
+  "wbgt_ranges": {
+    "5": [
+      29.468000411987305,
+      29.468000411987305
+    ],
+    "20": [
+      29.850000381469727,
+      29.850000381469727
+    ],
+    "100": [
+      30.128999710083008,
+      30.128999710083008
+    ]
+  },
+  "scope": "Engineering consistency of one purposive AOI only; no physical accuracy or global representativeness claim"
+}

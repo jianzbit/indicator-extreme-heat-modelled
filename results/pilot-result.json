@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "status": "exploratory_source_frame_result",
+    "scope": "Singapore AOI [103.84,1.28,103.86,1.30); Overture 2026-10-21.0; purposive engineering pilot",
+    "input_sha256": "156f3fed1853f0369786057b5b442ee94d3592d354a062d0d498c02f1e4c48c3",
+    "raster_sha256": {
+      "GLB_HS_RP5.tif": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2",
+      "GLB_HS_RP20.tif": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+      "GLB_HS_RP100.tif": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a"
+    },
+    "identified_buildings": 2831,
+    "assessed_buildings": 2831,
+    "unknown_buildings": 0,
+    "identical_id_coordinate_repeats_removed": 0,
+    "class_counts": {
+      "high": 0,
+      "medium": 2831,
+      "low": 0,
+      "very_low": 0,
+      "unknown": 0
+    },
+    "status_counts": {
+      "assessed": 2831
+    },
+    "medium_or_high_count": 2831,
+    "medium_or_high_percent_assessed": 100.0,
+    "high_percent_assessed": 0.0,
+    "coverage_percent_identified": 100.0,
+    "identified_frame_missingness_bounds_percent": [
+      100.0,
+      100.0
+    ],
+    "strict_threshold_counts_among_jointly_assessed": {
+      "rp5_gt25": 2831,
+      "rp5_gt28": 2831,
+      "rp5_gt32": 0,
+      "rp20_gt25": 2831,
+      "rp20_gt28": 2831,
+      "rp20_gt32": 0,
+      "rp100_gt25": 2831,
+      "rp100_gt28": 2831,
+      "rp100_gt32": 0
+    },
+    "limitations": [
+      "No physical accuracy or inventory completeness validation.",
+      "Climate period unresolved: catalog 1980-2009; report 1981-2010.",
+      "Zero samples conservatively unknown; source mask semantics unverified.",
+      "Point-level source-rule adaptation differs from source ADM2-maximum map.",
+      "Missingness bounds cover identified input IDs only; omitted buildings are unbounded.",
+      "Records in one climate cell share model support and are not independent climate observations."
+    ]
+  },
+  "centroid_summary": {
+    "status": "exploratory_source_frame_result",
+    "scope": "Centroid sensitivity on identical Singapore pilot IDs selected by point-on-surface",
+    "input_sha256": "7ad56f005dbb4ff1d228babfb60dc99bc3f2adf5118174865c837f1ff18c53cc",
+    "raster_sha256": {
+      "GLB_HS_RP5.tif": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2",
+      "GLB_HS_RP20.tif": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+      "GLB_HS_RP100.tif": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a"
+    },
+    "identified_buildings": 2831,
+    "assessed_buildings": 2831,
+    "unknown_buildings": 0,
+    "identical_id_coordinate_repeats_removed": 0,
+    "class_counts": {
+      "high": 0,
+      "medium": 2831,
+      "low": 0,
+      "very_low": 0,
+      "unknown": 0
+    },
+    "status_counts": {
+      "assessed": 2831
+    },
+    "medium_or_high_count": 2831,
+    "medium_or_high_percent_assessed": 100.0,
+    "high_percent_assessed": 0.0,
+    "coverage_percent_identified": 100.0,
+    "identified_frame_missingness_bounds_percent": [
+      100.0,
+      100.0
+    ],
+    "strict_threshold_counts_among_jointly_assessed": {
+      "rp5_gt25": 2831,
+      "rp5_gt28": 2831,
+      "rp5_gt32": 0,
+      "rp20_gt25": 2831,
+      "rp20_gt28": 2831,
+      "rp20_gt32": 0,
+      "rp100_gt25": 2831,
+      "rp100_gt28": 2831,
+      "rp100_gt32": 0
+    },
+    "limitations": [
+      "No physical accuracy or inventory completeness validation.",
+      "Climate period unresolved: catalog 1980-2009; report 1981-2010.",
+      "Zero samples conservatively unknown; source mask semantics unverified.",
+      "Point-level source-rule adaptation differs from source ADM2-maximum map.",
+      "Missingness bounds cover identified input IDs only; omitted buildings are unbounded.",
+      "Records in one climate cell share model support and are not independent climate observations."
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "reference": "Independent affine inverse/floor/NumPy indexing and vectorized category rule",
+    "building_ids": 2831,
+    "occupied_heat_cells": 1,
+    "sample_value_disagreements": 0,
+    "category_disagreements": 0,
+    "centroid_category_disagreements": 0,
+    "wbgt_ranges": {
+      "5": [
+        29.468000411987305,
+        29.468000411987305
+      ],
+      "20": [
+        29.850000381469727,
+        29.850000381469727
+      ],
+      "100": [
+        30.128999710083008,
+        30.128999710083008
+      ]
+    },
+    "scope": "Engineering consistency of one purposive AOI only; no physical accuracy or global representativeness claim"
+  },
+  "extraction": {
+    "scope": "Singapore purposive AOI; not a national or global result",
+    "release": "2026-10-21.0",
+    "bbox": [
+      103.84,
+      1.28,
+      103.86,
+      1.3
+    ],
+    "selection": "point-on-surface within [xmin,xmax) x [ymin,ymax)",
+    "building_type": "building; building_part excluded by source path",
+    "source_url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00339-56c04507-09f7-5449-b82e-86d667d78315-c000.zstd.parquet",
+    "stac_item_sha256": "79878e811243593f1225475fdcb60345d10111458d9c19450c3298c8b064536e",
+    "source_partition_candidates": 2909,
+    "identical_source_rows_removed": 0,
+    "selected_unique_ids": 2831,
+    "remote_full_partition_sha256": null,
+    "remote_checksum_limitation": "HTTP range query; complete 525861354-byte partition not downloaded or fingerprinted.",
+    "point_engine": "Shapely representative_point; centroid sensitivity on identical selected IDs"
+  },
+  "github_issue": "https://github.com/Building-Insights-Together/indicator-6.1.5-extreme-heat/issues/12",
+  "forge_proposal": "pi-1057ea4f934b286c761203194c2c6b8885d08a0feaedf13ff321a1dc66fc3dda",
+  "test_result": "4 unittest checks passed; no physical accuracy validation"
+}

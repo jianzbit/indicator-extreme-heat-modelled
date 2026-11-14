@@ -1,0 +1,60 @@
+{
+  "name": "Building-point exposure to modelled extreme-heat hazard (WBGT return periods)",
+  "definition": "Number and percentage of distinct Overture building records whose point-on-surface samples fall within medium or high modelled outdoor heat-hazard cells. Apply the World Bank/VITO report's Table 2 sequential rule to continuous WBGT rasters: high if RP5 >32 degrees C; otherwise medium if RP20 >28; otherwise low if RP100 >25; otherwise very low. Report high separately, all classes and unknown coverage. Proposed cell-level adaptation of a hazard-screening rule; the source's ADM2-maximum map is a different aggregation.",
+  "measurement": {
+    "construct": "Spatial exposure of a dated mapped building-record inventory to fixed historical-baseline modelled outdoor humid-heat hazard. Primary count and assessed-frame percentage in medium-or-high cells; separate high count and share.",
+    "unit": "Distinct mapped building records; percentage of assessed records; coverage percentage; identified-frame missingness bounds.",
+    "population": "One nonempty unique GERS ID from Overture theme=buildings/type=building, release 2026-10-21.0, latest verified in official STAC on 2026-11-14. Exclude building_part; preserve lineage; deduplicate identical records; quarantine conflicting IDs and unsupported geometry as unknown. Mapped frame, not a complete physical-building census.",
+    "spatialScope": "Proposed global source-frame count and national disaggregation with pinned mutually exclusive boundaries. Sample the containing native raster cell using its geotransform. Keep unassigned/disputed reporting records separate. No nearest-land fill.",
+    "temporalScope": "Overture 2026-10-21.0 mapped inventory over fixed historical hazard. Catalog says 1980-2009; linked 2017 VITO report says 1981-2010. Climate baseline is unresolved. Return periods 5, 20 and 100 years are not forecast dates or observed annual spell days.",
+    "nativeResolution": "Inspected GeoTIFFs: 4320x2160, EPSG:4326, float32, delivered 0.08333-degree cells (~10km near equator). ERA-Interim input approximately 0.75 degrees/~75km, terrain-adjusted with GMTED2010. Point assignment adds no fine-scale climate information."
+  },
+  "bit_relevance": "Provides a WBGT hazard-screening view of mapped building stock for adaptation and cooling-resilience investigation. Existing 6.1.5 reports ERA5 locally percentile-defined heat-spell-day share. Review distinct-indicator versus methodological-supplement treatment before adoption.",
+  "reason": "User explicitly proposes latest Overture building-point counts in World Bank extreme-heat hazard zones and asks to use Forge and GitHub throughout. Save a needs-review proposal; preserve current 6.1.5 methods and results.",
+  "uncertainty": "No global building overlay executed. Building omissions, split/merge errors, geometry and vintage affect counts. Three rasters each have 7,036,284 exact-zero cells, none masked by declared -99999 NoData; zero meaning unverified, so those samples remain unknown. Catalog/report baseline conflict. Source thresholds have physiological assumptions; applying the source rule to building points differs from its ADM2-maximum aggregation and needs review. No indoor heat, damage, health outcome, census completeness, independent physical accuracy or probabilistic uncertainty interval is established. Assess point-on-surface versus centroid, direct return-period threshold panels, category thresholds and reporting-boundary sensitivity.",
+  "purpose_refs": [
+    {
+      "slug": "indicators/process",
+      "updated_at": "2026-11-12T15:25:17.811307Z",
+      "quote": "Start by defining the quantity and the decision it should inform."
+    },
+    {
+      "slug": "guidelines/methodology",
+      "updated_at": "2026-08-29T15:35:22.523747Z",
+      "quote": "Record **uncertainty** honestly."
+    }
+  ],
+  "relationships": [
+    {
+      "indicator_id": "6.1.5",
+      "kind": "complements",
+      "reason": "Historical WBGT return-level screening and ERA5 calendar-day P90 spell-day burden have distinct quantities and periods; conceptual complement only, adoption and numerical comparability unreviewed."
+    },
+    {
+      "indicator_id": "6.1.3",
+      "kind": "complements",
+      "reason": "Parallel hazard-specific mapped-building exposure summaries; reconcile denominators before any multi-hazard synthesis."
+    },
+    {
+      "indicator_id": "6.1.4",
+      "kind": "complements",
+      "reason": "Outdoor humid-heat WBGT and relative surface UHI intensity measure different quantities; no validated numerical relationship claimed."
+    }
+  ],
+  "source": {
+    "source_type": "individual",
+    "evidence": {
+      "kind": "external_excerpt",
+      "excerpt_only": true,
+      "publisher": "World Bank Data Catalog",
+      "retrieval_method": "external_web_text_extraction",
+      "retrieved_at": "2026-11-14T06:51:44Z",
+      "title": "Global extreme heat hazard",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0040194/global-extreme-heat-hazard",
+      "text": "Global coverage 10 km grid resolution\n\nAttributed summary of catalog metadata: Extreme heat hazard uses daily maximum Wet Bulb Globe Temperature (WBGT, degrees C) for 1980-2009, with thresholds 28 and 32 degrees C. The listed probabilistic return periods are 5, 20 and 100 years. The listed license is Creative Commons Attribution 4.0. This bounded metadata extraction is not a complete source snapshot.",
+      "retrieval_limitations": "Catalog extracted with external web tool. Original GeoTIFFs and linked VITO report downloaded locally and fingerprinted; this excerpt is not their full text. The report states 1981-2010, conflicting with catalog metadata; publisher confirmation pending."
+    },
+    "quote": "Global coverage 10 km grid resolution"
+  },
+  "idempotency_key": "heat-wbgt-overture-manual-proposal-20261114-v2"
+}

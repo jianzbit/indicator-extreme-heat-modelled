@@ -1,0 +1,144 @@
+{
+  "retrieved_at": "2026-11-14",
+  "rasters": {
+    "5": {
+      "file": "GLB_HS_RP5.tif",
+      "sha256": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2",
+      "bytes": 37396581,
+      "crs": "EPSG:4326",
+      "shape": [
+        2160,
+        4320
+      ],
+      "transform": [
+        0.08333,
+        0.0,
+        -180.001665,
+        0.0,
+        -0.08333,
+        89.993135,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.001665,
+        -89.99966500000002,
+        179.98393500000003,
+        89.993135
+      ],
+      "resolution_degrees": [
+        0.08333,
+        0.08333
+      ],
+      "dtype": "float32",
+      "nodata": -99999.0,
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ],
+      "min": 0.0,
+      "max": 41.30500030517578,
+      "zero_cells": 7036284,
+      "nodata_cells": 0
+    },
+    "20": {
+      "file": "GLB_HS_RP20.tif",
+      "sha256": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+      "bytes": 37396581,
+      "crs": "EPSG:4326",
+      "shape": [
+        2160,
+        4320
+      ],
+      "transform": [
+        0.08333,
+        0.0,
+        -180.001665,
+        0.0,
+        -0.08333,
+        89.993135,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.001665,
+        -89.99966500000002,
+        179.98393500000003,
+        89.993135
+      ],
+      "resolution_degrees": [
+        0.08333,
+        0.08333
+      ],
+      "dtype": "float32",
+      "nodata": -99999.0,
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ],
+      "min": 0.0,
+      "max": 42.71799850463867,
+      "zero_cells": 7036284,
+      "nodata_cells": 0
+    },
+    "100": {
+      "file": "GLB_HS_RP100.tif",
+      "sha256": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a",
+      "bytes": 37396581,
+      "crs": "EPSG:4326",
+      "shape": [
+        2160,
+        4320
+      ],
+      "transform": [
+        0.08333,
+        0.0,
+        -180.001665,
+        0.0,
+        -0.08333,
+        89.993135,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.001665,
+        -89.99966500000002,
+        179.98393500000003,
+        89.993135
+      ],
+      "resolution_degrees": [
+        0.08333,
+        0.08333
+      ],
+      "dtype": "float32",
+      "nodata": -99999.0,
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ],
+      "min": 0.0,
+      "max": 45.89500045776367,
+      "zero_cells": 7036284,
+      "nodata_cells": 0
+    }
+  },
+  "limitations": [
+    "Catalog states 1980-2009; linked report states 1981-2010. Climate period unresolved.",
+    "Source climate model approximately 0.75 degrees (~75km), terrain-adjusted delivered grid approximately 10km.",
+    "Exact zero values are not masked by raster NoData; meaning unverified. Treat zero as unknown pending publisher confirmation."
+  ],
+  "diagnostics": {
+    "all_positive_cells": 2294916,
+    "all_zero_cells": 7036284,
+    "nonmonotonic_positive_cells": 0
+  }
+}
