@@ -1,0 +1,142 @@
+<div id="sgp-building-heat-overlay">
+  <style>
+    #sgp-building-heat-overlay { display: grid; gap: calc(var(--font-size-base) * 1); }
+    #sgp-building-heat-overlay .heading { display: grid; gap: calc(var(--font-size-base) * .25); padding-inline-end:90px; }
+    #sgp-building-heat-overlay .map-stage { position:relative; width:100%; overflow:hidden; touch-action:none; }
+    #sgp-building-heat-overlay .basemap { display:block; width:100%; }
+    #sgp-building-heat-overlay canvas, #sgp-building-heat-overlay .map-overlay { position:absolute; inset:0; width:100%; height:100%; }
+    #sgp-building-heat-overlay .map-overlay { pointer-events:none; }
+    #sgp-building-heat-overlay .map-label { fill:var(--muted-foreground); stroke:var(--background); stroke-width:2; paint-order:stroke; }
+    #sgp-building-heat-overlay .legend, #sgp-building-heat-overlay .map-status, #sgp-building-heat-overlay .point-detail, #sgp-building-heat-overlay .sources { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base) * .4) calc(var(--font-size-base) * 1); }
+    #sgp-building-heat-overlay .legend-item { display:flex; align-items:center; gap:calc(var(--font-size-base) * .4); }
+    #sgp-building-heat-overlay .dot { width:calc(var(--font-size-base) * .65); height:calc(var(--font-size-base) * .65); background:var(--viz-series-1); border-radius:50%; }
+    #sgp-building-heat-overlay .diamond { width:calc(var(--font-size-base) * .55); height:calc(var(--font-size-base) * .55); background:var(--viz-series-2); transform:rotate(45deg); }
+    #sgp-building-heat-overlay .detail-section { display:grid; gap:calc(var(--font-size-base) * .5); }
+    #sgp-building-heat-overlay .point-picker { display:flex; flex-wrap:wrap; align-items:end; gap:calc(var(--font-size-base) * .5); }
+    #sgp-building-heat-overlay .point-picker .form-label { flex:1 1 150px; }
+  </style>
+  <div class="heading">
+    <h3>新加坡 · building point × 热危险格网</h3>
+    <div class="text-small text-muted">全部 235,731 个点 · Overture 2026-10-21.0 · 原始格网约 9 公里</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" for="sgp-area">定位区域
+      <select class="form-select" id="sgp-area"><option value="main">本岛与主要离岛</option><option value="all">全境（含东部离岛）</option></select>
+    </label>
+    <label class="form-label" for="sgp-class">显示的建筑点
+      <select class="form-select" id="sgp-class"><option value="all">全部 · 235,731</option><option value="medium">中 · 233,784</option><option value="unknown">未知 · 1,947</option><option value="high">高 · 0</option><option value="low">低 · 0</option><option value="very_low">很低 · 0</option></select>
+    </label>
+  </div>
+  <div class="viz-row">
+    <button class="btn" type="button" id="sgp-zoom-in">放大</button><button class="btn" type="button" id="sgp-zoom-out">缩小</button>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="sgp-points" checked><span class="form-check-label">建筑点</span></label>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="sgp-heat" checked><span class="form-check-label">热危险格网</span></label>
+  </div>
+  <div class="map-stage cursor-interaction" aria-label="新加坡建筑点和原始热危险格网，可放大、平移、点选；也可使用下方点编号定位">
+    <svg class="basemap" role="img" aria-labelledby="sgp-title sgp-desc"><title id="sgp-title">新加坡建筑点与热危险单元叠加</title><desc id="sgp-desc">URA规划区和周边国界作为底图。所有可判定的新加坡建筑点为中等级，源栅格零值点保持未知。全量点位已载入，点编号对应导出表。</desc></svg>
+    <canvas aria-label="全部新加坡 building point；原始ID及坐标保存在点表。可使用点编号定位查看每个点。"></canvas>
+    <svg class="map-overlay" aria-hidden="true"></svg>
+  </div>
+  <div class="map-status text-small text-muted tabular-nums" aria-live="polite"></div>
+  <div class="legend text-small">
+    <span class="legend-item"><span class="dot" aria-hidden="true"></span>中：233,784</span><span class="legend-item"><span class="diamond" aria-hidden="true"></span>未知：1,947（格网斜线）</span><span>高 / 低 / 很低：0</span>
+  </div>
+  <div class="detail-section">
+    <div class="point-detail tabular-nums" aria-live="polite"></div>
+    <div class="point-picker">
+      <label class="form-label" for="sgp-point-number">建筑点编号（1–235,731）<input class="form-control" id="sgp-point-number" type="number" min="1" max="235731" step="1"></label>
+      <button class="btn" id="sgp-locate" type="button">定位此点</button>
+      <button class="btn" id="sgp-record" type="button">查看完整建筑记录</button>
+    </div>
+  </div>
+  <div class="sources text-small text-muted">
+    <span>点选查看原始 WBGT；0 源值按未知处理</span><span>位置精度 ≤1米；分类使用原始坐标，格网未插值</span>
+    <a href="https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/codex/global-wbgt/results/singapore-map" target="_blank" rel="noopener noreferrer">完整点表（含 GERS ID）</a>
+    <a href="https://datacatalog.worldbank.org/search/dataset/0040194/global-extreme-heat-hazard" target="_blank" rel="noopener noreferrer">World Bank 历史热危险</a>
+    <a href="https://data.gov.sg/datasets/d_2cc750190544007400b2cfd5d7f53209/view" target="_blank" rel="noopener noreferrer">底图：URA MP2025 规划区 · 2026-11-14 获取</a>
+    <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener noreferrer">Singapore Open Data Licence</a>
+  </div>
+  <script type="application/json" data-sgp-data>__SINGAPORE_DATA__</script>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(async()=>{
+  const root=document.getElementById('sgp-building-heat-overlay');
+  const detail=root.querySelector('.point-detail');
+  try {
+    if(!window.d3)throw new Error('地图组件未载入');
+    const data=JSON.parse(root.querySelector('[data-sgp-data]').textContent);
+    const bytes=Uint8Array.from(atob(data.point_payload),c=>c.charCodeAt(0));
+    const decoded=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    const longitude=new Float64Array(data.count),latitude=new Float64Array(data.count),cellIndex=new Uint8Array(data.count);
+    let offset=0,x=0,y=0;
+    function readVar(){let value=0,shift=0,b;do{b=decoded[offset++];value|=(b&127)<<shift;shift+=7;}while(b>=128);return(value>>>1)^-(value&1);}
+    for(let i=0;i<data.count;i++){x+=readVar();y+=readVar();longitude[i]=x/data.scale;latitude[i]=y/data.scale;cellIndex[i]=decoded[offset++];}
+    if(offset!==decoded.length)throw new Error('点位完整性检查未通过');
+    const stage=root.querySelector('.map-stage'),svg=root.querySelector('.basemap'),overlay=root.querySelector('.map-overlay'),canvas=root.querySelector('canvas');
+    const area=root.querySelector('#sgp-area'),filter=root.querySelector('#sgp-class'),pointsInput=root.querySelector('#sgp-points'),heatInput=root.querySelector('#sgp-heat'),pointInput=root.querySelector('#sgp-point-number');
+    const fullRecord=root.querySelector('#sgp-record');
+    const labels=['高','中','低','很低','未知'];
+    const colors=['--viz-series-3','--viz-series-1','--viz-series-4','--viz-series-5','--viz-series-2'];
+    const fmt=new Intl.NumberFormat('zh-Hans');
+    const allCells=new Map(data.cells.map(c=>[c.id,c]));
+    const state={region:'main',hazard:'all',points:true,heat:true,selected:data.initial_point,viewBounds:null};
+    const areas=new Map(data.basemap.planning.features.map(a=>[a.properties.code,a]));
+    [...areas.values()].sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).forEach(a=>{const o=document.createElement('option');o.value=a.properties.code;o.textContent=a.properties.name;area.append(o);});
+    let width=0,height=0,projection,projectedX,projectedY,tree,transform=d3.zoomIdentity,frame=0,baseLayer,gridLayer,labelLayer,scaleLayer,selectionLayer,visible=0;
+    const ns='http://www.w3.org/2000/svg';
+    function add(tag,attrs,parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.append(e);return e;}
+    function rgba(token){const probe=document.createElement('span');probe.style.color=`var(${token})`;root.append(probe);const value=getComputedStyle(probe).color;probe.remove();return value;}
+    const eligible=i=>state.hazard==='all'||data.classes[data.native_cells[cellIndex[i]].class]===state.hazard;
+    function rebuildTree(){const ids=[];for(let i=0;i<data.count;i++)if(eligible(i))ids.push(i);tree=d3.quadtree(ids,i=>projectedX[i],i=>projectedY[i]);}
+    function currentBounds(){if(!projection)return null;const a=projection.invert(transform.invert([0,height])),b=projection.invert(transform.invert([width,0]));return[a[0],a[1],b[0],b[1]];}
+    function save(){state.viewBounds=currentBounds();window.openai?.setWidgetState?.({modelContent:{visualization:'singapore-point-heat',point_number:state.selected===null?null:state.selected+1,hazard:state.hazard,region:state.region},privateContent:{...state}}).catch(()=>{});}
+    function restore(snapshot){const m=snapshot?.modelContent,p=snapshot?.privateContent;if(m?.visualization!=='singapore-point-heat'||!p)return; if(p.region==='main'||p.region==='all'||areas.has(p.region))state.region=p.region;if(p.hazard==='all'||data.classes.includes(p.hazard))state.hazard=p.hazard;for(const k of ['points','heat'])if(typeof p[k]==='boolean')state[k]=p[k];if(Number.isInteger(p.selected)&&p.selected>=0&&p.selected<data.count)state.selected=p.selected;if(Array.isArray(p.viewBounds)&&p.viewBounds.length===4&&p.viewBounds.every(Number.isFinite))state.viewBounds=p.viewBounds;}
+    function controls(){area.value=state.region;filter.value=state.hazard;pointsInput.checked=state.points;heatInput.checked=state.heat;pointInput.value=state.selected===null?'':state.selected+1;}
+    function fit(bounds){const p=projection([bounds[0],bounds[3]]),q=projection([bounds[2],bounds[1]]);const k=Math.min(512,Math.max(1,.92*Math.min(width/Math.abs(q[0]-p[0]),height/Math.abs(q[1]-p[1]))));d3.select(stage).call(zoom.transform,d3.zoomIdentity.translate(width/2,height/2).scale(k).translate(-(p[0]+q[0])/2,-(p[1]+q[1])/2));}
+    function regionBounds(){return state.region==='main'?data.main_extent:state.region==='all'?data.extent:areas.get(state.region).properties.bounds;}
+    const zoom=d3.zoom().scaleExtent([1,512]).touchable(()=>true).on('zoom',event=>{transform=event.transform;schedule();}).on('end',event=>{if(event.sourceEvent)save();});
+    d3.select(stage).call(zoom);
+    function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+    function detailCell(cell,point){detail.replaceChildren();const put=t=>{const s=document.createElement('span');s.textContent=t;detail.append(s);};
+      if(point!==null){put(`建筑点 #${fmt.format(point+1)} · ${labels[cell.class]}`);put(`位置约 ${longitude[point].toFixed(6)}, ${latitude[point].toFixed(6)}`);}else put(`格网 ${cell.id} · ${labels[cell.class]} · ${fmt.format(cell.buildings)} 个新加坡建筑点`);
+      put(`WBGT RP5 / RP20 / RP100：${cell.wbgt.map(v=>v===0?'0（未核实）':`${v.toFixed(2)}°C`).join(' / ')}`);
+      if(cell.class===4)put('源栅格零值含义未核实，保留未知');
+    }
+    function selectPoint(i,locate=false){if(!Number.isInteger(i)||i<0||i>=data.count)return;state.selected=i;pointInput.value=i+1;detailCell(data.native_cells[cellIndex[i]],i);if(locate){if(!eligible(i)){state.hazard='all';filter.value='all';rebuildTree();}const p=[projectedX[i],projectedY[i]],k=Math.max(32,transform.k);d3.select(stage).call(zoom.transform,d3.zoomIdentity.translate(width/2,height/2).scale(k).translate(-p[0],-p[1]));}schedule();save();}
+    function draw(){if(!projection)return;const context=canvas.getContext('2d'),ratio=window.devicePixelRatio||1;
+      context.setTransform(ratio,0,0,ratio,0,0);context.clearRect(0,0,width,height);baseLayer.setAttribute('transform',transform.toString());gridLayer.style.display=state.heat?'':'none';root.querySelector('#sgp-unknown-hatch').setAttribute('patternTransform',`scale(${1/transform.k})`);
+      const palette=colors.map(rgba),idsByClass=[[],[],[],[],[]];visible=0;
+      for(let i=0;i<data.count;i++){if(!eligible(i))continue;const px=projectedX[i]*transform.k+transform.x,py=projectedY[i]*transform.k+transform.y;if(px<0||px>width||py<0||py>height)continue;visible++;if(state.points)idsByClass[data.native_cells[cellIndex[i]].class].push([px,py]);}
+      const radius=Math.min(3.2,.55+Math.sqrt(transform.k)*.25);
+      for(let cls=0;cls<5;cls++){context.fillStyle=palette[cls];const marks=idsByClass[cls];for(let start=0;start<marks.length;start+=4096){context.beginPath();for(let j=start;j<Math.min(start+4096,marks.length);j++){const [px,py]=marks[j];if(cls===4){const r=radius+1;context.moveTo(px,py-r);context.lineTo(px+r,py);context.lineTo(px,py+r);context.lineTo(px-r,py);context.closePath();}else{context.moveTo(px+radius,py);context.arc(px,py,radius,0,Math.PI*2);}}context.fill();}}
+      labelLayer.replaceChildren();const occupied=[];
+      for(const a of data.basemap.planning.features){const p=transform.apply(projection(a.properties.point));if(p[0]<45||p[0]>width-45||p[1]<16||p[1]>height-35||occupied.some(q=>Math.abs(q[0]-p[0])<110&&Math.abs(q[1]-p[1])<30))continue;occupied.push(p);const label=add('text',{x:p[0],y:p[1],class:'map-label text-small','text-anchor':'middle'},labelLayer);label.textContent=a.properties.name;if(occupied.length>=9)break;}
+      scaleLayer.replaceChildren();const left=projection.invert(transform.invert([20,height-25])),right=projection.invert(transform.invert([120,height-25]));const metres=d3.geoDistance(left,right)*6371008.8;const choices=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];const distance=choices.filter(d=>d<=metres).at(-1)||1;const length=100*distance/metres;
+      add('line',{x1:20,y1:height-18,x2:20+length,y2:height-18,stroke:'var(--foreground)','stroke-width':2},scaleLayer);const scaleText=add('text',{x:20,y:height-25,fill:'var(--foreground)',class:'text-small'},scaleLayer);scaleText.textContent=distance>=1000?`${distance/1000} km`:`${distance} m`;
+      selectionLayer.replaceChildren();if(state.selected!==null&&eligible(state.selected)){const px=projectedX[state.selected]*transform.k+transform.x,py=projectedY[state.selected]*transform.k+transform.y;add('circle',{cx:px,cy:py,r:7,fill:'none',stroke:'var(--foreground)','stroke-width':1.5},selectionLayer);}
+      const total=state.hazard==='all'?data.count:data.source_counts[state.hazard];root.querySelector('.map-status').textContent=`当前范围：${fmt.format(visible)} / ${fmt.format(total)} 个筛选点 · 缩放 ${transform.k.toFixed(1)}×`;fullRecord.disabled=state.selected===null||!window.openai?.sendFollowUpMessage;
+      root.dataset.visiblePoints=visible;root.dataset.zoom=transform.k;root.dataset.ready='true';
+    }
+    function buildBase(){const old=state.viewBounds||currentBounds();width=stage.getBoundingClientRect().width;height=Math.max(310,Math.min(470,width*.64));svg.setAttribute('height',height);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);overlay.setAttribute('viewBox',`0 0 ${width} ${height}`);const ratio=window.devicePixelRatio||1;canvas.width=Math.ceil(width*ratio);canvas.height=Math.ceil(height*ratio);
+      projection=d3.geoMercator().fitExtent([[12,12],[width-12,height-12]],{type:'MultiPoint',coordinates:[[data.extent[0],data.extent[1]],[data.extent[2],data.extent[3]]]});const path=d3.geoPath(projection);svg.querySelectorAll('g,defs').forEach(e=>e.remove());overlay.replaceChildren();const defs=add('defs',{},svg);const pattern=add('pattern',{id:'sgp-unknown-hatch',width:7,height:7,patternUnits:'userSpaceOnUse'},defs);add('path',{d:'M-1,1L1,-1M0,7L7,0M6,8L8,6',fill:'none',stroke:'var(--viz-series-2)','stroke-width':.6},pattern);baseLayer=add('g',{},svg);
+      for(const country of data.basemap.countries.features)add('path',{d:path(country),fill:'var(--muted)',stroke:'var(--border)','stroke-width':1,'vector-effect':'non-scaling-stroke'},baseLayer);
+      gridLayer=add('g',{},baseLayer);for(const c of data.cells){const p=projection([c.bounds[0],c.bounds[3]]),q=projection([c.bounds[2],c.bounds[1]]);const attrs={x:p[0],y:p[1],width:q[0]-p[0],height:q[1]-p[1],fill:`var(${colors[c.class]})`,'fill-opacity':.18,stroke:'var(--muted-foreground)','stroke-opacity':.4,'stroke-width':.65,'vector-effect':'non-scaling-stroke'};add('rect',attrs,gridLayer);if(c.class===4)add('rect',{...attrs,fill:'url(#sgp-unknown-hatch)','fill-opacity':.5,stroke:'none'},gridLayer);}
+      for(const p of data.basemap.planning.features)add('path',{d:path(p),fill:'none',stroke:'var(--muted-foreground)','stroke-opacity':.4,'stroke-width':.6,'vector-effect':'non-scaling-stroke'},baseLayer);
+      labelLayer=add('g',{},overlay);scaleLayer=add('g',{},overlay);selectionLayer=add('g',{},overlay);projectedX=new Float64Array(data.count);projectedY=new Float64Array(data.count);for(let i=0;i<data.count;i++){const p=projection([longitude[i],latitude[i]]);projectedX[i]=p[0];projectedY[i]=p[1];}rebuildTree();zoom.extent([[0,0],[width,height]]);fit(old||regionBounds());draw();
+    }
+    d3.select(stage).on('click.inspect',event=>{if(event.defaultPrevented)return;const p=d3.pointer(event,stage),base=transform.invert(p);const i=state.points?tree.find(base[0],base[1],10/transform.k):undefined;if(i!==undefined){selectPoint(i);return;}const coordinate=projection.invert(base);const cell=data.cells.find(c=>coordinate[0]>=c.bounds[0]&&coordinate[0]<c.bounds[2]&&coordinate[1]>=c.bounds[1]&&coordinate[1]<c.bounds[3]);if(cell){state.selected=null;pointInput.value='';detailCell(cell,null);schedule();save();}});
+    area.addEventListener('change',()=>{state.region=area.value;state.viewBounds=null;fit(regionBounds());save();});
+    filter.addEventListener('change',()=>{state.hazard=filter.value;rebuildTree();draw();save();});
+    pointsInput.addEventListener('change',()=>{state.points=pointsInput.checked;draw();save();});heatInput.addEventListener('change',()=>{state.heat=heatInput.checked;draw();save();});
+    for(const [id,factor]of [['#sgp-zoom-in',2],['#sgp-zoom-out',.5]])root.querySelector(id).addEventListener('click',()=>{d3.select(stage).call(zoom.scaleBy,factor);save();});
+    root.querySelector('#sgp-locate').addEventListener('click',()=>{if(!pointInput.checkValidity()){pointInput.reportValidity();return;}selectPoint(Number(pointInput.value)-1,true);});
+    fullRecord.disabled=!window.openai?.sendFollowUpMessage;
+    fullRecord.addEventListener('click',async()=>{if(state.selected===null)return;const i=state.selected;await window.openai.sendFollowUpMessage({prompt:`请查看已保存的 results/singapore-map/building-points.parquet 中 point_number=${i+1} 的新加坡建筑记录。地图位置约为 ${longitude[i]}, ${latitude[i]}，原始热危险格网编号 ${data.native_cells[cellIndex[i]].id}。请给出原始 Overture GERS building_id、完整精度坐标、危险等级和未知原因，并继续保留 Forge 与私有 GitHub 的溯源。`,title:'查看选中的建筑点记录'});});
+    restore(window.openai?.widgetState);controls();buildBase();if(state.selected!==null)detailCell(data.native_cells[cellIndex[state.selected]],state.selected);
+    let lastWidth=width;new ResizeObserver(()=>{const next=stage.getBoundingClientRect().width;if(Math.abs(lastWidth-next)>1){lastWidth=next;state.viewBounds=currentBounds();buildBase();}}).observe(stage);
+    new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',schedule);
+    window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);controls();rebuildTree();fit(state.viewBounds||regionBounds());draw();if(state.selected!==null)detailCell(data.native_cells[cellIndex[state.selected]],state.selected);}});
+  }catch(error){detail.textContent=`地图未能载入：${error.message}`;detail.setAttribute('role','alert');}
+})();
+</script>

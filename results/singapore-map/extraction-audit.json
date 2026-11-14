@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "release": "2026-10-21.0",
+  "scope": "All uniquely assigned Singapore building records, original point-on-surface geometry; no sampling",
+  "source_fragments": [
+    {
+      "id": "00339",
+      "bbox": [
+        103.36373901367188,
+        -4.165878772735596,
+        106.1527099609375,
+        2.9417622089385986
+      ],
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00339-56c04507-09f7-5449-b82e-86d667d78315-c000.zstd.parquet",
+      "bytes": 525861354,
+      "rows": 4896092,
+      "stac_item_sha256": "79878e811243593f1225475fdcb60345d10111458d9c19450c3298c8b064536e"
+    }
+  ],
+  "source_manifest_sha256": "25677a571eeafc562ba2a67dce6e3c470c96142b4a2e18444e9a61a55e71ba4d",
+  "source_rows_in_bounding_box": 529851,
+  "boundary_manifest_sha256": "523f3f8f0115e14a3292bb48ff8fed54c46b44c91de023d20e77bcd9afd0ac18",
+  "selected_unique_buildings": 235731,
+  "class_counts": {
+    "high": 0,
+    "medium": 233784,
+    "low": 0,
+    "very_low": 0,
+    "unknown": 1947
+  },
+  "exact_global_country_class_match": true,
+  "exact_global_country_cell_match": true,
+  "native_cell_count": 25,
+  "cell_counts": {
+    "4591244": 3514,
+    "4591245": 10634,
+    "4591246": 7348,
+    "4591247": 533,
+    "4591248": 291,
+    "4591249": 21,
+    "4595563": 1168,
+    "4595564": 11086,
+    "4595565": 20969,
+    "4595566": 46228,
+    "4595567": 18083,
+    "4595568": 3045,
+    "4595569": 80,
+    "4595573": 3,
+    "4599883": 10509,
+    "4599884": 22818,
+    "4599885": 24500,
+    "4599886": 33350,
+    "4599887": 16520,
+    "4599888": 1237,
+    "4604203": 707,
+    "4604204": 624,
+    "4604205": 1874,
+    "4604206": 580,
+    "4608525": 9
+  },
+  "point_export_sha256": "c62eff6727db71b898baf8b66703aa3518adc455579911a0c7b8e72753834ff5",
+  "csv_gzip_sha256": "7ca63d1bbcefb27832afcc65aded5f311464256505a6f2cd725ef05996052cef",
+  "extraction_seconds": 5.313083171844482,
+  "display_precision_note": "The display builder records its chosen coordinate quantization in display-audit.json. Classification uses original full-precision coordinates and native cells; these point exports retain original coordinates and GERS IDs."
+}

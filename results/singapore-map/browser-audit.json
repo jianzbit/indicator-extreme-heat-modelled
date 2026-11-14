@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "initial": "当前范围：235,728 / 235,731 个筛选点 · 缩放 2.0×",
+  "initialDetail": "建筑点 #29,091 · 中\n位置约 103.854820, 1.287480\nWBGT RP5 / RP20 / RP100：29.47°C / 29.85°C / 30.13°C",
+  "initialPaintedPixels": 69370,
+  "fullCountryVisible": "235731",
+  "unknownVisible": "1947",
+  "highVisible": "0",
+  "zoomButtonWorks": true,
+  "pointOne": "建筑点 #1 · 未知\n位置约 103.620810, 1.216100\nWBGT RP5 / RP20 / RP100：0（未核实） / 0（未核实） / 0（未核实）\n源栅格零值含义未核实，保留未知",
+  "heatToggleHidesGrid": true,
+  "clickDetail": "建筑点 #29,103 · 中\n位置约 103.853410, 1.289330\nWBGT RP5 / RP20 / RP100：29.47°C / 29.85°C / 30.13°C",
+  "clickChangedSelection": true,
+  "panRunsWithoutError": true,
+  "mobile": {
+    "root": 320,
+    "scroll": 320,
+    "viewport": 320
+  },
+  "errors": []
+}

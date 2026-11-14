@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "Complete Singapore point overlay reconciled to audited global country/cell results; not a new heat surface or independent physical validation",
+  "building_points": 235731,
+  "sampled": false,
+  "source_ids_and_original_coordinates": "building-points.parquet and building-points.csv.gz",
+  "class_counts": {
+    "high": 0,
+    "medium": 233784,
+    "low": 0,
+    "very_low": 0,
+    "unknown": 1947
+  },
+  "native_point_cells": 25,
+  "display_context_cells": 120,
+  "native_grid_degrees": [
+    0.08333,
+    0.08333
+  ],
+  "planning_areas": 55,
+  "basemap_source": "URA Master Plan 2025 Planning Area Boundary (No Sea), d_2cc750190544007400b2cfd5d7f53209, accessed 2026-11-14",
+  "basemap_source_sha256": "e6ecc1743de5c39ec154a30b3b8037896fbc6c5f863e10c7dbfd77de12706c9c",
+  "display_coordinate_precision_degrees": 1e-05,
+  "maximum_display_error_degrees": 5e-06,
+  "display_note": "Coordinates are quantized only for plotting. Original native cell membership and all points are preserved; no sampling, cell interpolation or hazard downscaling. Full GERS IDs and exact coordinates are in the point export, indexed by point_number.",
+  "fragment_bytes": 972886,
+  "compressed_point_bytes": 543338,
+  "fragment_sha256": "b04dcbf3569c025e420edddceb0c5ea1922d151ddf7a509113229c15cda0dbe7",
+  "template_sha256": "dedfd9dde255929d8649aa2e9182f7378ed1d1a779ea70f3ab79f68ecc0900bb",
+  "point_export_sha256": "c62eff6727db71b898baf8b66703aa3518adc455579911a0c7b8e72753834ff5",
+  "checks": [
+    "all 235731 records retained",
+    "no source-ID duplicates",
+    "exact country/class and native-cell counts match complete global output",
+    "every compressed coordinate and cell index round-tripped",
+    "all point classes equal original native-cell class",
+    "unknown exact-zero samples remain unknown",
+    "original source-grid bounds and WBGT values retained",
+    "display geometry from official URA and pinned Overture",
+    "embedded geometry and complete point array under 1 MB"
+  ]
+}
