@@ -1,0 +1,82 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "map_source_commit": "092e0f7308d1a2b4db06f44f3e33ae6a089731ae",
+  "map_source_url": "https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/092e0f7308d1a2b4db06f44f3e33ae6a089731ae/results/map",
+  "artifact_receipt": {
+    "id": "3d898df7-8879-4096-8fd7-3048b3702855",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "3d898df7-8879-4096-8fd7-3048b3702855",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-country-map-audit-092e0f7308d1a2b4db06f44f3e33ae6a089731ae",
+      "request_hash": "d305528d21b0fde63ed6c73837be8c772f71df6d461dbd8217bc4313656f9ed1",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "72540ddd-edef-40a4-9939-da3e7f1983fc",
+      "title": "Reproducible country heat exposure map: data joins, missingness and browser audit",
+      "uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/092e0f7308d1a2b4db06f44f3e33ae6a089731ae/results/map/map-audit.json",
+      "sha256": "fe5e84b12d74ef21fb98207ee9c89c79e8ea545abaf6b448763edc6aa33f21d8",
+      "media_type": "application/json",
+      "bytes": null,
+      "content_text": null,
+      "provenance": {
+        "missing": [
+          "PSE"
+        ],
+        "code_commit": "092e0f7308d1a2b4db06f44f3e33ae6a089731ae",
+        "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+        "browser_audit": "passed: 177 geometry paths, 29 locators, class fills, count legend, country click/selector consistency, PSE null/hatching, SGP unknowns, 736px/320px widths, light/dark; zero runtime errors",
+        "fragment_bytes": 155468,
+        "fragment_sha256": "d045732966e85bbaa6ce22982a8f3406ec777c90000d0871c281e0a9a52d12fd",
+        "national_frames": 194,
+        "national_roster": 195,
+        "display_geometry": "@d3-maps/atlas@1.0.0 countries-110m; D3 Equal Earth; 29 native-Overture-derived small-country locator points",
+        "metric_denominator": "identified_buildings including unknown",
+        "source_table_sha256": "a63e87bcc6e231e36506e6d87444991bebdf5e1e94fab75d4215c1ab4f17f72a",
+        "no_new_scientific_result": true,
+        "private_repository_scope": "Personal private staging; no BIT migration or Forge code/scientific approval asserted"
+      },
+      "created_at": "2026-11-14T18:32:35.743Z"
+    }
+  },
+  "work_session_receipt": {
+    "id": "72540ddd-edef-40a4-9939-da3e7f1983fc",
+    "kind": "work_session",
+    "status": "completed",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "72540ddd-edef-40a4-9939-da3e7f1983fc",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-country-map-20261114-start",
+      "request_hash": "07930e8360b2aadc783dcd5a5d591cc7e00155bd541c6ed0656811a3d0b40938",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Create and verify an interactive country choropleth of the completed audited global Overture 2026-10-21.0 WBGT results, preserving count/share denominators and missing/unknown states, using sourced display geometry. Keep reproducible map sources and audit in the user's private jianzbit GitHub repository; log a hash-pinned artifact in Forge. This adds presentation, not a rerun, new scientific finding or BIT approval.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "completed",
+      "summary": "Built and visually inspected the interactive national choropleth from immutable audited global data commit9479ad87bf902600f091ce802e74e3b849a068e5. All195 national roster rows are accessible;194 have computed results and PSE remains null/hatch. Embed sourced177-feature atlas geometry and29 native-country locator points, ISO3 joins with two documented legacy display aliases, count/identified-share controls and explicit heat unknowns. Conservation/share/join checks and browser checks (class fills, counts, country click/selector, SGP unknowns, PSE missingness,736px/320px,light/dark,zero errors) pass. Reproducible sources, license and audits are pushed privately at092e0f7308d1a2b4db06f44f3e33ae6a089731ae and verified via the GitHub connector. Hash-pinned artifact is recorded. No global rerun, public publication, BIT migration, code consultation or scientific approval is claimed.",
+      "completion": {
+        "outcome": "completed",
+        "summary": "Built and visually inspected the interactive national choropleth from immutable audited global data commit9479ad87bf902600f091ce802e74e3b849a068e5. All195 national roster rows are accessible;194 have computed results and PSE remains null/hatch. Embed sourced177-feature atlas geometry and29 native-country locator points, ISO3 joins with two documented legacy display aliases, count/identified-share controls and explicit heat unknowns. Conservation/share/join checks and browser checks (class fills, counts, country click/selector, SGP unknowns, PSE missingness,736px/320px,light/dark,zero errors) pass. Reproducible sources, license and audits are pushed privately at092e0f7308d1a2b4db06f44f3e33ae6a089731ae and verified via the GitHub connector. Hash-pinned artifact is recorded. No global rerun, public publication, BIT migration, code consultation or scientific approval is claimed.",
+        "session_id": "72540ddd-edef-40a4-9939-da3e7f1983fc",
+        "finding_ids": [],
+        "artifact_ids": [
+          "3d898df7-8879-4096-8fd7-3048b3702855"
+        ],
+        "idempotency_key": "wbgt-country-map-20261114-completed",
+        "no_durable_finding_reason": "Routine scientific-result presentation of an already completed and audited run. No new inference, experiment, method adoption or physical validation was performed."
+      },
+      "finish_key": "wbgt-country-map-20261114-completed",
+      "finish_hash": "80fdc3af9b66d1cd59a12e1e322fdc54fa7361c069f42bad2a327365d12dc0da",
+      "created_at": "2026-11-14T18:27:03.629Z",
+      "finished_at": "2026-11-14T18:32:52.487Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  }
+}
