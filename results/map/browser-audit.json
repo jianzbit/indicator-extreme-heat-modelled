@@ -1,0 +1,22 @@
+{
+  "initial": "新加坡 · 中及高：233,784 个 · 99.17%\n已识别 235,731 个\n未知 1,947 个（0.83%）",
+  "countryPaths": 177,
+  "points": 29,
+  "selected": 1,
+  "hazardUpdatesMap": true,
+  "missing": "巴勒斯坦 · 很低：国家计算边界缺失，结果未知",
+  "missingFill": "url(#wbgt-no-result)",
+  "sgpUnknown": "新加坡 · 未知覆盖：1,947 个 · 0.83%\n已识别 235,731 个\n未知 1,947 个（0.83%）",
+  "countLegend": "<1万\n1–10万\n10–100万\n100–1,000万\n1,000万–1亿\n≥1亿",
+  "clickSelectsIndia": true,
+  "mobileWidth": {
+    "root": 320,
+    "scroll": 320,
+    "viewport": 320
+  },
+  "darkColors": {
+    "bg": "light-dark(rgb(255 255 255), rgb(24 24 24))",
+    "series": "light-dark(rgb(51 156 255), rgb(131 195 255))"
+  },
+  "errors": []
+}

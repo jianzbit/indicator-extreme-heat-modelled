@@ -1,0 +1,172 @@
+<div id="wbgt-world-exposure">
+  <style>
+    #wbgt-world-exposure { display: grid; gap: calc(var(--font-size-base) * 1); }
+    #wbgt-world-exposure .map-heading { display: grid; gap: calc(var(--font-size-base) * .25); padding-inline-end: 90px; }
+    #wbgt-world-exposure .map-stage { width: 100%; }
+    #wbgt-world-exposure .world-map { display: block; width: 100%; overflow: visible; }
+    #wbgt-world-exposure .country { stroke: var(--background); stroke-width: .55; vector-effect: non-scaling-stroke; }
+    #wbgt-world-exposure .country.selected { stroke: var(--foreground); stroke-width: 1.5; }
+    #wbgt-world-exposure .small-country { stroke: var(--background); stroke-width: 1; }
+    #wbgt-world-exposure .small-country.selected { stroke: var(--foreground); stroke-width: 1.5; }
+    #wbgt-world-exposure .map-detail { display: grid; gap: calc(var(--font-size-base) * .5); }
+    #wbgt-world-exposure .selected-numbers { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * .25) calc(var(--font-size-base) * 1); }
+    #wbgt-world-exposure .map-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--font-size-base) * .5); }
+    #wbgt-world-exposure .legend-item { display: flex; align-items: center; gap: calc(var(--font-size-base) * .4); }
+    #wbgt-world-exposure .legend-swatch { width: calc(var(--font-size-base) * 1.1); height: calc(var(--font-size-base) * .7); flex: 0 0 auto; }
+    #wbgt-world-exposure .map-foot { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * .25) calc(var(--font-size-base) * .8); }
+    @media (min-width: 600px) { #wbgt-world-exposure .map-legend { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  </style>
+  <div class="map-heading">
+    <h3>全球 building 热危险暴露</h3>
+    <div class="text-small text-muted">Overture 2026-10-21.0 · 历史热危险模型 · 194 / 195 国有结果</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" for="wbgt-hazard">热危险等级
+      <select class="form-select" id="wbgt-hazard">
+        <option value="medium_high">中及高</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option><option value="very_low">很低</option><option value="unknown">未知覆盖</option>
+      </select>
+    </label>
+    <label class="form-label" for="wbgt-metric">地图数值
+      <select class="form-select" id="wbgt-metric">
+        <option value="share">占已识别 building 的比例</option><option value="count">building 数量</option>
+      </select>
+    </label>
+  </div>
+  <div class="map-stage">
+    <svg class="world-map" role="img" aria-labelledby="wbgt-map-title wbgt-map-desc">
+      <title id="wbgt-map-title">各国已识别 building 的中及高热危险暴露比例</title>
+      <desc id="wbgt-map-desc">国家汇总地图。小国用圆点定位，可在下方国家选择框查看所有国家。巴勒斯坦因计算边界缺失没有结果；灰色是名单外地区。数值不是国家面积内的均匀热危险等级。</desc>
+    </svg>
+  </div>
+  <div class="map-legend text-small" aria-label="地图数值图例"></div>
+  <div class="viz-row text-small text-muted">
+    <span>斜线：缺少国家结果</span><span>灰色：195 国名单外</span><span>圆点：小国定位</span>
+  </div>
+  <div class="map-detail">
+    <label class="form-label" for="wbgt-country">国家
+      <select class="form-select" id="wbgt-country" aria-label="选择国家查看数量、比例及未知覆盖"></select>
+    </label>
+    <div class="selected-numbers tabular-nums" aria-live="polite"></div>
+  </div>
+  <div class="map-foot text-small text-muted">
+    <span>比例分母含未知；边界简化仅用于显示</span>
+    <span>地理归属未定：5,294,148 个</span>
+    <a href="https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/9479ad87bf902600f091ce802e74e3b849a068e5/results/global" target="_blank" rel="noopener noreferrer">私有 GitHub 结果</a>
+    <a href="https://datacatalog.worldbank.org/search/dataset/0040194/global-extreme-heat-hazard" target="_blank" rel="noopener noreferrer">World Bank 热危险来源</a>
+  </div>
+  <script type="application/json" data-map-data>__MAP_DATA__</script>
+  <script type="application/json" data-map-geometry>__MAP_GEOMETRY__</script>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(() => {
+  const root = document.getElementById('wbgt-world-exposure');
+  const stage = root.querySelector('.map-stage');
+  const svg = root.querySelector('.world-map');
+  const detail = root.querySelector('.selected-numbers');
+  if (!window.d3 || !window.topojson) { detail.textContent = '地图组件未载入，请重新打开。'; detail.setAttribute('role','alert'); return; }
+  const data = JSON.parse(root.querySelector('[data-map-data]').textContent);
+  const world = JSON.parse(root.querySelector('[data-map-geometry]').textContent);
+  const features = topojson.feature(world, world.objects.features).features;
+  features.forEach(f => { f.properties.id = data.display_id_aliases[f.properties.id] || f.properties.id; });
+  const records = new Map(data.countries.map(r => [r.iso3, r]));
+  const countries = root.querySelector('#wbgt-country');
+  const hazard = root.querySelector('#wbgt-hazard');
+  const metric = root.querySelector('#wbgt-metric');
+  const labels = {medium_high:'中及高', high:'高', medium:'中', low:'低', very_low:'很低', unknown:'未知覆盖'};
+  const regionNames = new Intl.DisplayNames(['zh-Hans'], {type:'region'});
+  const number = new Intl.NumberFormat('zh-Hans');
+  const shortNumber = new Intl.NumberFormat('zh-Hans', {notation:'compact', maximumFractionDigits:1});
+  const name = r => r.alpha2 ? regionNames.of(r.alpha2) : r.name;
+  data.countries.sort((a,b) => name(a).localeCompare(name(b),'zh-Hans')).forEach(r => {
+    const o = document.createElement('option'); o.value=r.iso3; o.textContent=`${name(r)} · ${r.iso3}`; countries.append(o);
+  });
+  const state = {hazard:'medium_high', metric:'share', country:'SGP'};
+  const validHazards = Object.keys(labels);
+  const ns='http://www.w3.org/2000/svg';
+  const create = (tag, attrs, parent) => {
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); parent.append(el); return el;
+  };
+  const defs = create('defs',{},svg);
+  const pattern=create('pattern',{id:'wbgt-no-result',width:6,height:6,patternUnits:'userSpaceOnUse'},defs);
+  create('rect',{width:6,height:6,fill:'var(--muted)'},pattern);
+  create('path',{d:'M-1,1L1,-1M0,6L6,0M5,7L7,5',fill:'none',stroke:'var(--muted-foreground)','stroke-width':1},pattern);
+  const mapLayer=create('g',{},svg);
+  const pointsLayer=create('g',{},svg);
+  const values = r => {
+    if (!r || r.total===null) return null;
+    const count = state.hazard==='medium_high' ? r.medium+r.high : r[state.hazard];
+    return {count, share:r.total>0 ? count/r.total*100 : null};
+  };
+  const percent = x => x===null ? '无分母' : `${x>0 && x<.01?'<0.01':x.toFixed(2)}%`;
+  const cutpoints = () => state.metric==='count' ? [0,1e4,1e5,1e6,1e7,1e8] : state.hazard==='unknown' ? [0,.1,1,5,20,100] : [0,20,40,60,80,100];
+  const bin = value => {
+    if (value===0) return 0;
+    const cuts=cutpoints();
+    if(state.metric==='count') { for(let i=1;i<cuts.length;i++) if(value<cuts[i]) return i-1; return 5; }
+    for(let i=1;i<cuts.length;i++) if(value<=cuts[i]) return i; return 5;
+  };
+  const fill = r => {
+    const v=values(r); if(!r) return 'var(--muted)';
+    if(!v || v[state.metric]===null) return 'url(#wbgt-no-result)';
+    return `color-mix(in srgb, var(--viz-series-1) ${[8,24,42,61,80,100][bin(v[state.metric])]}%, var(--background))`;
+  };
+  const valueText = r => {const v=values(r); return v ? `${number.format(v.count)} 个 · ${percent(v.share)}` : '国家计算边界缺失，结果未知';};
+  let projection;
+  const selected = () => {
+    root.querySelectorAll('.country,.small-country').forEach(el=>el.classList.toggle('selected',el.dataset.country===state.country));
+    const r=records.get(state.country), v=values(r); detail.replaceChildren();
+    const add=s=>{const span=document.createElement('span');span.textContent=s;detail.append(span);};
+    add(`${name(r)} · ${labels[state.hazard]}：${valueText(r)}`);
+    if(v) {add(`已识别 ${number.format(r.total)} 个`);add(`未知 ${number.format(r.unknown)} 个（${percent(r.unknown/r.total*100)}）`);}
+  };
+  const choose = iso => {if(!records.has(iso))return;state.country=iso;countries.value=iso;selected();save();};
+  function draw() {
+    const width=Math.max(280,stage.getBoundingClientRect().width), height=width*.54;
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`); svg.setAttribute('height',height);
+    projection=d3.geoEqualEarth().fitExtent([[3,3],[width-3,height-3]],{type:'Sphere'});
+    const path=d3.geoPath(projection);
+    mapLayer.replaceChildren();pointsLayer.replaceChildren();
+    features.forEach(f=>{
+      const iso=f.properties.id, r=records.get(iso);
+      const el=create('path',{d:path(f),fill:fill(r),class:`country${r?' cursor-interaction':''}`,'data-country':iso},mapLayer);
+      el.setAttribute('data-tooltip',r?`${name(r)} · ${labels[state.hazard]}：${valueText(r)}`:`${f.properties.name} · 195 国名单外`);
+      if(r)el.addEventListener('click',()=>choose(iso));
+    });
+    const mapped=new Set(features.map(f=>f.properties.id));
+    data.countries.filter(r=>!mapped.has(r.iso3)&&r.point).forEach(r=>{
+      const p=projection(r.point);
+      const el=create('circle',{cx:p[0],cy:p[1],r:3.8,fill:fill(r),class:'small-country cursor-interaction','data-country':r.iso3,'data-tooltip':`${name(r)} · ${labels[state.hazard]}：${valueText(r)}`},pointsLayer);
+      el.addEventListener('click',()=>choose(r.iso3));
+    });
+    const legend=root.querySelector('.map-legend');legend.replaceChildren();
+    const text = state.metric==='count' ? ['<1万','1–10万','10–100万','100–1,000万','1,000万–1亿','≥1亿'] : state.hazard==='unknown' ? ['0%','>0–0.1%','>0.1–1%','>1–5%','>5–20%','>20%'] : ['0%','>0–20%','>20–40%','>40–60%','>60–80%','>80–100%'];
+    text.forEach((label,i)=>{
+      const el=document.createElement('span');el.className='legend-item';
+      const swatch=document.createElement('span');swatch.className='legend-swatch';swatch.style.background=`color-mix(in srgb, var(--viz-series-1) ${[8,24,42,61,80,100][i]}%, var(--background))`;swatch.setAttribute('aria-hidden','true');
+      const labelEl=document.createElement('span');labelEl.textContent=label;el.append(swatch,labelEl);legend.append(el);
+    });
+    root.querySelector('#wbgt-map-title').textContent=`各国已识别 building 的${labels[state.hazard]}热危险${state.metric==='count'?'数量':'比例'}`;
+    selected();
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{indicator:'p-1057ea4f934b286c7612',country:state.country,hazard:state.hazard,metric:state.metric,denominator:'identified_buildings'},privateContent:{...state}}).catch(()=>{});
+  }
+  function restore(snapshot) {
+    const s=snapshot?.privateContent || snapshot?.modelContent || {};
+    if(validHazards.includes(s.hazard))state.hazard=s.hazard;
+    if(['share','count'].includes(s.metric))state.metric=s.metric;
+    if(records.has(s.country))state.country=s.country;
+    hazard.value=state.hazard;metric.value=state.metric;countries.value=state.country;
+  }
+  hazard.addEventListener('change',()=>{state.hazard=hazard.value;draw();save();});
+  metric.addEventListener('change',()=>{state.metric=metric.value;draw();save();});
+  countries.addEventListener('change',()=>choose(countries.value));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);draw();}});
+  new ResizeObserver(draw).observe(stage);
+  draw();
+})();
+</script>

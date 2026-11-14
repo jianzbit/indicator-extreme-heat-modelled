@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "Presentation/data-join checks, not new physical validation",
+  "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+  "country_csv_sha256": "a63e87bcc6e231e36506e6d87444991bebdf5e1e94fab75d4215c1ab4f17f72a",
+  "template_sha256": "cda66b4d93ece4b02cbfb1ac4a0ebb16ce4dfbca15cb5604a1b87c682cbe1f1c",
+  "geometry_sha256": "c3791187af0ef51b0d238c156058399fc9603c9974f960eb2889cdbee268a736",
+  "geometry_source": "https://esm.sh/@d3-maps/atlas@1.0.0/world/countries/countries-110m",
+  "display_only_id_aliases": {
+    "SDS": "SSD",
+    "PSX": "PSE"
+  },
+  "fragment_sha256": "d045732966e85bbaa6ce22982a8f3406ec777c90000d0871c281e0a9a52d12fd",
+  "fragment_bytes": 155468,
+  "national_rows": 195,
+  "processed_national_rows": 194,
+  "null_national_results": [
+    "PSE"
+  ],
+  "atlas_features": 177,
+  "national_polygon_matches": 166,
+  "small_country_point_count": 29,
+  "small_country_point_source": "Point on original Overture country geometry; marker is a country locator, not a building",
+  "geographic_diagnostics_excluded_from_country_map": {
+    "__UNASSIGNED__": 5291271,
+    "__AMBIGUOUS__": 2877,
+    "__UNLOCATED__": 0
+  },
+  "checks": [
+    "195 national rows preserved; PSE null, not zero",
+    "all national class counts conserve",
+    "all identified-denominator shares recomputed",
+    "all small-country markers inside original country polygons",
+    "exact ISO3 joins after two declared atlas legacy-ID aliases",
+    "non-national atlas shapes are not assigned national values",
+    "no remote data requests in fragment",
+    "embedded verified geometry under 1 MB"
+  ]
+}
