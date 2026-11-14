@@ -1,0 +1,85 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "result_url": "https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/9479ad87bf902600f091ce802e74e3b849a068e5/results/global",
+  "result_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+  "archive_id": "c23d97e1-8ba6-490f-9919-a06f7699507a",
+  "experiment_id": "a23a5714-1654-427c-9853-723a150f6102",
+  "finding_id": "1e17a0fe-901d-4d11-89b4-c2d0db66541d",
+  "work_session": {
+    "id": "bb458783-1acc-427e-a638-190fbbe7b1c8",
+    "kind": "work_session",
+    "status": "completed",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "bb458783-1acc-427e-a638-190fbbe7b1c8",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-free-global-execution-20261114-start",
+      "request_hash": "b0c240a8004e24b7c1ec9645f22395d911ce600ae43f9f30e12415ab81d2b47a",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Execute the user-authorized complete global WBGT building exposure job on the empirically verified free-plan-compatible worker, without upgrading the AWS account. Use all512 pinned Overture2026-10-21.0 building fragments, exact global identity resolution, low-memory compact aggregation, country counts/shares and unknown coverage. Enforce an18-hour maximum, preserve source/geometry/accounting receipts, verify all outputs, and sync private jianzbit GitHub and Forge. Prior full-fragment feasibility and negatives are retained.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "completed",
+      "summary": "Completed the user-requested independent global WBGT mapped-building exposure run using all512 latest-verified Overture2026-10-21.0 fragments and2,533,842,612 unique records. National wide/long class counts, identified/assessed percentages, unknown coverage, bounds, source-cell data and provenance are pushed to the user-owned private jianzbit repository. All source/identity/country/cell/class/hash and independent raster export checks pass. Actual result archive, experiment and qualified finding are persisted.194 national frames are computed; PSE is null due to missing boundary. Runtime approximately7h45m; Free plan unchanged, worker automatically shut down. Scientific review, source clarifications, physical accuracy/stock completeness validation and any BIT migration remain pending; no public or institutional approval is asserted.",
+      "completion": {
+        "outcome": "completed",
+        "summary": "Completed the user-requested independent global WBGT mapped-building exposure run using all512 latest-verified Overture2026-10-21.0 fragments and2,533,842,612 unique records. National wide/long class counts, identified/assessed percentages, unknown coverage, bounds, source-cell data and provenance are pushed to the user-owned private jianzbit repository. All source/identity/country/cell/class/hash and independent raster export checks pass. Actual result archive, experiment and qualified finding are persisted.194 national frames are computed; PSE is null due to missing boundary. Runtime approximately7h45m; Free plan unchanged, worker automatically shut down. Scientific review, source clarifications, physical accuracy/stock completeness validation and any BIT migration remain pending; no public or institutional approval is asserted.",
+        "session_id": "bb458783-1acc-427e-a638-190fbbe7b1c8",
+        "finding_ids": [
+          "1e17a0fe-901d-4d11-89b4-c2d0db66541d"
+        ],
+        "artifact_ids": [
+          "ed32e367-7ead-496f-9720-059a81991adb",
+          "c23d97e1-8ba6-490f-9919-a06f7699507a"
+        ],
+        "experiment_ids": [
+          "a23a5714-1654-427c-9853-723a150f6102"
+        ],
+        "idempotency_key": "wbgt-free-global-finish-b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145"
+      },
+      "finish_key": "wbgt-free-global-finish-b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145",
+      "finish_hash": "847dbaaaaec7028359f366507d2b762d4882a492addd5f34dd34a402753c9f9f",
+      "created_at": "2026-11-14T07:40:50.460Z",
+      "finished_at": "2026-11-14T18:23:03.478Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  },
+  "independent_export_audit": {
+    "status": "passed",
+    "scope": "Complete mapped-source accounting and independent cell-class/export audit; physical accuracy not established",
+    "source_fragments": 512,
+    "source_rows": 2533842612,
+    "unique_gers_ids": 2533842612,
+    "assessed_buildings": 2533717520,
+    "unknown_buildings": 125092,
+    "global_class_counts_including_unassigned": {
+      "high": 664879818,
+      "medium": 1053421598,
+      "low": 568841416,
+      "very_low": 246574688,
+      "unknown": 125092
+    },
+    "country_rows": 223,
+    "main_national_rows": 195,
+    "source_cell_rows_checked": 1273990,
+    "missing_roster_boundaries": [
+      "PSE"
+    ],
+    "run_signature": "b050b40b8029feacbc80a748c9cf1b5237567f8cf7983e384c032698886a3145",
+    "input_code_sha256": "0bf5c07f7cdd1f85fe91e9badd8993b081dcd09ec91754ff3eb49826d64f28b6",
+    "checks": [
+      "512 pinned source fragments accounted",
+      "all 16 identity buckets accounted",
+      "country/class/cell/global counts conserve",
+      "all source-cell classes match original heat bands",
+      "reported shares and missingness bounds recomputed",
+      "195-country roster and null boundary semantics",
+      "export hashes match retained bytes"
+    ]
+  },
+  "science_review": "pending; no BIT migration or independent physical validation claimed"
+}

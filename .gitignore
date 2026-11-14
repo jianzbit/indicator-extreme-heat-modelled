@@ -7,4 +7,5 @@ results/global/boundaries.json
 results/global/aggregation/
 results/global/run.log
 results/global/export-audit.log
+results/global/progress.json
 results/global/outputs/country-cell-counts.csv
