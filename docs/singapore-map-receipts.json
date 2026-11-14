@@ -1,0 +1,131 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "source_commit": "66f015bfb7f11a1f669374b2aaa6427c6c24538e",
+  "source_url": "https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/66f015bfb7f11a1f669374b2aaa6427c6c24538e/results/singapore-map",
+  "point_export_receipt": {
+    "id": "f1ff83ab-2d01-4a47-9c18-2b93ac4026b0",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "f1ff83ab-2d01-4a47-9c18-2b93ac4026b0",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "sgp-full-point-export-66f015bfb7f11a1f669374b2aaa6427c6c24538e",
+      "request_hash": "c8c067a3e3714e3c37b4852c1a245860fe8f3fab3439f31329fa6a886cff8731",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "76b15321-871c-4e03-8ad6-b87135caefc6",
+      "title": "Complete Singapore mapped building-point export with GERS IDs and native heat membership",
+      "uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/66f015bfb7f11a1f669374b2aaa6427c6c24538e/results/singapore-map/building-points.parquet",
+      "sha256": "c62eff6727db71b898baf8b66703aa3518adc455579911a0c7b8e72753834ff5",
+      "media_type": "application/vnd.apache.parquet",
+      "bytes": "9620565",
+      "content_text": null,
+      "provenance": {
+        "release": "2026-10-21.0",
+        "sampled": false,
+        "code_commit": "66f015bfb7f11a1f669374b2aaa6427c6c24538e",
+        "class_counts": {
+          "low": 0,
+          "high": 0,
+          "medium": 233784,
+          "unknown": 1947,
+          "very_low": 0
+        },
+        "private_scope": "Personal private repository; no BIT migration or scientific/code approval",
+        "unknown_reason": "All1947 encounter exact-zero source raster values whose semantics remain unverified",
+        "building_points": 235731,
+        "source_partition": "00339",
+        "source_global_artifact": "c23d97e1-8ba6-490f-9919-a06f7699507a",
+        "source_global_data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+        "unique_country_assignment": true,
+        "original_GERS_ids_and_coordinates": true,
+        "original_polygon_point_on_surface": true,
+        "exact_country_and_25_native_cell_matches": true
+      },
+      "created_at": "2026-11-14T18:48:24.303Z"
+    }
+  },
+  "display_audit_receipt": {
+    "id": "2a734423-9f08-4492-9cd9-00db154a9b5c",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "2a734423-9f08-4492-9cd9-00db154a9b5c",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "sgp-full-point-map-audit-66f015bfb7f11a1f669374b2aaa6427c6c24538e",
+      "request_hash": "615dbe20f061ee8d4470ab75830672e65029c60d28b9a65eb094172ea8b4b3e4",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "76b15321-871c-4e03-8ad6-b87135caefc6",
+      "title": "Zoomable Singapore building-point / original heat-cell overlay: source and browser audit",
+      "uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/66f015bfb7f11a1f669374b2aaa6427c6c24538e/results/singapore-map/display-audit.json",
+      "sha256": "8c6108edd829a2f5d8714026317918e050fb1492a091c137dce500abdeab1711",
+      "media_type": "application/json",
+      "bytes": null,
+      "content_text": null,
+      "provenance": {
+        "code_commit": "66f015bfb7f11a1f669374b2aaa6427c6c24538e",
+        "map_default": "main island and primary islands235728 points; full extent includes3 eastern-island points",
+        "browser_audit": "passed: actual point pixels painted, all235731 visible at full extent,1947 unknown,0 high; zoom,pan,point/cell inspection,numeric point selection,layer controls,320px layout and light/dark; zero runtime errors",
+        "basemap_source": "URA Master Plan 2025 Planning Area Boundary (No Sea), official datasetd_2cc750190544007400b2cfd5d7f53209; original pinned Overture surrounding countries",
+        "fragment_bytes": 972886,
+        "fragment_sha256": "b04dcbf3569c025e420edddceb0c5ea1922d151ddf7a509113229c15cda0dbe7",
+        "scientific_scope": "Historical modelled outdoor mapped-record exposure; no interpolation/downscaling, physical stock completeness validation or scientific approval",
+        "context_heat_cells": 120,
+        "all_points_embedded": 235731,
+        "native_grid_degrees": [
+          0.08333,
+          0.08333
+        ],
+        "basemap_source_sha256": "e6ecc1743de5c39ec154a30b3b8037896fbc6c5f863e10c7dbfd77de12706c9c",
+        "basemap_planning_areas": 55,
+        "export_rows_remain_distinct": true,
+        "original_class_assignment_retained": true,
+        "display_coordinate_precision_degrees": 0.00001,
+        "visual_coincident_coordinate_pairs_after_rounding": 33
+      },
+      "created_at": "2026-11-14T18:48:23.376Z"
+    }
+  },
+  "work_session_receipt": {
+    "id": "76b15321-871c-4e03-8ad6-b87135caefc6",
+    "kind": "work_session",
+    "status": "completed",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "76b15321-871c-4e03-8ad6-b87135caefc6",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-singapore-point-map-20261114-start",
+      "request_hash": "17b1f1f739146ec820f4e24778c2fcc342dade66e67c9deb86e3caa21ab873f2",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Create a zoomable Singapore point-and-native-heat-cell overlay using every building point from the same pinned Overture 2026-10-21.0 mapped frame. Recover exact source points, reconcile country/cell/class counts against completed national outputs, show each point's hazard or unknown status, preserve original native raster values/resolution, source regional basemap geometry, and retain exports, display/code checks and immutable provenance privately on GitHub and in Forge. This is not a global rerun or scientific approval.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "completed",
+      "summary": "Completed the requested zoomable Singapore building-point / extreme-heat-cell overlay and private GitHub/Forge provenance. Recovered all235731 original polygon representative points with GERS IDs and full-precision coordinates from pinned Overture2026-10-21.0. All national/class counts and25 native-cell counts exactly match the completed global result:233784 medium,1947 unknown from unverified raster-zero semantics,0 other classes. Embedded all points without sampling,120 original approximately9.3km source cells,55 official URA planning areas and pinned regional country context. Kept original membership while rounding display locations only below1m; full source IDs/coordinates retained in point exports. Zoom,pan,point and native-cell inspection,numeric selection,record-lookup prompt,filters and layers verified; all235731 visible at full extent,1947 unknown,0 high,actual paint pixels,320px mobile and light/dark inspected with zero runtime errors. Private immutable source/output commit66f015bfb7f11a1f669374b2aaa6427c6c24538e pushed; remote display-audit Git blob exactly matches local. Hash-pinned point and display artifacts persisted. No global rerun, heat interpolation/downscaling,BIT migration,scientific approval or code consultation claimed.",
+      "completion": {
+        "outcome": "completed",
+        "summary": "Completed the requested zoomable Singapore building-point / extreme-heat-cell overlay and private GitHub/Forge provenance. Recovered all235731 original polygon representative points with GERS IDs and full-precision coordinates from pinned Overture2026-10-21.0. All national/class counts and25 native-cell counts exactly match the completed global result:233784 medium,1947 unknown from unverified raster-zero semantics,0 other classes. Embedded all points without sampling,120 original approximately9.3km source cells,55 official URA planning areas and pinned regional country context. Kept original membership while rounding display locations only below1m; full source IDs/coordinates retained in point exports. Zoom,pan,point and native-cell inspection,numeric selection,record-lookup prompt,filters and layers verified; all235731 visible at full extent,1947 unknown,0 high,actual paint pixels,320px mobile and light/dark inspected with zero runtime errors. Private immutable source/output commit66f015bfb7f11a1f669374b2aaa6427c6c24538e pushed; remote display-audit Git blob exactly matches local. Hash-pinned point and display artifacts persisted. No global rerun, heat interpolation/downscaling,BIT migration,scientific approval or code consultation claimed.",
+        "session_id": "76b15321-871c-4e03-8ad6-b87135caefc6",
+        "finding_ids": [],
+        "artifact_ids": [
+          "f1ff83ab-2d01-4a47-9c18-2b93ac4026b0",
+          "2a734423-9f08-4492-9cd9-00db154a9b5c"
+        ],
+        "idempotency_key": "wbgt-singapore-point-map-20261114-complete",
+        "no_durable_finding_reason": "Presentation and exact record recovery of the already audited Singapore national frame. Existing scientific counts and source qualifications are preserved; no new heat surface, inference, physical-validation finding or method adoption is claimed."
+      },
+      "finish_key": "wbgt-singapore-point-map-20261114-complete",
+      "finish_hash": "c280ed57d0b15219c12760051dbd3f3291737329db9501f269d3859ba4eb79be",
+      "created_at": "2026-11-14T18:37:17.354Z",
+      "finished_at": "2026-11-14T18:49:08.038Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  }
+}

@@ -17,5 +17,9 @@
     "scroll": 320,
     "viewport": 320
   },
-  "errors": []
+  "errors": [],
+  "pointLayerClearsPixels": true,
+  "nativeCellInspection": "格网 4599886 · 中 · 33,350 个新加坡建筑点\nWBGT RP5 / RP20 / RP100：29.47°C / 29.85°C / 30.13°C",
+  "completeRecordActionContainsPointNumber": true,
+  "completeRecordActionContainsNativeCell": true
 }
