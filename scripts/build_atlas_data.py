@@ -54,7 +54,7 @@ def main():
     for feature in city_source['features']:
         p=feature['properties'];iso=aliases.get(p.get('ADM0_A3'),p.get('ADM0_A3'))
         if iso not in {r['iso3'] for r in countries}:continue
-        city_rows.append({'name':p.get('NAME_ZH') or p['NAME'],'english':p['NAME'],'country':iso,'point':feature['geometry']['coordinates']})
+        city_rows.append({'name':p.get('NAME_ZH') or p['NAME'],'english':p.get('NAME_EN') or p['NAME'],'country':iso,'point':feature['geometry']['coordinates']})
     basemap_style=json.loads((ROOT/'atlas/vendor/basemap-positron.json').read_text())
     for layer in basemap_style['layers']:
         layer['id']='street-'+layer['id']

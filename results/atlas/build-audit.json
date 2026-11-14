@@ -1,9 +1,9 @@
 {
   "status": "built",
-  "hosted_html_bytes": 12386124,
-  "offline_html_bytes": 38590277,
-  "hosted_html_sha256": "4ead2f5345998d793d062a2b9fec1233a785740764f884d5b386cf469ea4abe6",
-  "offline_html_sha256": "2784e96bdd23efcdd83681d20e508375bbe02604e35924c74e66677075fbe13e",
+  "hosted_html_bytes": 12386135,
+  "offline_html_bytes": 38590288,
+  "hosted_html_sha256": "a2ce9820763bd07d0ee68eb7b145a0be4c951328bc1e358027700306b2a9d8c8",
+  "offline_html_sha256": "7d5c22c8817e1ff16b389e26020282ab07999e96ea0cdc7fe5fac12f767dd3a4",
   "point_worker_bytes": 386562,
   "map_worker_bytes": 519309,
   "source_data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
