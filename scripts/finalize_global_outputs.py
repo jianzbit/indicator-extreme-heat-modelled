@@ -33,10 +33,16 @@ def main():
     work=ROOT/'results/global';out=work/'outputs'
     audit=json.loads((out/'independent-export-audit.json').read_text())
     assert audit['status']=='passed'and audit['source_fragments']==512
+    completed_path=ROOT/'data/infrastructure/free-tier-global/completion-metadata.json'
+    if args.publish_private and completed_path.exists():
+        prior=json.loads(completed_path.read_text())
+        if prior.get('result_commit') and prior['audit']['run_signature']==audit['run_signature']:
+            print(json.dumps(prior))
+            return
     receipt=json.loads((ROOT/'data/infrastructure/free-tier-global/launch-receipt.json').read_text())
     archive=ROOT/'data/infrastructure/free-tier-global/global-output.tar.gz'
     compressed=out/'country-cell-counts.csv.gz'
-    with (out/'country-cell-counts.csv').open('rb')as source,gzip.open(compressed,'wb')as dest:
+    with (out/'country-cell-counts.csv').open('rb')as source,gzip.GzipFile(filename=str(compressed),mode='wb',mtime=0)as dest:
         for block in iter(lambda:source.read(4*1024*1024),b''):dest.write(block)
     selected=[out/name for name in ['countries.csv','country-hazard-classes.csv','countries.json',
               'validation.json','independent-export-audit.json','country-cell-counts.csv.gz']]
@@ -63,6 +69,11 @@ def main():
         "The full retained private archive contains original country geometry, compact identity-bucket aggregates, source receipts and logs. "
         "Its stable URI and SHA-256 are recorded in `release-manifest.json`; it contains no worker account credentials. "
         "The compressed native-cell table can be decompressed to reproduce the independently audited raw CSV hash.\n")
+    report += ("\nSources: [World Bank heat catalog](https://datacatalog.worldbank.org/search/dataset/0040194/global-extreme-heat-hazard) "
+               "and [Overture 2026-10-21.0](https://docs.overturemaps.org/blog/2026/10/21/release-notes/). "
+               "World Bank heat data: CC BY 4.0. Overture buildings: ODbL-1.0. "
+               "Attribution: © OpenStreetMap contributors, Overture Maps Foundation. "
+               "Retain the source notices and methodology with redistributed results.\n")
     readme=work/'README.md';readme.write_text(report);selected.append(readme)
     metadata={'status':'audited_global_mapped_frame_ready_for_private_review','audit':audit,
               'archive_uri':f"s3://{receipt['bucket']}/{receipt['result_key']}",
