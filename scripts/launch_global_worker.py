@@ -21,13 +21,15 @@ REGION = "us-west-2"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launch", action="store_true")
-    parser.add_argument("--plan", choices=["global32", "free-tier-benchmark"], default="global32")
+    parser.add_argument("--plan", choices=["global32", "free-tier-benchmark", "free-tier-global"], default="global32")
     parser.add_argument("--attempt", type=int, default=1)
     args = parser.parse_args()
     state = ROOT / "data/infrastructure"
-    small = args.plan == "free-tier-benchmark"
+    small = args.plan != "global32"
+    benchmark = args.plan == "free-tier-benchmark"
+    hours = 1 if benchmark else (18 if small else 6)
     if small:
-        state = state / "free-tier-benchmark"
+        state = state / args.plan
     if args.attempt != 1:
         state = state / f"attempt-{args.attempt}"
     state.mkdir(parents=True, exist_ok=True)
@@ -40,10 +42,10 @@ def main():
     else:
         receipt = {"client_token": "wbgt-20261114-" + hashlib.sha256(str(time.time_ns()).encode()).hexdigest()[:16],
                    "plan": args.plan, "region": REGION,
-                   "instance_type": "m7i-flex.large" if small else "c7i.8xlarge", "max_hours": 1 if small else 6,
+                   "instance_type": "m7i-flex.large" if small else "c7i.8xlarge", "max_hours": hours,
                    "compute_usd_per_hour": 0.09576 if small else 1.428,
-                   "max_instance_time_usd": 0.09576 if small else 8.568,
-                   "root_gib": 40 if small else 400,
+                   "max_instance_time_usd": round(0.09576*hours,6) if small else 8.568,
+                   "root_gib": 40 if benchmark else 400,
                    "network_ingress": "none", "worker_credentials": "none"}
         receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     # Package public-source bytes and code, excluding credentials and all infrastructure state.
@@ -82,12 +84,12 @@ def main():
     s3.upload_file(str(archive), bucket, "input/task.tar.gz")
     s3.put_object(Bucket=bucket, Key="output/progress.json", Body=b'{"worker_state":"launching"}')
     def signed(operation, key):
-        return s3.generate_presigned_url(operation, Params={"Bucket":bucket,"Key":key}, ExpiresIn=25200)
+        return s3.generate_presigned_url(operation, Params={"Bucket":bucket,"Key":key}, ExpiresIn=(hours+1)*3600)
     transfer = {"progress_put_url": signed("put_object", "output/progress.json"),
                 "result_put_url": signed("put_object", "output/global-output.tar.gz"),
-                "workers": 1 if small else 20, "fragment_limit": 1 if small else None,
+                "workers": 1 if small else 20, "fragment_limit": 1 if benchmark else None,
                 "dedup_memory": "2GB" if small else "32GB", "dedup_threads": 2 if small else 16,
-                "max_run_seconds": 2700 if small else 19800}
+                "max_run_seconds": 2700 if benchmark else (hours*3600-1800)}
     task_url = signed("get_object", "input/task.tar.gz")
     transfer_b64 = base64.b64encode(json.dumps(transfer).encode()).decode()
     task_b64 = base64.b64encode(task_url.encode()).decode()
@@ -95,7 +97,7 @@ def main():
     userdata = f'''#!/bin/bash
 set -eu
 umask 077
-shutdown -h +{60 if small else 360}
+shutdown -h +{hours*60}
 trap 'shutdown -h now' EXIT
 mkdir -p /opt/wbgt
 python3 - <<'EARLY'

@@ -1,0 +1,33 @@
+{
+  "scope": "One complete purposive fragment; no national/global estimate",
+  "source_rows": 5002132,
+  "unique_ids": 5002132,
+  "duplicates": 0,
+  "conflicts": 0,
+  "cloud_seconds": 39.62776589393616,
+  "local_seconds": 189.0837378501892,
+  "cloud_instance": "m7i-flex.large; 2 vCPU, 8 GiB",
+  "scan_workers": 1,
+  "dedup_memory_limit": "2GB",
+  "source_projected_batches_sha256": "c53516541f4c68bfa631f76cb1b2650b08b157a8b25652cf84e88299b9baf529",
+  "run_signature": "0e9610172c71e400d93058973fdaa29cb223318a72f06f51fe8d0383b309546f",
+  "all_16_bucket_rows_match": true,
+  "source_batch_hash_match": true,
+  "source_fragment": {
+    "bbox": [
+      -180.0,
+      -84.29460906982422,
+      -85.67642211914062,
+      13.96748161315918
+    ],
+    "bytes": 533137080,
+    "id": "00000",
+    "rows": 5002132,
+    "stac_item_sha256": "d20ef26c4b6587ed4b002bee94ba662da6b20635269dda3290bba3013115edf4",
+    "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00000-85375c54-5dfb-57c7-b21d-8b5e5245ad06-c000.zstd.parquet"
+  },
+  "cloud_archive_sha256": "6e4352c796d796a090f4e679deb9adbbd003925d3f19775aa7d27d9fa681e6c1",
+  "cloud_archive_bytes": 83008982,
+  "linear_scan_extrapolation_hours": 5.060070704778286,
+  "extrapolation_limit": "One purposive fragment; sustained CPU/network, geometry complexity, full-global spill and country export are unmeasured."
+}

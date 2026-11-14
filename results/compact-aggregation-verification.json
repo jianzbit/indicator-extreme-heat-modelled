@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "Compact streaming aggregation agrees with reference on one full source fragment",
+  "source_rows": 5002132,
+  "unique_ids": 5002132,
+  "all_16_tables_equal": true,
+  "input_ledger_checksums_verified": true,
+  "memory_limit": "2GB",
+  "national_results_available": false
+}

@@ -12,6 +12,16 @@ Run with `python scripts/launch_global_worker.py --plan free-tier-benchmark --la
 
 The remaining global work may need finer identity buckets and a larger temporary disk to fit 8 GiB efficiently. A long small-machine run could take days; no defensible duration is asserted until measured. Resource and credit limits must be checked before expanding the bounded benchmark.
 
+## Measured feasibility and low-memory full run
+
+The corrected small-worker test completed source fragment `00000`: **5,002,132 rows and 5,002,132 unique IDs**. Computation took **39.63 seconds** on the cloud worker and **189.08 seconds** locally. The consumed source-batch SHA-256 and every one of the 16 resolved identity-bucket tables agree between the two systems. The selected fragment contained no repeated IDs or conflicts. All test instances have terminated. Earlier bootstrap configuration failures are retained as execution limitations; they were corrected before this successful result.
+
+One-fragment linear extrapolation gives approximately **5.06 hours for scanning** the complete source-row count. This is not a full-runtime prediction: the fragment is geographically purposive, and sustained performance, complex geometries and full-scale global ID spill/merge remain unmeasured. A provisional **8-16 hour** planning range allows for global aggregation and slower fragments, with an **18-hour** maximum worker duration.
+
+The full low-memory path streams bucket results into Parquet, merges them through DuckDB and retains only the small country/class count matrix in Python. It avoids holding all 16 global cell tables in Python memory. A new equivalence test compares every output table against the reference implementation, and a complete-fragment check verifies all 16 streamed tables. The full source inventory, identity rules, point method, classifications and country denominators are unchanged.
+
+`--plan free-tier-global` uses the eligible 2-vCPU/8-GiB instance, one scan process, 2-GB native dedup memory, two dedup threads and 400-GiB temporary encrypted storage. The reference maximum instance-time allowance is **USD 1.72368** for 18 hours, with storage/IP/request usage also consuming plan credits. It keeps the existing Free account plan; no plan-upgrade API is called. Both guest shutdown and an independent receipt-scoped local guard enforce the duration. The global output still requires complete catalog and identity conservation checks before any national-result claim.
+
 ## Other routes
 
 An existing research server or Coder workspace could run the same pinned method. The installed Coder CLI currently reports an expired/signed-out session, so no remote workspace capacity was verified. The local workstation currently has approximately **24 GiB free disk**, insufficient for the present full global identity ledger and spill design. A local route would require more temporary storage or a separately validated memory/disk-saving design. None of these routes requires changing the selected Overture inventory or sampling only a subset for the final indicator.

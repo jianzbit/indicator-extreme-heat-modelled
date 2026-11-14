@@ -252,7 +252,7 @@ def scan_fragment(job):
     return receipt
 
 
-def aggregate_bucket(work, bucket, ambiguous_country, signature):
+def aggregate_bucket(work, bucket, ambiguous_country, signature, compact=False):
     dest = work / "aggregation" / f"bucket-{bucket:02}.json"
     if dest.exists():
         result = json.loads(dest.read_text())
@@ -291,6 +291,26 @@ def aggregate_bucket(work, bucket, ambiguous_country, signature):
         FROM grouped
       ) SELECT country,cell,class,reason,count(*) buildings,sum(copies) source_rows
         FROM resolved GROUP BY country,cell,class,reason ORDER BY country,cell,class,reason"""
+    if compact:
+        target = work / "aggregation" / f"bucket-{bucket:02}.parquet"
+        target.parent.mkdir(exist_ok=True)
+        reader = con.sql(query, params=[files, ambiguous_country]).to_arrow_reader(65536)
+        unique_ids = raw_rows = conflicts = 0
+        with pq.ParquetWriter(target, reader.schema, compression="zstd") as writer:
+            for batch in reader:
+                writer.write_batch(batch)
+                n = batch.column(batch.schema.get_field_index("buildings")).to_numpy(zero_copy_only=False)
+                raw = batch.column(batch.schema.get_field_index("source_rows")).to_numpy(zero_copy_only=False)
+                reason = batch.column(batch.schema.get_field_index("reason")).to_numpy(zero_copy_only=False)
+                unique_ids += int(n.sum())
+                raw_rows += int(raw.sum())
+                conflicts += int(n[reason == 7].sum())
+        con.close()
+        result = {"bucket": bucket, "run_signature": signature, "unique_ids": unique_ids,
+                  "raw_rows": raw_rows, "conflicting_ids": conflicts,
+                  "result_table": target.name, "result_sha256": sha(target)}
+        save(dest, result)
+        return result
     rows = con.execute(query, [files, ambiguous_country]).fetchall()
     con.close()
     result = {"bucket": bucket, "run_signature": signature, "rows": rows,
@@ -300,7 +320,8 @@ def aggregate_bucket(work, bucket, ambiguous_country, signature):
     return result
 
 
-def publish_tables(work, boundaries, aggregates, source_rows, signature):
+def publish_tables(work, boundaries, aggregates, source_rows, signature,
+                   precomputed_class_counts=None, cell_table_already_written=False):
     entries = boundaries["countries"] + [
         {"iso3": "__UNASSIGNED__", "name": "No country boundary covers point"},
         {"iso3": "__AMBIGUOUS__", "name": "Multiple country assignments"},
@@ -308,19 +329,25 @@ def publish_tables(work, boundaries, aggregates, source_rows, signature):
     class_counts = np.zeros((len(entries), 5), dtype=np.int64)
     reason_counts = np.zeros((len(entries), len(REASONS)), dtype=np.int64)
     counts = {}
-    for a in aggregates:
-        for country, cell, cls, reason, buildings, raw in a["rows"]:
-            class_counts[country, cls] += buildings
-            reason_counts[country, reason] += buildings
-            key = (country, cell, cls, reason)
-            counts[key] = counts.get(key, 0) + buildings
+    if precomputed_class_counts is not None:
+        class_counts = np.asarray(precomputed_class_counts, dtype=np.int64)
+        if class_counts.shape != (len(entries), 5):
+            raise ValueError("Wrong country/class aggregate dimensions")
+    else:
+        for a in aggregates:
+            for country, cell, cls, reason, buildings, raw in a["rows"]:
+                class_counts[country, cls] += buildings
+                reason_counts[country, reason] += buildings
+                key = (country, cell, cls, reason)
+                counts[key] = counts.get(key, 0) + buildings
     out = work / "outputs"
     out.mkdir(exist_ok=True)
-    with (out / "country-cell-counts.csv").open("w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["iso3", "source_cell", "hazard_class", "sample_status", "buildings"])
-        for (country, cell, cls, reason), n in sorted(counts.items()):
-            writer.writerow([entries[country]["iso3"], cell, CLASSES[cls], REASONS[reason], n])
+    if not cell_table_already_written:
+        with (out / "country-cell-counts.csv").open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["iso3", "source_cell", "hazard_class", "sample_status", "buildings"])
+            for (country, cell, cls, reason), n in sorted(counts.items()):
+                writer.writerow([entries[country]["iso3"], cell, CLASSES[cls], REASONS[reason], n])
     with (ROOT / "config/countries.csv").open(encoding="utf-8-sig") as roster_file:
         roster = list(csv.DictReader(roster_file))
     main_codes = {r["iso3"] for r in roster}
@@ -392,6 +419,39 @@ def publish_tables(work, boundaries, aggregates, source_rows, signature):
     return receipt
 
 
+def publish_compact_tables(work, boundaries, aggregates, source_rows, signature):
+    """Merge bucket tables natively, retaining only 5 x country counts in Python."""
+    files = [str(work / "aggregation" / a["result_table"]) for a in aggregates if a.get("result_table")]
+    for a in aggregates:
+        if a.get("result_table") and sha(work / "aggregation" / a["result_table"]) != a["result_sha256"]:
+            raise ValueError("Compact aggregate checksum mismatch")
+    if not files:
+        raise ValueError("No compact identity aggregates")
+    entries = [c["iso3"] for c in boundaries["countries"]] + ["__UNASSIGNED__", "__AMBIGUOUS__", "__UNLOCATED__"]
+    con = duckdb.connect()
+    con.execute("SET memory_limit=?", [os.environ.get("WBGT_DEDUP_MEMORY", "32GB")])
+    con.execute("SET threads=?", [int(os.environ.get("WBGT_DEDUP_THREADS", "16"))])
+    con.execute("SET temp_directory=?", [str(work / "spill")])
+    con.from_parquet(files).create_view("bucket_counts")
+    con.execute("CREATE TEMP VIEW merged AS SELECT country,cell,class,reason,sum(buildings)::BIGINT buildings "
+                "FROM bucket_counts GROUP BY country,cell,class,reason")
+    class_counts = np.zeros((len(entries), 5), dtype=np.int64)
+    for country, cls, count in con.execute("SELECT country,class,sum(buildings) FROM bucket_counts GROUP BY country,class").fetchall():
+        class_counts[country, cls] = count
+    con.register("country_names", pa.table({"country":range(len(entries)), "iso3":entries}))
+    con.register("class_names", pa.table({"class":range(len(CLASSES)), "hazard_class":CLASSES}))
+    con.register("reason_names", pa.table({"reason":range(len(REASONS)), "sample_status":REASONS}))
+    out = work / "outputs"
+    out.mkdir(exist_ok=True)
+    target = str(out / "country-cell-counts.csv").replace("'", "''")
+    con.execute("COPY (SELECT c.iso3,m.cell source_cell,h.hazard_class,r.sample_status,m.buildings "
+                "FROM merged m JOIN country_names c USING(country) JOIN class_names h USING(class) "
+                "JOIN reason_names r USING(reason) ORDER BY country,cell,class,reason) TO '" + target + "' (HEADER)")
+    con.close()
+    return publish_tables(work, boundaries, aggregates, source_rows, signature,
+                          precomputed_class_counts=class_counts, cell_table_already_written=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", required=True)
@@ -432,7 +492,7 @@ def main():
     save(work / "fragment-receipts.json", sorted(receipts, key=lambda r:r["source"]["id"]))
     aggregates = []
     for bucket in range(16):
-        aggregates.append(aggregate_bucket(work, bucket, len(boundaries["countries"])+1, signature))
+        aggregates.append(aggregate_bucket(work, bucket, len(boundaries["countries"])+1, signature, compact=True))
         progress = {"phase": "identity_aggregation", "completed_buckets": bucket+1, "total_buckets": 16,
                     "elapsed_seconds": time.time()-start}
         save(work / "progress.json", progress)
@@ -451,7 +511,7 @@ def main():
                   "limitation": "Purposive fragment benchmark only; no country coverage or global exposure estimate."}
         save(work / "outputs/validation.json", result)
     else:
-        result = publish_tables(work, boundaries, aggregates, sum(f["rows"] for f in files), signature)
+        result = publish_compact_tables(work, boundaries, aggregates, sum(f["rows"] for f in files), signature)
     save(work / "progress.json", {"phase": "completed", "scope": result["status"],
                                   "elapsed_seconds": time.time()-start})
     print(json.dumps(result), flush=True)

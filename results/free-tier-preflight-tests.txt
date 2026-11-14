@@ -1,4 +1,5 @@
 test_195_country_outputs_and_null_boundary (test_global_wbgt.GlobalChecks.test_195_country_outputs_and_null_boundary) ... ok
+test_compact_aggregation_matches_reference_tables (test_global_wbgt.GlobalChecks.test_compact_aggregation_matches_reference_tables) ... ok
 test_country_overlap_is_not_double_counted (test_global_wbgt.GlobalChecks.test_country_overlap_is_not_double_counted) ... ok
 test_global_id_dedup_and_conflicts (test_global_wbgt.GlobalChecks.test_global_id_dedup_and_conflicts) ... ok
 test_original_geometry_scanner_matches_scalar_pilot (test_global_wbgt.GlobalChecks.test_original_geometry_scanner_matches_scalar_pilot) ... ok
@@ -9,6 +10,6 @@ test_strict_thresholds_and_precedence (test_heat_overlay.HeatOverlayChecks.test_
 test_unknowns_and_return_level_order (test_heat_overlay.HeatOverlayChecks.test_unknowns_and_return_level_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 2.521s
+Ran 10 tests in 1.859s
 
 OK

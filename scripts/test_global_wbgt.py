@@ -68,6 +68,31 @@ class GlobalChecks(unittest.TestCase):
             self.assertEqual(other['status'], 'boundary_missing')
             self.assertEqual(other['identified_buildings'], '')
 
+    def test_compact_aggregation_matches_reference_tables(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            boundaries = {'countries':[{'iso3':'SGP','name':'Singapore'}]}
+            # Two raw fragments contain an exact duplicate, an identity conflict,
+            # a normal low-hazard record and a geographically unassigned record.
+            ids = [uuid.UUID(int=i).bytes for i in (1,2,3,4)]
+            data = [[(ids[0],b'a'*32,0,10,1,0),(ids[1],b'b'*32,0,11,2,0)],
+                    [(ids[0],b'a'*32,0,10,1,0),(ids[1],b'c'*32,0,12,1,0),
+                     (ids[2],b'd'*32,0,13,2,0),(ids[3],b'e'*32,1,14,3,0)]]
+            for work in [root/'reference',root/'compact']:
+                for i,rows in enumerate(data):
+                    p=work/'shards'/str(i);p.mkdir(parents=True)
+                    t=pa.Table.from_pylist([dict(zip(g.SCHEMA.names,r))for r in rows],schema=g.SCHEMA)
+                    pq.write_table(t,p/'bucket-00.parquet')
+            old=g.aggregate_bucket(root/'reference',0,2,'test')
+            new=g.aggregate_bucket(root/'compact',0,2,'test',compact=True)
+            a=g.publish_tables(root/'reference',boundaries,[old],6,'test')
+            b=g.publish_compact_tables(root/'compact',boundaries,[new],6,'test')
+            self.assertEqual(a['unique_gers_ids'],b['unique_gers_ids'])
+            self.assertEqual(a['global_class_counts_including_unassigned'],b['global_class_counts_including_unassigned'])
+            for name in ['countries.csv','country-hazard-classes.csv','country-cell-counts.csv']:
+                with (root/'reference/outputs'/name).open() as x,(root/'compact/outputs'/name).open() as y:
+                    self.assertEqual(list(csv.DictReader(x)),list(csv.DictReader(y)))
+
     def test_vector_lookup_agrees_with_retained_pilot(self):
         root = Path(__file__).resolve().parents[1]
         b = json.loads((root/'data/global-preparation/boundaries.json').read_text())
