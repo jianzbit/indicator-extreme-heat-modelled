@@ -4,6 +4,8 @@ This private personal development repository contains the independently adopted 
 
 The pilot selected 2,831 building records in a small rectangle; all sampled the same medium-hazard heat cell. The results have no national or global representativeness claim. No global building overlay has been run.
 
+Current global execution status: **awaiting a usable paid compute account**. AWS rejected the 32-vCPU launch because the configured account only permits Free Tier instances. No EC2 worker started. Nine preflight checks passed. See `results/global-launch-status.json` and `results/global-preflight-tests.txt`.
+
 - [Indicator Card and ten-step method](docs/INDICATOR_CARD.md)
 - [Global run specification and national output schema](docs/GLOBAL_RUN_SPEC.md)
 - [Submitted proposal](docs/proposal.json)
