@@ -1,0 +1,166 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "github_code_commit": "8d8dae9fd480518b40e66dddf090102a1957cb26",
+  "validation_receipt": {
+    "id": "24e7021d-022e-4428-bb94-d5ac6ca68e3a",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "24e7021d-022e-4428-bb94-d5ac6ca68e3a",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "atlas-return-period-validation-8d8dae9fd480518b40e66dddf090102a1957cb26",
+      "request_hash": "feabdf22c2652ea6e1538b212f96c56d2443e1370e42bcdf06bae6cb5105467d",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+      "title": "Complete native-cell return-period exposure reaggregation and interactive Atlas validation",
+      "uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/8d8dae9fd480518b40e66dddf090102a1957cb26/results/atlas/return-period-audit.json",
+      "sha256": "d6265a58f596c76654f5cb49f1f91d21d9026808f426820bb1dd1291c93c9351",
+      "media_type": "application/json",
+      "bytes": "2530",
+      "content_text": null,
+      "provenance": {
+        "scope": "Exploratory individual-RP WBGT intensity comparisons, distinct from primary composite hazard. Exact reaggregation of1273990 audited country/native-cell rows, no global geometry rerun.",
+        "checks": "All country/global totals and unknowns conserved; strict threshold edges; monotonic exceedance counts; composite reconstruction; every9331200 source cell per RP independently matches Float32 WBGT assets; all235731 Singapore points match per-RP aggregates; same Cairo building ID/coords/cell changes medium RP5 to high RP20; all235 window points and band filters update; nullPSE and URL/scenario state preserved.",
+        "csv_uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/8d8dae9fd480518b40e66dddf090102a1957cb26/results/atlas/return-period-country-exposure.csv",
+        "code_commit": "8d8dae9fd480518b40e66dddf090102a1957cb26",
+        "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+        "ui_audit_uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/8d8dae9fd480518b40e66dddf090102a1957cb26/results/atlas/return-period-ui-audit.json",
+        "qualifications": "Historical model, coarse native grid, source baseline disagreement and unverified-zero semantics remain. No scientific approval, primary indicator replacement or BIT migration.",
+        "dataset_versions": {
+          "heat": "Original World Bank/VITO GLB_HS_RP5/RP20/RP100 retained rasters; SHA256 in audit",
+          "overture": "2026-10-21.0"
+        },
+        "payload_audit_uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/8d8dae9fd480518b40e66dddf090102a1957cb26/results/atlas/return-period-payload-audit.json",
+        "payload_audit_sha256": "898865e4fd8a0ec8375efaccad7f25d3526a9ec4b7f4c64358287f4874f9c1f2"
+      },
+      "created_at": "2026-11-14T19:59:25.302Z"
+    }
+  },
+  "presentation_receipt": {
+    "id": "419b014b-abb2-43c6-b101-1d2583a9ea49",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "419b014b-abb2-43c6-b101-1d2583a9ea49",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "atlas-return-period-site-appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_64878ec8b9e08191bc7b17b39009f7b5",
+      "request_hash": "48d984f8f23b3989f5ac5087b43cf4d7615056eef939ec621f495b6f18f68ff8",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+      "title": "Owner-private Atlas with selectable5-,20-,100-year WBGT comparisons and original composite",
+      "uri": "urn:openai:sites:version:appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_64878ec8b9e08191bc7b17b39009f7b5",
+      "sha256": "1c690dd189538a08bbade0f54fc3414cb4cbad46e35decac7385d9e971ea1ade",
+      "media_type": "application/gzip",
+      "bytes": "35013047",
+      "content_text": null,
+      "provenance": {
+        "scope": "Country counts/shares, choropleth, native heat raster/cells, original point colors/filters and source-record export follow selected scenario. Single-period WBGT bands explicitly distinguished from original composite.",
+        "audience": "Existing owner-private access preserved",
+        "code_commit": "8d8dae9fd480518b40e66dddf090102a1957cb26",
+        "user_preview": "Updated existing localhost atlas; camera and selected country preserved. Return-period control is visible in presentation mode; country panel opened for comparison.",
+        "qualification": "Private hosted access requires owner ChatGPT sign-in. Working local preview retained. No independent scientific validation or Forge code approval claimed.",
+        "site_live_url": "https://building-extreme-heat-atlas.building-ins-6797.chatgpt.site",
+        "site_version_id": "appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_64878ec8b9e08191bc7b17b39009f7b5",
+        "deployment_status": "succeeded",
+        "interface_language": "en",
+        "site_deployment_id": "appgdep_6af8bd713d288191bf4877af326e3532",
+        "site_source_commit": "89d6f1c5273adcdc67e98c1fe16c5f78e9d3a4a1"
+      },
+      "created_at": "2026-11-14T19:59:25.386Z"
+    }
+  },
+  "experiment_receipt": {
+    "id": "47d6cced-94cc-4577-9707-e1d64d2692c4",
+    "kind": "experiment",
+    "status": "positive",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "47d6cced-94cc-4577-9707-e1d64d2692c4",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "atlas-return-period-reaggregation-experiment-8d8dae9fd480518b40e66dddf090102a1957cb26",
+      "request_hash": "dd08b18d55b6a6afe7646a09f8e6ec3446c059adf28bcf40186362b434be3411",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "session_id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+      "title": "Exact exposure comparison across historical WBGT return levels",
+      "hypothesis": "Audited country/native-cell counts yield exact individual-return-period WBGT band exposures while preserving country/global denominators and unknowns, without rereading building geometry.",
+      "outcome": "positive",
+      "summary": "Reaggregated1273990 rows acrossRP5/RP20/RP100, retaining195 national rows including nullPSE, all2533842612 global records and125092 unknown records per scenario. Country/global conservation, strict threshold edges, source composite reconstruction and monotonic threshold exceedances pass. Independent JavaScript comparison of9331200 native cells per RP against original Float32 assets finds zero mismatches; all235731 Singapore points match. Actual browser Cairo building056e8664-dbec-4326-88b8-fcc6f6b3b168 remains at the same coordinates and native cell3108615 while its selected band changes from RP5=31.87°C/medium to RP20=32.46°C/high;235 window-point filters follow the change. This is computational consistency validation, not physical accuracy validation or approval of comparison bands.",
+      "provenance": {
+        "code_commit": "8d8dae9fd480518b40e66dddf090102a1957cb26",
+        "dataset_versions": [
+          {
+            "dataset": "Overture buildings",
+            "version": "2026-10-21.0"
+          },
+          {
+            "dataset": "Audited global country/native-cell building ledger",
+            "version": "9479ad87bf902600f091ce802e74e3b849a068e5"
+          },
+          {
+            "dataset": "World Bank/VITO native WBGT return levels",
+            "version": "GLB_HS_RP5/RP20/RP100 retained original TIFFs; exact SHA256s in result artifact"
+          }
+        ]
+      },
+      "scope": {
+        "unknown_mask": "Original joint source-quality mask retained",
+        "classification": "Exploratory single-RP WBGT bands, separate from original composite"
+      },
+      "evidence_ids": [],
+      "artifact_ids": [
+        "24e7021d-022e-4428-bb94-d5ac6ca68e3a"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "created_at": "2026-11-14T20:00:03.930Z"
+    }
+  },
+  "completion_receipt": {
+    "id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+    "kind": "work_session",
+    "status": "completed",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "atlas-return-period-selection-20261114-start",
+      "request_hash": "5f4a3d0889502441f7a5bbbcff4d6fdca9d7c53b9c68d832170b08e858858ccc",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Correct the atlas scenario workflow requested by the user: select5-,20-,100-year return period and inspect each scenario's WBGT-intensity-band building exposure counts, shares and unknowns. Retain the original composite source-rule adaptation as a separately labelled mode. Reaggregate the already audited country/native-cell counts against original return-level rasters without rereading2.5billion building geometries. Distinguish single-RP intensity bands from composite hazard classes; keep English UI, source-native viewport points, private access and Forge/GitHub provenance. Validate scenario totals, native point/cell lookup, threshold edges and monotonic exceedance across return periods.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "completed",
+      "summary": "Completed the return-period workflow: select5-,20-,100-year historical WBGT or original Composite, then compare high/medium/low/very-low/unknown building counts and shares by country. Country choropleths, native heat raster/cells, original-point colours/filters and record inspection/export follow the scenario. Table/selector band filters work; active return-level values are highlighted; shared URLs preserve camera/country/scenario/filter. Complete country/cell conservation and3×9331200 native-cell payload checks pass, plus complete Singapore point reaggregation and live Cairo class-change QA. Owner-private Site version appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_64878ec8b9e08191bc7b17b39009f7b5 deployed successfully at https://building-extreme-heat-atlas.building-ins-6797.chatgpt.site. Private GitHub implementation pushed at 8d8dae9fd480518b40e66dddf090102a1957cb26. Current local user view refreshed with the same camera and country; controls and class counts exposed for comparison. Primary composite, conservative unknowns and historical/coarse-resolution qualifications retained. No global geometry rerun, access expansion, BIT migration, scientific approval or Forge code challenge claimed.",
+      "completion": {
+        "outcome": "completed",
+        "summary": "Completed the return-period workflow: select5-,20-,100-year historical WBGT or original Composite, then compare high/medium/low/very-low/unknown building counts and shares by country. Country choropleths, native heat raster/cells, original-point colours/filters and record inspection/export follow the scenario. Table/selector band filters work; active return-level values are highlighted; shared URLs preserve camera/country/scenario/filter. Complete country/cell conservation and3×9331200 native-cell payload checks pass, plus complete Singapore point reaggregation and live Cairo class-change QA. Owner-private Site version appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_64878ec8b9e08191bc7b17b39009f7b5 deployed successfully at https://building-extreme-heat-atlas.building-ins-6797.chatgpt.site. Private GitHub implementation pushed at 8d8dae9fd480518b40e66dddf090102a1957cb26. Current local user view refreshed with the same camera and country; controls and class counts exposed for comparison. Primary composite, conservative unknowns and historical/coarse-resolution qualifications retained. No global geometry rerun, access expansion, BIT migration, scientific approval or Forge code challenge claimed.",
+        "session_id": "e009a200-c7f1-4c03-9e85-c1b1d57f7107",
+        "finding_ids": [],
+        "artifact_ids": [
+          "24e7021d-022e-4428-bb94-d5ac6ca68e3a",
+          "419b014b-abb2-43c6-b101-1d2583a9ea49"
+        ],
+        "experiment_ids": [
+          "47d6cced-94cc-4577-9707-e1d64d2692c4"
+        ],
+        "idempotency_key": "atlas-return-period-selection-20261114-complete",
+        "no_durable_finding_reason": "This extension derives exploratory presentation comparisons from existing model outputs. The reproducible reaggregation and consistency checks are retained as an experiment and immutable artifacts, not a new scientific decision or physical finding."
+      },
+      "finish_key": "atlas-return-period-selection-20261114-complete",
+      "finish_hash": "65176f004ed26271ae527382f87bf302d49657e5271145a49ad63a89cd1410a9",
+      "created_at": "2026-11-14T19:47:28.588Z",
+      "finished_at": "2026-11-14T20:00:16.589Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  }
+}
