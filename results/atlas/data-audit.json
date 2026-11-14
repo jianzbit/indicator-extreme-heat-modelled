@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+  "national_rows": 195,
+  "processed_national_frames": 194,
+  "global_unique_building_records": 2533842612,
+  "global_heat_grid_shape": [
+    2160,
+    4320
+  ],
+  "national_csv_sha256": "a63e87bcc6e231e36506e6d87444991bebdf5e1e94fab75d4215c1ab4f17f72a",
+  "source_singapore_parquet_sha256": "c62eff6727db71b898baf8b66703aa3518adc455579911a0c7b8e72753834ff5",
+  "singapore_points": 235731,
+  "singapore_exact_ID_coordinate_cell_roundtrip": true,
+  "singapore_compressed_bytes": 6949869,
+  "heat_class_sha256": "d626d34bc5e6e6800ab4dbd188f1d83973c92753be3d4be37bfe145615ad6f08",
+  "reason_sha256": "4a08765c6d9c5f09c49ce1870fdbf77eabde95750eebb0881d09ca07b7356066",
+  "navigation_cities": 238,
+  "navigation_city_source_sha256": "a86028b083182b68c7620fc6e1a8a47ee547cb9cd2fb62ccbb78bea786440899",
+  "interface_language": "en",
+  "basemap_names": "English first, then Latin, then native fallback",
+  "basemap_style_source_sha256": "40565c7a5a0961cb1b33afefb55c1e48f06575d2e45868b309582334eeab82f1",
+  "native_return_level_assets": {
+    "5": {
+      "source_sha256": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2",
+      "asset_sha256": "ca8f53b49685d517e3f751e60ce1669ff48f954260f3b2b16d2443f1803c1803",
+      "bytes": 6503509
+    },
+    "20": {
+      "source_sha256": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+      "asset_sha256": "d6e725b35c1877da9de72938de0f46a18eba91ba6181dd627190eb895c67e607",
+      "bytes": 6543778
+    },
+    "100": {
+      "source_sha256": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a",
+      "asset_sha256": "8e20d7728313db8f35731dd3b1705dd054752ec6db20fb4ba65df3fb3860f193",
+      "bytes": 6605806
+    }
+  },
+  "scope": "All countries via source-native viewport queries; national totals remain fixed audited aggregates. Official MVT is preview only, not counted. No global rerun."
+}

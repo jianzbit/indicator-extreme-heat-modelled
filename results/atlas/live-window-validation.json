@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "reference": "Independent DuckDB reads and Shapely/GEOS original representative points; original WBGT grid",
+  "queries": [
+    {
+      "city": "Mexico City",
+      "country": "MEX",
+      "source_fragments": [
+        "00021"
+      ],
+      "original_points": 742,
+      "all_IDs_match": true,
+      "all_native_cells_and_classes_match": true,
+      "maximum_coordinate_difference_degrees": 0,
+      "browser_worker_receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00021"
+        ],
+        "candidates": 832,
+        "invalid": 0,
+        "transferred": 7262591,
+        "seconds": 2.556734875,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      }
+    },
+    {
+      "city": "Toronto",
+      "country": "CAN",
+      "source_fragments": [
+        "00062"
+      ],
+      "original_points": 176,
+      "all_IDs_match": true,
+      "all_native_cells_and_classes_match": true,
+      "maximum_coordinate_difference_degrees": 0,
+      "browser_worker_receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00062"
+        ],
+        "candidates": 202,
+        "invalid": 0,
+        "transferred": 4594186,
+        "seconds": 1.8447492089999995,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      }
+    },
+    {
+      "city": "Mumbai",
+      "country": "IND",
+      "source_fragments": [
+        "00290"
+      ],
+      "original_points": 991,
+      "all_IDs_match": true,
+      "all_native_cells_and_classes_match": true,
+      "maximum_coordinate_difference_degrees": 0,
+      "browser_worker_receipt": {
+        "release": "2026-10-21.0",
+        "fragments": [
+          "00290"
+        ],
+        "candidates": 1073,
+        "invalid": 0,
+        "transferred": 9892636,
+        "seconds": 2.1048760000000004,
+        "selection": "original unclipped polygon point-on-surface in half-open viewport; no sampling",
+        "country_assignment": "viewport-only; not recomputed national statistics"
+      }
+    }
+  ],
+  "scope": "Complete window frames in three countries, not national reruns or physical validation"
+}

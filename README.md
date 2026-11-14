@@ -13,6 +13,7 @@ The national table contains **195 roster rows: 194 computed country frames and n
 - [Compressed native-cell counts](results/global/outputs/country-cell-counts.csv.gz)
 - [Country map sources, reproduction and display audit](results/map/README.md)
 - [Singapore full building-point / native heat-cell overlay and point exports](results/singapore-map/README.md)
+- [English global presentation atlas with source-native window points](atlas/README.md)
 
 Singapore's national mapped frame has 235,731 records: 233,784 medium-hazard records (99.1741% of identified; 100% of assessed), 1,947 unknown (0.8259%), and zero high/low/very-low records. The original 2,831-record single-cell pilot is retained as historical engineering evidence.
 

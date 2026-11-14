@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f7f8f5"><title>Building Heat Atlas · Global Building Exposure</title>
+  <style>__CSS__</style>
+</head>
+<body>
+<main id="atlas">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><strong>Building Heat Atlas</strong><span>Global buildings · Modelled extreme heat</span></div></div>
+    <div class="edition">2026-10-21.0 <span>Research edition</span></div>
+    <nav class="header-actions" aria-label="Map actions"><button id="world-button">World</button><button id="sgp-button">Singapore</button><button id="panel-button" aria-expanded="true">Layers</button><button id="present-button" aria-pressed="false">Present</button><button id="fullscreen-button">Full screen</button><button id="share-button">Copy view</button></nav>
+  </header>
+  <div id="map" aria-label="Zoomable global building heat-hazard atlas"></div>
+  <aside id="sidebar" aria-label="Country results, map layers and selected records">
+    <div class="intro"><div class="eyebrow">GLOBAL → COUNTRY → BUILDING</div><h1>From the world<br>to one building.</h1><p>Explore completed country results. Zoom to a neighbourhood to load original building points for that window.</p></div>
+    <label class="field">Country<select id="country-select"><option value="WORLD">Global overview</option></select></label>
+    <label class="field">City shortcut · zoom to a neighbourhood<select id="city-select"><option value="">Choose a city</option></select></label>
+    <div class="field-pair"><label class="field">Country hazard class<select id="hazard-select"><option value="medium_high">Medium + high</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="very_low">Very low</option><option value="unknown">Unknown</option></select></label><label class="field">Country map metric<select id="metric-select"><option value="share">% of identified buildings</option><option value="count">Building count</option></select></label></div>
+    <section class="country-summary" aria-labelledby="summary-title"><div class="section-head"><h2 id="summary-title">Global</h2><span id="summary-status">Checked</span></div><div class="hero-number" id="summary-value">—</div><div id="summary-context" class="secondary"></div><div class="class-stack" id="class-stack" aria-hidden="true"></div><div id="class-table"></div></section>
+    <details class="layers" open><summary>Map layers</summary><div class="layer-list">
+      <label><input type="checkbox" id="layer-country" checked><span>Country results<span class="hint">Overview shares / counts</span></span></label>
+      <label><input type="checkbox" id="layer-heat" checked><span>Global heat-hazard grid<span class="hint">Appears when zoomed in · native ~9 km</span></span></label>
+      <label><input type="checkbox" id="layer-buildings" checked><span>Global building footprints<span class="hint">Same-release inspection tiles · loaded on demand</span></span></label>
+      <label><input type="checkbox" id="layer-points" checked><span>Original building points<span class="hint">By neighbourhood window · Singapore fully retained</span></span></label>
+      <label><input type="checkbox" id="layer-basemap" checked><span>Street basemap<span class="hint">OpenStreetMap · requires internet</span></span></label>
+    </div></details>
+    <section id="inspector" aria-label="Selected record"><div class="section-head"><h2 id="inspector-title">Select a feature</h2><button id="clear-selection" class="quiet" hidden>Clear</button></div><div id="inspector-body" class="secondary">Select a country for totals, or a building or heat cell for source data.</div><button id="export-record" hidden>Export selected record</button></section>
+    <div class="sidebar-foot"><button class="text-button" id="methods-button">Methods &amp; sources ↗</button><a href="https://github.com/jianzbit/indicator-extreme-heat-modelled/tree/codex/global-wbgt/results" target="_blank" rel="noopener">Private GitHub results ↗</a><span>Historical model · scientific review pending</span></div>
+  </aside>
+  <div class="map-heading"><span class="map-kicker" id="map-kicker">WORLD / GLOBAL OVERVIEW</span><h2 id="map-title">Building heat-hazard exposure</h2></div>
+  <div class="map-legend" id="legend" aria-label="Map legend"></div>
+  <div class="load-status" id="load-status" role="status">Opening the atlas…</div>
+  <footer class="map-footer"><span id="viewport-status">Global total: 2,533,842,612 unique building records</span><span id="coordinates">—</span></footer>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="methods-dialog"><div class="dialog-head"><h2>Methods &amp; sources</h2><button id="close-methods">Close</button></div><div class="method-content">
+    <p><strong>Country results</strong> come from the completed global run over all 512 Overture 2026-10-21.0 fragments: 2,533,842,612 unique building records. Of the 195-country roster, 194 have national outputs. Palestine remains null because its calculation boundary is missing. Global totals include geographically unassigned or ambiguous records.</p>
+    <p><strong>Original points and preview footprints serve different purposes.</strong> Grey footprints are same-release Overture inspection tiles; they may be simplified or filtered by zoom and must not be used to recompute national totals. Neighbourhood windows read original GeoParquet and calculate a point on each complete, unclipped polygon, without sampling. Window counts are not national totals and do not reassign country membership. All 235,731 Singapore points are retained locally.</p>
+    <p><strong>Heat hazard</strong> uses the original World Bank / VITO RP5, RP20 and RP100 WBGT rasters. The native grid is 0.08333° (about 9.3 km near the equator). Nearest-neighbour map projection adds no heat-data resolution. Queries and classes use the original grid: RP5 &gt;32°C is high; otherwise RP20 &gt;28°C is medium; otherwise RP100 &gt;25°C is low; otherwise very low. Missing, zero or inconsistent return-level values remain unknown.</p>
+    <p>This is historical modelled outdoor heat exposure of identified mapped building records. It does not establish complete physical building stock, indoor temperature or damage risk. The catalogue baseline (1980–2009) differs from the technical report (1981–2010); exact-zero semantics remain unverified. Simplified display boundaries do not change the saved calculation.</p>
+    <p>Pinned external tiles and original fragments have availability and retention limits. Failed reads are reported; another release is never silently substituted. The offline edition retains global country results, the heat grid and all Singapore points. Other-country window points and the street basemap require internet access.</p>
+    <ul><li><a href="https://datacatalog.worldbank.org/search/dataset/0040194/global-extreme-heat-hazard" target="_blank" rel="noopener">World Bank Global Extreme Heat Hazard</a></li><li><a href="https://docs.overturemaps.org/examples/overture-tiles/" target="_blank" rel="noopener">Overture original data and official inspection tiles</a></li><li><a href="https://data.gov.sg/datasets/d_2cc750190544007400b2cfd5d7f53209/view" target="_blank" rel="noopener">URA Master Plan 2025 planning areas</a>, accessed 2026-11-14, under the <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">Singapore Open Data Licence</a>.</li><li>Display boundaries and city navigation: Natural Earth / @d3-maps/atlas 1.0.0. Map engine: MapLibre GL JS, PMTiles, Hyparquet and JSTS, under their respective licences.</li></ul>
+  </div></dialog>
+</main>
+<script type="application/json" id="atlas-data">__ATLAS_DATA__</script>
+<script>window.ATLAS_POINT_WORKER=__POINT_WORKER__;window.ATLAS_MAP_WORKER=__MAP_WORKER__;window.ATLAS_OFFLINE_VALUES=null;</script>
+<script>__APP__</script>
+</body></html>

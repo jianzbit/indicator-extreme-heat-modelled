@@ -1,0 +1,11 @@
+{
+  "status": "built",
+  "hosted_html_bytes": 12386124,
+  "offline_html_bytes": 38590277,
+  "hosted_html_sha256": "4ead2f5345998d793d062a2b9fec1233a785740764f884d5b386cf469ea4abe6",
+  "offline_html_sha256": "2784e96bdd23efcdd83681d20e508375bbe02604e35924c74e66677075fbe13e",
+  "point_worker_bytes": 386562,
+  "map_worker_bytes": 519309,
+  "source_data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+  "scope": "global native viewport points, global heat grid and audited national summaries"
+}

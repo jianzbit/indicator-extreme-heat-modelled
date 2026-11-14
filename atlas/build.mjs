@@ -1,0 +1,31 @@
+import {build} from '../data/atlas-deps/node_modules/esbuild/lib/main.js';
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const site=path.join(root,'data/atlas-heat-site'),deps=path.join(root,'data/atlas-deps/node_modules');
+const base={bundle:true,minify:true,platform:'browser',target:'es2022',nodePaths:[deps],legalComments:'inline',write:false};
+const point=await build({...base,entryPoints:[path.join(root,'atlas/src/point-worker.js')],format:'iife'});
+const renderer=await build({...base,entryPoints:[path.join(deps,'maplibre-gl/dist/maplibre-gl-worker.mjs')],format:'iife'});
+const app=await build({...base,entryPoints:[path.join(root,'atlas/src/app.js')],format:'iife'});
+const css=await readFile(path.join(root,'atlas/src/style.css'),'utf8');
+const mapCSS=await readFile(path.join(deps,'maplibre-gl/dist/maplibre-gl.css'),'utf8');
+const topo=await readFile(path.join(root,'atlas/vendor/topojson-client.min.js'),'utf8');
+const data=await readFile(path.join(site,'atlas-data.json'),'utf8');
+const template=await readFile(path.join(root,'atlas/src/index.html'),'utf8');
+let html=template.replace('__CSS__',mapCSS+'\n'+css).replace('__ATLAS_DATA__',data.replaceAll('</script','<\\/script'))
+ .replace('__POINT_WORKER__',JSON.stringify(point.outputFiles[0].text).replaceAll('</script','<\\/script')).replace('__MAP_WORKER__',JSON.stringify(renderer.outputFiles[0].text).replaceAll('</script','<\\/script'))
+ .replace('__APP__',(topo+'\n'+app.outputFiles[0].text).replaceAll('</script','<\\/script'));
+const notices=await readFile(path.join(root,'atlas/THIRD-PARTY-NOTICES.txt'),'utf8');
+html+='\n<!--\n'+notices.replaceAll('-->','-- >')+'\n-->\n';
+await mkdir(path.join(site,'dist'),{recursive:true});
+await writeFile(path.join(site,'dist/index.html'),html);
+await writeFile(path.join(site,'dist/assets/THIRD-PARTY-NOTICES.txt'),notices);
+await writeFile(path.join(site,'point-worker-test.js'),point.outputFiles[0].text);
+const out=path.join(root,'atlas/output');await mkdir(out,{recursive:true});
+const offline={};for(const rp of [5,20,100])offline[rp]=(await readFile(path.join(site,`dist/assets/wbgt-rp${rp}.bin.gz`))).toString('base64');
+const single=html.replace('window.ATLAS_OFFLINE_VALUES=null','window.ATLAS_OFFLINE_VALUES='+JSON.stringify(offline));
+await writeFile(path.join(out,'building-heat-atlas.html'),single);
+await writeFile(path.join(root,'results/atlas/build-audit.json'),JSON.stringify({status:'built',hosted_html_bytes:Buffer.byteLength(html),offline_html_bytes:Buffer.byteLength(single),hosted_html_sha256:createHash('sha256').update(html).digest('hex'),offline_html_sha256:createHash('sha256').update(single).digest('hex'),point_worker_bytes:point.outputFiles[0].contents.length,map_worker_bytes:renderer.outputFiles[0].contents.length,source_data_commit:'9479ad87bf902600f091ce802e74e3b849a068e5',scope:'global native viewport points, global heat grid and audited national summaries'},null,2)+'\n');
+console.log(JSON.stringify({hosted_html_bytes:Buffer.byteLength(html),offline_html_bytes:Buffer.byteLength(single)}));

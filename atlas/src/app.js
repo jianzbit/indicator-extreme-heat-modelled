@@ -1,0 +1,199 @@
+import {Map as GLMap,NavigationControl,ScaleControl,AttributionControl,Popup,addProtocol,setWorkerUrl,setWorkerCount} from 'maplibre-gl';
+import {Protocol} from 'pmtiles';
+
+const data=JSON.parse(document.getElementById('atlas-data').textContent);
+const byCountry=new Map(data.countries.map(c=>[c.iso3,c]));
+const labels=['High','Medium','Low','Very low','Unknown'],colors=['#b64b36','#d69a38','#dfcc7d','#749b9e','#8e949b'];
+const classNames={high:'High',medium:'Medium',low:'Low',very_low:'Very low',unknown:'Unknown',medium_high:'Medium + high'};
+const number=new Intl.NumberFormat('en-US'),displayNames=new Intl.DisplayNames(['en'],{type:'region'});
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={country:'WORLD',hazard:'medium_high',metric:'share',pointClass:-1,layers:{country:true,heat:true,buildings:true,points:true,basemap:location.protocol!=='file:'}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heat,reasons,sgpBuffer,sgpView,sgpFeatures=null,pointWorker,queryId=0,queryBusy=false,pendingSelection=null;
+let remotePoints=new Map(),lastReceipt=null,lastBounds=null,lastQueryKey='',queryTimer,inspectSequence=0,selectedRecord=null,mapReady=false,valuesPromise,recordPopup;
+const worldFeatures=window.topojson.feature(data.world,data.world.objects.features);
+for(const f of worldFeatures.features){f.properties.id=data.display_id_aliases[f.properties.id]||f.properties.id;f.id=f.properties.id;}
+const sgpCellValues=new Map(data.sgp_cells.map(c=>[c.id,c.wbgt.map(Math.fround)]));
+
+function countryName(c){return c?displayNames.of(c.alpha2):'Global';}
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,4000);}
+function status(text){$('load-status').textContent=text;}
+function percent(value,total){if(!(total>0))return'—';const p=value/total*100;return p>0&&p<.01?'<0.01%':`${p.toFixed(2)}%`;}
+function selectedCount(record){if(!record||record.total===null)return null;return state.hazard==='medium_high'?record.counts.high+record.counts.medium:record.counts[state.hazard];}
+function globalRecord(){return{iso3:'WORLD',total:data.source_unique_records,counts:data.global_class_counts,assessed:data.source_unique_records-data.global_class_counts.unknown};}
+function activeCountry(){return state.country==='WORLD'?globalRecord():byCountry.get(state.country);}
+function cellAt(x,y){const col=Math.floor((x-data.grid.x)/data.grid.dx),row=Math.floor((y-data.grid.y)/data.grid.dy);return col>=0&&col<data.grid.width&&row>=0&&row<data.grid.height?row*data.grid.width+col:-1;}
+function cellBounds(cell){const row=Math.floor(cell/data.grid.width),col=cell%data.grid.width;return[data.grid.x+col*data.grid.dx,data.grid.y+(row+1)*data.grid.dy,data.grid.x+(col+1)*data.grid.dx,data.grid.y+row*data.grid.dy];}
+function cellFeature(cell){const[w,s,e,n]=cellBounds(cell);return{type:'Feature',properties:{cell,c:heat[cell]},geometry:{type:'Polygon',coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]]}};}
+function empty(){return{type:'FeatureCollection',features:[]};}
+async function ungzip(bytes){if(bytes[0]!==31||bytes[1]!==139)return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}
+function from64(text){const decoded=atob(text),b=new Uint8Array(decoded.length);for(let i=0;i<decoded.length;i++)b[i]=decoded.charCodeAt(i);return b;}
+const coreReady=Promise.all([ungzip(from64(data.heat_payload)),ungzip(from64(data.reason_payload)),ungzip(from64(data.sgp_payload))]).then(([h,r,s])=>{
+  heat=new Uint8Array(h);reasons=new Uint8Array(r);sgpBuffer=s;sgpView=new DataView(s);
+  if(heat.length!==data.grid.width*data.grid.height||sgpBuffer.byteLength!==data.sgp_count*36)throw new Error('Embedded data integrity check failed');
+});
+
+const pmProtocol=new Protocol();addProtocol('pmtiles',pmProtocol.tile);
+setWorkerCount(2);setWorkerUrl(URL.createObjectURL(new Blob([window.ATLAS_MAP_WORKER],{type:'text/javascript'})));
+addProtocol('heat',async(params,controller)=>{
+  await coreReady;
+  const [z,tx,ty]=params.url.replace('heat://','').split('/').map(Number),size=256,world=2**z*size;
+  const canvas=new OffscreenCanvas(size,size),ctx=canvas.getContext('2d'),image=ctx.createImageData(size,size);
+  const rgb=colors.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
+  const cols=new Int32Array(size);for(let x=0;x<size;x++){const lon=(tx*size+x+.5)/world*360-180;cols[x]=Math.floor((lon-data.grid.x)/data.grid.dx);}
+  for(let y=0;y<size;y++){
+    const lat=Math.atan(Math.sinh(Math.PI*(1-2*(ty*size+y+.5)/world)))*180/Math.PI,row=Math.floor((lat-data.grid.y)/data.grid.dy);
+    for(let x=0;x<size;x++)if(row>=0&&row<data.grid.height&&cols[x]>=0&&cols[x]<data.grid.width){const c=heat[row*data.grid.width+cols[x]],p=(y*size+x)*4;image.data[p]=rgb[c][0];image.data[p+1]=rgb[c][1];image.data[p+2]=rgb[c][2];image.data[p+3]=c===4?((x+y)%8<2?100:35):105;}
+  }
+  if(controller.signal.aborted)throw new DOMException('Cancelled','AbortError');
+  ctx.putImageData(image,0,0);return{data:await(await canvas.convertToBlob({type:'image/png'})).arrayBuffer()};
+});
+
+const onlineBasemap=location.protocol!=='file:';
+const map=new GLMap({container:'map',style:onlineBasemap?data.basemap_style:{version:8,sources:{},layers:[{id:'paper',type:'background',paint:{'background-color':'#e8eee7'}}]},center:[15,22],zoom:1.1,minZoom:0,maxZoom:22,dragRotate:false,pitchWithRotate:false,renderWorldCopies:false,attributionControl:false,hash:false,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.touchZoomRotate.disableRotation();map.addControl(new NavigationControl({showCompass:false}),'top-right');map.addControl(new ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');map.addControl(new AttributionControl({compact:true,customAttribution:'<a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank">© Overture</a> · World Bank / VITO · URA'}),'bottom-right');
+window.atlasDebug={map,state,get remotePoints(){return remotePoints},get heat(){return heat},get selectedRecord(){return selectedRecord},get lastReceipt(){return lastReceipt}};
+
+function countryValue(c){const count=selectedCount(c);return count===null?null:state.metric==='share'?100*count/c.total:Math.log10(count+1);}
+function countryLocatorData(){const shown=new Set(worldFeatures.features.map(f=>f.properties.id));return{type:'FeatureCollection',features:data.countries.filter(c=>!shown.has(c.iso3)&&c.locator).map(c=>({type:'Feature',properties:{id:c.iso3,v:countryValue(c),hasData:c.total!==null},geometry:{type:'Point',coordinates:c.locator}}))};}
+function countryData(){for(const f of worldFeatures.features){const c=byCountry.get(f.properties.id);f.properties.hasData=!!c&&c.total!==null;f.properties.v=c?countryValue(c):null;}if(mapReady)map.getSource('country-locators')?.setData(countryLocatorData());return worldFeatures;}
+const countryColors=['interpolate',['linear'],['coalesce',['get','v'],0],0,'#f3eddf',state.metric==='share'?25:2.5,'#e6c68c',state.metric==='share'?50:5,'#dca454',state.metric==='share'?75:7.5,'#c77c3e',state.metric==='share'?100:9.5,'#aa4c30'];
+function colorExpression(){return['interpolate',['linear'],['coalesce',['get','v'],0],0,'#f3eddf',state.metric==='share'?25:2.5,'#e6c68c',state.metric==='share'?50:5,'#dca454',state.metric==='share'?75:7.5,'#c77c3e',state.metric==='share'?100:9.5,'#aa4c30'];}
+const classColors=['match',['get','c'],0,colors[0],1,colors[1],2,colors[2],3,colors[3],colors[4]];
+
+function updateSummary(){const record=activeCountry(),count=selectedCount(record),name=state.country==='WORLD'?'Global, including unassigned':countryName(record);
+  $('summary-title').textContent=name;$('summary-status').textContent=record.total===null?'National result unavailable':'Complete fixed run';
+  $('summary-value').textContent=count===null?'—':state.metric==='share'?percent(count,record.total):number.format(count);
+  $('summary-context').textContent=record.total===null?'The calculation boundary is missing. Original buildings and heat cells can still be explored.':`${classNames[state.hazard]} · Identified: ${number.format(record.total)} building records`;
+  $('class-stack').replaceChildren();$('class-table').replaceChildren();
+  for(let i=0;i<5;i++){
+    const c=record.counts[data.classes[i]],span=document.createElement('span');span.style.background=colors[i];span.style.flex=c||0;$('class-stack').append(span);
+    const row=document.createElement('div');row.className='class-row';row.innerHTML=`<span class="class-label"><i class="swatch" style="background:${colors[i]}"></i>${labels[i]}</span><span class="count">${c===null?'—':number.format(c)}</span><span class="share">${c===null?'—':percent(c,record.total)}</span>`;$('class-table').append(row);
+  }
+  $('map-title').textContent=state.country==='WORLD'?'Global building heat-hazard exposure':`${countryName(record)} · Building heat-hazard exposure`;
+  $('map-kicker').textContent=state.country==='WORLD'?'GLOBAL ATLAS / GLOBAL OVERVIEW':`${state.country} / ${record.name}`;
+}
+function updateLegend(){const detailed=map.getZoom()>=7;
+  if(!detailed){$('legend').innerHTML=`<div class="legend-title">Country results · ${classNames[state.hazard]} · ${state.metric==='share'?'share':'count (log scale)'}</div><div class="gradient"></div><div class="gradient-labels"><span>${state.metric==='share'?'0%':'0'}</span><span>${state.metric==='share'?'50%':'100k'}</span><span>${state.metric==='share'?'100%':'1B+'}</span></div><div class="legend-note">Unknown records remain in the denominator. Grey: outside roster; hatch: no national result.</div>`;
+  }else{
+    $('legend').innerHTML=`<div class="legend-title">Native heat-hazard classes · points and cells</div><div class="legend-categories"><button class="legend-filter ${state.pointClass<0?'active':''}" data-class="-1" aria-pressed="${state.pointClass<0}">All</button>${labels.map((s,i)=>`<button class="legend-filter ${state.pointClass===i?'active':''}" data-class="${i}" aria-pressed="${state.pointClass===i}"><i class="swatch" style="background:${colors[i]}"></i>${s}</button>`).join('')}</div><div class="legend-note">Select a class to filter points. Grey footprints are inspection tiles, not statistical counts.</div>`;
+    $('legend').querySelectorAll('[data-class]').forEach(b=>b.addEventListener('click',()=>{state.pointClass=Number(b.dataset.class);updatePoints();updateLegend();saveView();}));
+  }
+}
+function layer(id,visible){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');}
+function updateLayers(){if(!mapReady)return;
+  for(const id of ['country-fill','country-missing','country-locators'])layer(id,state.layers.country);
+  for(const id of ['heat-raster','heat-fill','heat-unknown','heat-outline'])layer(id,state.layers.heat);
+  for(const id of ['building-fill','building-line'])layer(id,state.layers.buildings);
+  layer('points',state.layers.points);if(onlineBasemap)for(const id of data.basemap_layer_ids)layer(id,state.layers.basemap);
+  if(map.getZoom()<7)updateLegend();
+}
+function worldBounds(){const b=map.getBounds();return[Math.max(-180,b.getWest()),Math.max(-85.0511,b.getSouth()),Math.min(180,b.getEast()),Math.min(85.0511,b.getNorth())];}
+function intersects(a,b){return a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];}
+function within(bounds,x,y){return x>=bounds[0]&&x<bounds[2]&&y>=bounds[1]&&y<bounds[3];}
+function windowArea(bounds){return Math.max(0,(bounds[2]-bounds[0])*111.32*Math.cos((bounds[1]+bounds[3])/2*Math.PI/180)*(bounds[3]-bounds[1])*111.32);}
+function buildSGP(){if(sgpFeatures)return;sgpFeatures=[];for(let i=0;i<data.sgp_count;i++){const o=i*36,x=sgpView.getFloat64(o+16,true),y=sgpView.getFloat64(o+24,true),cell=sgpView.getInt32(o+32,true);sgpFeatures.push({type:'Feature',id:i+1,properties:{n:i,c:heat[cell],cell,kind:'sgp'},geometry:{type:'Point',coordinates:[x,y]}});}}
+function sgpId(n){const bytes=new Uint8Array(sgpBuffer,n*36,16),s=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');return`${s.slice(0,8)}-${s.slice(8,12)}-${s.slice(12,16)}-${s.slice(16,20)}-${s.slice(20)}`;}
+function updatePoints(){if(!mapReady||!heat)return;const bounds=worldBounds(),features=[];let original=0;const sgpIds=new Set(),dedup=remotePoints.size&&lastBounds&&intersects(lastBounds,[103.60,1.15,104.42,1.48]);
+  if(map.getZoom()>=9&&intersects(bounds,[103.60,1.15,104.42,1.48])){buildSGP();for(const f of sgpFeatures){const[x,y]=f.geometry.coordinates;if(within(bounds,x,y)){original++;if(dedup)sgpIds.add(sgpId(f.properties.n));if(state.pointClass<0||f.properties.c===state.pointClass)features.push(f);}}}
+  for(const p of remotePoints.values())if(within(bounds,p.x,p.y)){
+    if(sgpIds.has(p.id))continue;
+    original++;const cell=cellAt(p.x,p.y),c=cell>=0?heat[cell]:4;if(state.pointClass>=0&&c!==state.pointClass)continue;
+    features.push({type:'Feature',id:p.id,properties:{id:p.id,kind:'remote',cell,c},geometry:{type:'Point',coordinates:[p.x,p.y]}});
+  }
+  map.getSource('points').setData({type:'FeatureCollection',features});
+  const text=map.getZoom()<9?'Global total: 2,533,842,612 unique building records':`Original points in view: ${number.format(original)}${state.pointClass>=0?` · Filtered: ${number.format(features.length)} (${labels[state.pointClass]})`:''} · Window counts are not national totals`;
+  $('viewport-status').textContent=text;document.body.dataset.visiblePoints=String(features.length);window.atlasDebug.visibleFeatures=features;
+}
+function updateHeatCells(){if(!mapReady||!heat)return;const bounds=worldBounds(),features=[];
+  if(map.getZoom()>=9){let c0=Math.max(0,Math.floor((bounds[0]-data.grid.x)/data.grid.dx)),c1=Math.min(data.grid.width-1,Math.floor((bounds[2]-data.grid.x)/data.grid.dx)),r0=Math.max(0,Math.floor((bounds[3]-data.grid.y)/data.grid.dy)),r1=Math.min(data.grid.height-1,Math.floor((bounds[1]-data.grid.y)/data.grid.dy));
+    if((c1-c0+1)*(r1-r0+1)<=2500)for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)features.push(cellFeature(r*data.grid.width+c));}
+  map.getSource('heat-cells').setData({type:'FeatureCollection',features});
+}
+function heatPoint(p){return cellAt(p.x,p.y);}
+async function valuesForCell(cell){if(sgpCellValues.has(cell))return sgpCellValues.get(cell);
+  valuesPromise??=Promise.all([5,20,100].map(async rp=>{const buffer=window.ATLAS_OFFLINE_VALUES?await ungzip(from64(window.ATLAS_OFFLINE_VALUES[rp])):await fetch(`assets/wbgt-rp${rp}.bin.gz`).then(async r=>{if(!r.ok)throw new Error(`WBGT source read failed ${r.status}`);return ungzip(new Uint8Array(await r.arrayBuffer()));});const values=new Float32Array(buffer);if(values.length!==data.grid.width*data.grid.height)throw new Error('WBGT source length mismatch');return values;}));
+  const arrays=await valuesPromise;return arrays.map(a=>a[cell]);
+}
+function reasonText(cell){if(cell<0)return'Outside native raster extent';const r=reasons[cell];return['Assessed','Unverified zero source value','Source raster NoData','Non-finite source value','Inconsistent return levels','Unsupported geometry','Outside raster extent','Conflicting source ID'][r]||'Unknown';}
+function selectedCell(cell){map.getSource('selected-cell').setData(cell<0?empty():{type:'FeatureCollection',features:[cellFeature(cell)]});}
+function recordDisplay(record){const seq=++inspectSequence;selectedRecord=record;$('clear-selection').hidden=false;$('export-record').hidden=false;const cell=record.cell,c=cell>=0?heat[cell]:4;
+  $('inspector-title').textContent=record.id?'Original building point':'Native heat-hazard cell';
+  $('inspector-body').innerHTML=`<div class="record-kind">${record.id?'ORIGINAL BUILDING POINT':'NATIVE HEAT CELL'}</div>${record.id?`<div class="record-id">${esc(record.id)}</div>`:''}<div class="record-meta"><div>Hazard class <strong>${labels[c]}</strong> · ${reasonText(cell)}</div>${record.x!==undefined?`<div>Longitude <strong>${record.x.toFixed(8)}</strong> · Latitude <strong>${record.y.toFixed(8)}</strong></div>`:''}<div>Native cell <strong>${cell<0?'Outside extent':cell}</strong></div>${record.id?`<div>${record.kind==='sgp'?'Complete retained Singapore frame':'Original GeoParquet window point'} · Unclipped polygon</div>`:''}</div><div class="record-values" id="record-values">Reading original WBGT…</div>`;
+  selectedCell(cell);if(record.x!==undefined)map.getSource('selected-point').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[record.x,record.y]}}]});else map.getSource('selected-point').setData(empty());
+  recordPopup?.remove();
+  if($('atlas').classList.contains('presentation')||$('atlas').classList.contains('panel-hidden')){
+    const node=document.createElement('div');node.className='point-popup';node.innerHTML=`<strong>${labels[c]} heat hazard</strong>${record.id?`<div class="record-id">${esc(record.id)}</div>`:`<div>Native cell ${cell}</div>`}`;
+    const more=document.createElement('button');more.textContent='View source record';more.addEventListener('click',()=>{$('atlas').classList.remove('panel-hidden','presentation');$('panel-button').setAttribute('aria-expanded','true');$('present-button').setAttribute('aria-pressed','false');$('present-button').textContent='Present';map.resize();$('inspector').scrollIntoView({block:'nearest',behavior:'smooth'});recordPopup.remove();});node.append(more);
+    const anchor=record.x!==undefined?[record.x,record.y]:record.viewpoint||map.getCenter();recordPopup=new Popup({offset:12,maxWidth:'280px'}).setLngLat(anchor).setDOMContent(node).addTo(map);
+  }else $('inspector').scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});
+  if(cell>=0)valuesForCell(cell).then(values=>{if(seq!==inspectSequence)return;selectedRecord.wbgt=values;$('record-values').innerHTML=values.map((v,i)=>`<div><span>RP${[5,20,100][i]}</span><strong>${v===0?'0*':`${v.toFixed(2)}°C`}</strong></div>`).join('');}).catch(error=>{if(seq===inspectSequence)$('record-values').textContent=`Source values are not loaded; class still comes from the pinned native grid. ${error.message}`;});
+}
+function inspectFeature(f){if(f.properties.kind==='sgp'){const n=Number(f.properties.n),o=n*36;recordDisplay({id:sgpId(n),x:sgpView.getFloat64(o+16,true),y:sgpView.getFloat64(o+24,true),cell:sgpView.getInt32(o+32,true),point_number:n+1,kind:'sgp',release:data.release});}
+  else{const p=remotePoints.get(f.properties.id);if(p)recordDisplay({...p,cell:heatPoint(p),kind:'remote',release:data.release,query_receipt:lastReceipt});}}
+function createPointWorker(){if(pointWorker)return;pointWorker=new Worker(URL.createObjectURL(new Blob([window.ATLAS_POINT_WORKER],{type:'text/javascript'})));pointWorker.onmessage=e=>{const message=e.data;if(message.id!==queryId)return;
+  if(message.type==='progress'){status(message.message);return;}queryBusy=false;
+  if(message.type==='error'){pendingSelection=null;lastQueryKey='';status(`Original points are not loaded: ${message.message}. Zoom further to retry.`);return;}
+  remotePoints=new Map(message.points.map(p=>[p.id,p]));lastReceipt=message.receipt;lastBounds=message.bounds;updatePoints();status(`Loaded original window points: ${number.format(message.points.length)} · ${(message.receipt.transferred/1048576).toFixed(1)}MB · ${message.receipt.seconds.toFixed(1)}s (not a national count)`);
+  if(pendingSelection){const p=remotePoints.get(pendingSelection);pendingSelection=null;if(p){recordDisplay({...p,cell:heatPoint(p),kind:'remote',release:data.release,query_receipt:lastReceipt});}else status('The original point for this footprint was not retrieved. A tile centre was not substituted.');}
+};pointWorker.onerror=e=>{queryBusy=false;status(`Original-point reader error: ${e.message}`);};}
+function requestOriginals(bounds,selectedId=null){if(!mapReady||!state.layers.points)return;const key=bounds.map(v=>v.toFixed(5)).join(',');if(key===lastQueryKey&&!selectedId)return;lastQueryKey=key;createPointWorker();queryBusy=true;pendingSelection=selectedId;queryId++;pointWorker.postMessage({id:queryId,bounds,selectedId,files:data.fragments});status('Reading original building geometry for this window…');}
+function scheduleOriginals(){clearTimeout(queryTimer);if(!mapReady||!state.layers.points||pendingSelection)return;const bounds=worldBounds();
+  if(map.getZoom()<15||windowArea(bounds)>16){if(!queryBusy)status(map.getZoom()<7?'Choose any country; zoom to a neighbourhood to load original building points.':'Zoom to a neighbourhood (window ≤16 km²) to load original points automatically.');return;}
+  if(lastBounds&&bounds[0]>=lastBounds[0]&&bounds[1]>=lastBounds[1]&&bounds[2]<=lastBounds[2]&&bounds[3]<=lastBounds[3])return;
+  // Complete Singapore points are already available; source-native reads remain
+  // available near its borders and throughout every other country.
+  if(state.country==='SGP'&&bounds[0]>=103.68&&bounds[2]<=103.99&&bounds[1]>=1.25&&bounds[3]<=1.43){status('All Singapore original points are retained; no remote reread is needed.');return;}
+  queryTimer=setTimeout(()=>requestOriginals(bounds),850);
+}
+function updateCameraInfo(){const c=map.getCenter();$('coordinates').textContent=`${c.lng.toFixed(5)}°, ${c.lat.toFixed(5)}° · z${map.getZoom().toFixed(1)}`;}
+function cityOptions(){const select=$('city-select');select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Choose a city';select.append(first);data.cities.forEach((c,i)=>{if(state.country!=='WORLD'&&c.country!==state.country)return;const o=document.createElement('option');o.value=String(i);o.textContent=`${c.english} · ${countryName(byCountry.get(c.country))}`;select.append(o);});}
+function showWorld(duration=850){map.fitBounds([[-175,-57],[180,82]],{padding:{top:80,bottom:80,left:innerWidth>760&&!$('atlas').classList.contains('panel-hidden')?365:20,right:45},maxZoom:1.3,duration:reduced?0:duration});}
+function selectCountry(iso,move=true){state.country=iso;state.pointClass=-1;$('country-select').value=iso;cityOptions();updateSummary();if(mapReady){map.getSource('countries').setData(countryData());updateLegend();if(move){if(iso==='WORLD')showWorld();else{const c=byCountry.get(iso);if(c.bounds){let[w,s,e,n]=c.bounds;if(e-w<.03){w-=.025;e+=.025;}if(n-s<.03){s-=.025;n+=.025;}map.fitBounds([[w,s],[e,n]],{padding:{top:100,bottom:90,left:innerWidth>760&&!$('atlas').classList.contains('panel-hidden')?370:35,right:70},maxZoom:13,duration:reduced?0:1000});}else if(iso==='PSE')map.easeTo({center:[35.2,31.9],zoom:8,duration:reduced?0:850});}}}saveView();}
+function saveView(){if(!mapReady)return;const c=map.getCenter(),params=new URLSearchParams({view:`${c.lng.toFixed(5)},${c.lat.toFixed(5)},${map.getZoom().toFixed(2)}`,country:state.country,hazard:state.hazard,metric:state.metric});try{history.replaceState(null,'','#'+params.toString());}catch{} }
+function restoreView(){const params=new URLSearchParams(location.hash.slice(1)),country=params.get('country');if(country==='WORLD'||byCountry.has(country))state.country=country;if(classNames[params.get('hazard')])state.hazard=params.get('hazard');if(['share','count'].includes(params.get('metric')))state.metric=params.get('metric');$('country-select').value=state.country;$('hazard-select').value=state.hazard;$('metric-select').value=state.metric;cityOptions();const raw=(params.get('view')||'').split(',').map(Number);if(raw.length===3&&raw.every(Number.isFinite)&&Math.abs(raw[0])<=180&&Math.abs(raw[1])<=85&&raw[2]>=0&&raw[2]<=22)map.jumpTo({center:raw.slice(0,2),zoom:raw[2]});else showWorld(0);}
+
+map.on('load',async()=>{
+  await coreReady;
+  map.addSource('countries',{type:'geojson',data:countryData()});
+  map.addLayer({id:'country-fill',type:'fill',source:'countries',paint:{'fill-color':['case',['get','hasData'],colorExpression(),'#c4cec2'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.83,7,0]}});
+  const pattern=new Uint8Array(8*8*4);for(let y=0;y<8;y++)for(let x=0;x<8;x++)if((x+y)%8<2){const p=(y*8+x)*4;pattern[p]=117;pattern[p+1]=125;pattern[p+2]=116;pattern[p+3]=120;}map.addImage('unknown-hatch',{width:8,height:8,data:pattern});
+  map.addLayer({id:'country-missing',type:'fill',source:'countries',maxzoom:7,filter:['==',['get','id'],'PSE'],paint:{'fill-pattern':'unknown-hatch','fill-opacity':.8}});
+  map.addLayer({id:'country-borders',type:'line',source:'countries',paint:{'line-color':'#768973','line-opacity':['interpolate',['linear'],['zoom'],2,.5,8,.18],'line-width':.6}});
+  map.addSource('country-locators',{type:'geojson',data:countryLocatorData()});map.addLayer({id:'country-locators',type:'circle',source:'country-locators',maxzoom:7,paint:{'circle-color':colorExpression(),'circle-radius':4,'circle-stroke-color':'#fff','circle-stroke-width':1}});
+  map.addSource('heat-raster',{type:'raster',tiles:['heat://{z}/{x}/{y}'],tileSize:256,minzoom:7,maxzoom:8});map.addLayer({id:'heat-raster',type:'raster',source:'heat-raster',minzoom:7,maxzoom:9,paint:{'raster-resampling':'nearest','raster-fade-duration':0,'raster-opacity':.7}});
+  map.addSource('heat-cells',{type:'geojson',data:empty()});map.addLayer({id:'heat-fill',type:'fill',source:'heat-cells',minzoom:9,paint:{'fill-color':classColors,'fill-opacity':.23}});map.addLayer({id:'heat-unknown',type:'fill',source:'heat-cells',minzoom:9,filter:['==',['get','c'],4],paint:{'fill-pattern':'unknown-hatch','fill-opacity':.65}});map.addLayer({id:'heat-outline',type:'line',source:'heat-cells',minzoom:9,paint:{'line-color':'#6d7c69','line-width':.7,'line-opacity':.35}});
+  map.addSource('buildings',{type:'vector',url:`pmtiles://${data.tile_url}`,maxzoom:14});map.addLayer({id:'building-fill',type:'fill',source:'buildings','source-layer':'building',minzoom:10,paint:{'fill-color':'#71877b','fill-opacity':['interpolate',['linear'],['zoom'],10,.12,15,.28]}});map.addLayer({id:'building-line',type:'line',source:'buildings','source-layer':'building',minzoom:14,paint:{'line-color':'#5e7067','line-width':.55,'line-opacity':.6}});
+  map.addSource('planning',{type:'geojson',data:data.sgp_basemap});map.addLayer({id:'planning-lines',type:'line',source:'planning',minzoom:10,paint:{'line-color':'#718771','line-width':.6,'line-opacity':.18}});
+  map.addSource('points',{type:'geojson',data:empty(),maxzoom:19,tolerance:0});map.addLayer({id:'points',type:'circle',source:'points',minzoom:9,paint:{'circle-color':classColors,'circle-radius':['interpolate',['linear'],['zoom'],9,.7,13,2.2,17,4,22,6],'circle-opacity':.95,'circle-stroke-width':['interpolate',['linear'],['zoom'],9,0,15,.3],'circle-stroke-color':'#fff'}});
+  map.addSource('selected-cell',{type:'geojson',data:empty()});map.addLayer({id:'selected-cell',type:'line',source:'selected-cell',paint:{'line-color':'#365944','line-width':2,'line-dasharray':[4,2]}});
+  map.addSource('selected-point',{type:'geojson',data:empty()});map.addLayer({id:'selected-point',type:'circle',source:'selected-point',paint:{'circle-radius':8,'circle-color':'#fff','circle-opacity':.05,'circle-stroke-color':'#284b37','circle-stroke-width':2}});
+  mapReady=true;restoreView();updateSummary();updateLayers();updateLegend();updateHeatCells();updatePoints();updateCameraInfo();scheduleOriginals();document.body.dataset.ready='true';
+});
+map.on('moveend',()=>{if(!mapReady)return;updateHeatCells();updatePoints();updateLegend();updateCameraInfo();scheduleOriginals();saveView();});
+map.on('mousemove',event=>{if(!mapReady)return;const layers=map.getZoom()<7?['country-fill','country-locators']:['points','building-fill'];const hit=map.queryRenderedFeatures(event.point,{layers});map.getCanvas().style.cursor=hit.length?'pointer':'';});
+map.on('click',event=>{if(!mapReady)return;
+  if(map.getZoom()<7){const hit=map.queryRenderedFeatures(event.point,{layers:['country-fill','country-locators']})[0],iso=hit?.properties.id;if(byCountry.has(iso)){selectCountry(iso);return;}}
+  const point=map.queryRenderedFeatures([[event.point.x-6,event.point.y-6],[event.point.x+6,event.point.y+6]],{layers:['points']})[0];if(point){inspectFeature(point);return;}
+  const building=map.queryRenderedFeatures(event.point,{layers:['building-fill']})[0];if(building?.properties.id){const id=building.properties.id;inspectSequence++;$('inspector-title').textContent='Building footprint · checking original point';$('inspector-body').innerHTML=`<div class="record-id">${esc(id)}</div><div>Reading the original unclipped polygon; a tile centre is not used.</div>`;const x=event.lngLat.lng,y=event.lngLat.lat;requestOriginals([x-.002,y-.002,x+.002,y+.002],id);return;}
+  const cell=cellAt(event.lngLat.lng,event.lngLat.lat);recordDisplay({cell,kind:'heat-cell',viewpoint:[event.lngLat.lng,event.lngLat.lat],release:data.release});
+});
+let tileErrors=0;map.on('error',event=>{const message=event.error?.message||String(event.error||'');if(message.includes('tile.openstreetmap')&&++tileErrors>=4&&state.layers.basemap){state.layers.basemap=false;$('layer-basemap').checked=false;updateLayers();toast('Street basemap unavailable. Embedded boundaries, heat cells and calculation points remain available.');}else if(message.includes('pmtiles')||message.includes('overturemaps-extras'))status('External footprint previews are unavailable. Original window points can still be requested.');else if(message)console.warn('Map:',message);});
+
+data.countries.slice().sort((a,b)=>countryName(a).localeCompare(countryName(b),'en')).forEach(c=>{const o=document.createElement('option');o.value=c.iso3;o.textContent=`${countryName(c)} · ${c.iso3}`;$('country-select').append(o);});
+$('country-select').addEventListener('change',()=>selectCountry($('country-select').value));
+$('city-select').addEventListener('change',()=>{const selected=$('city-select').value;if(selected==='')return;const city=data.cities[Number(selected)];selectCountry(city.country,false);$('city-select').value=selected;map.easeTo({center:city.point,zoom:16.6,duration:reduced?0:1000});});
+for(const[id,key]of[['hazard-select','hazard'],['metric-select','metric']])$(id).addEventListener('change',()=>{state[key]=$(id).value;updateSummary();if(mapReady){map.getSource('countries').setData(countryData());map.setPaintProperty('country-fill','fill-color',['case',['get','hasData'],colorExpression(),'#c4cec2']);map.setPaintProperty('country-locators','circle-color',colorExpression());updateLegend();}saveView();});
+for(const key of Object.keys(state.layers)){const input=$('layer-'+key);input.checked=state.layers[key];if(key==='basemap'&&!onlineBasemap)input.disabled=true;input.addEventListener('change',()=>{state.layers[key]=input.checked;updateLayers();scheduleOriginals();});}
+$('world-button').addEventListener('click',()=>selectCountry('WORLD'));$('sgp-button').addEventListener('click',()=>selectCountry('SGP'));
+$('present-button').addEventListener('click',()=>{const active=$('atlas').classList.toggle('presentation');$('present-button').setAttribute('aria-pressed',String(active));$('present-button').textContent=active?'Exit presentation':'Present';map.resize();});
+$('panel-button').addEventListener('click',()=>{const hide=$('atlas').classList.toggle('panel-hidden');$('panel-button').setAttribute('aria-expanded',String(!hide));map.resize();});
+$('fullscreen-button').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('atlas').requestFullscreen();}catch{toast('Use your browser full-screen shortcut. Presentation mode is enabled.');$('atlas').classList.add('presentation');map.resize();}});
+document.addEventListener('fullscreenchange',()=>{map.resize();$('fullscreen-button').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+$('share-button').addEventListener('click',async()=>{saveView();try{await navigator.clipboard.writeText(location.href);toast('View link copied. The private site still requires access.');}catch{toast('The view is saved in the address bar; copy its URL.');}});
+$('methods-button').addEventListener('click',()=>$('methods-dialog').showModal());$('close-methods').addEventListener('click',()=>$('methods-dialog').close());
+$('clear-selection').addEventListener('click',()=>{inspectSequence++;selectedRecord=null;map.getSource('selected-cell').setData(empty());map.getSource('selected-point').setData(empty());$('inspector-title').textContent='Select a feature';$('inspector-body').textContent='Select a country, original building point or native heat cell.';$('clear-selection').hidden=true;$('export-record').hidden=true;});
+$('export-record').addEventListener('click',()=>{if(!selectedRecord)return;const record={...selectedRecord,hazard_class:selectedRecord.cell>=0?data.classes[heat[selectedRecord.cell]]:'unknown',unknown_reason:reasonText(selectedRecord.cell),data_commit:data.data_commit,qualification:'Window points are not national totals. The heat model is about 9 km and does not resolve neighbourhood temperature differences.'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));a.download=`heat-${record.id||record.cell}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('atlas').classList.contains('presentation')){$('atlas').classList.remove('presentation');$('present-button').setAttribute('aria-pressed','false');$('present-button').textContent='Present';map.resize();}});
+if(innerWidth<=760){$('atlas').classList.add('panel-hidden');$('panel-button').setAttribute('aria-expanded','false');}
+updateSummary();coreReady.catch(error=>{status(error.message);console.error(error);});

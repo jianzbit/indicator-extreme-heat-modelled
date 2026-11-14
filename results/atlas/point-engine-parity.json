@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "cases": 5030,
+  "coordinate_mismatches_at_1e12": 0,
+  "native_cell_mismatches": 0,
+  "invalid_type_mismatches": 0,
+  "maximum_coordinate_difference_degrees": 0,
+  "reference": "Shapely / GEOS original point-on-surface, independent of JSTS",
+  "scope": "5000 spatially distributed original Singapore records plus every native cell and geometry edge cases; live multi-country queries checked separately"
+}

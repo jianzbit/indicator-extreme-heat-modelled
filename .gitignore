@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 data/
+atlas/output/
 results/pilot-*/
 *.sqlite
 results/global/boundaries.json
