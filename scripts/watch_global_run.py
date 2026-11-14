@@ -29,6 +29,7 @@ def main():
     deadline=datetime.fromisoformat(r['launched_at'])+timedelta(hours=r['max_hours'],minutes=5)
     last=None
     failures=0
+    terminated_observations=0
     while True:
         try:
             status=json.loads(s3.get_object(Bucket=r['bucket'],Key=r['progress_key'])['Body'].read())
@@ -60,8 +61,13 @@ def main():
                 return 0
             instance=ec2.describe_instances(InstanceIds=[r['instance_id']])['Reservations'][0]['Instances'][0]
             if instance['State']['Name']=='terminated':
+                terminated_observations+=1
+                if terminated_observations<3:
+                    time.sleep(10)
+                    continue
                 print(json.dumps({'status':'terminated_without_complete_transfer','last_progress':safe}),flush=True)
                 return 3
+            terminated_observations=0
         except Exception as exc:
             failures+=1
             print(json.dumps({'status':'temporary_progress_read_error','error_type':type(exc).__name__,

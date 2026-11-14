@@ -83,7 +83,7 @@ def main():
                 'commit','-m','Add independently audited global WBGT country results',
                 '-m','Private research output; source-frame accounting and raster classification audit passed. Scientific review and any BIT migration remain pending.',
                 '-m','Forge-Session: bb458783-1acc-427e-a638-190fbbe7b1c8'],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
-        subprocess.run(['git','push'],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+        subprocess.run(['git','push'],cwd=ROOT,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         metadata['result_commit']=git('rev-parse','HEAD')
         metadata['result_url']=metadata['private_repository']+'/tree/'+metadata['result_commit']+'/results/global'
     path=ROOT/'data/infrastructure/free-tier-global/completion-metadata.json'
