@@ -19,7 +19,9 @@ class GlobalChecks(unittest.TestCase):
     def test_country_overlap_is_not_double_counted(self):
         g.NCOUNTRIES = 2
         g.OWNERS = np.array([0, 1])
-        g.TREE = shapely.STRtree([shapely.box(0, 0, 1, 1), shapely.box(.5, 0, 1.5, 1)])
+        g.COMPONENTS = np.array([shapely.box(0, 0, 1, 1), shapely.box(.5, 0, 1.5, 1)])
+        shapely.prepare(g.COMPONENTS)
+        g.TREE = shapely.STRtree(g.COMPONENTS)
         assigned = g.assign_countries(shapely.points([.25, .75, 2], [.5, .5, .5]))
         self.assertEqual(assigned.tolist(), [0, 3, 2])
 

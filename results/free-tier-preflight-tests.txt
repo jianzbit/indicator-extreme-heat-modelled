@@ -9,6 +9,6 @@ test_strict_thresholds_and_precedence (test_heat_overlay.HeatOverlayChecks.test_
 test_unknowns_and_return_level_order (test_heat_overlay.HeatOverlayChecks.test_unknowns_and_return_level_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 2.715s
+Ran 9 tests in 2.521s
 
 OK

@@ -12,6 +12,7 @@ import tarfile
 import time
 
 import boto3
+from botocore.config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
 REGION = "us-west-2"
@@ -63,7 +64,9 @@ def main():
         return
     session = boto3.Session(region_name=REGION)
     account = session.client("sts").get_caller_identity()["Account"]
-    s3, ec2 = session.client("s3"), session.client("ec2")
+    s3 = session.client("s3", config=Config(signature_version="s3v4"),
+                        endpoint_url=f"https://s3.{REGION}.amazonaws.com")
+    ec2 = session.client("ec2")
     suffix = receipt["client_token"][-16:]
     bucket = f"wbgt-global-{account}-{suffix}"
     receipt["bucket"] = bucket

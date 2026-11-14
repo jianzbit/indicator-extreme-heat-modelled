@@ -121,12 +121,13 @@ def heat_lookup(source_dir):
 
 
 def init_worker(boundaries, source_dir):
-    global TREE, OWNERS, NCOUNTRIES, HEAT, HREASON, TRANSFORM, WIDTH, HEIGHT, FS
+    global TREE, COMPONENTS, OWNERS, NCOUNTRIES, HEAT, HREASON, TRANSFORM, WIDTH, HEIGHT, FS
     pa.set_cpu_count(1)
     pa.set_io_thread_count(2)
     countries = shapely.from_wkb([bytes.fromhex(c["wkb_hex"]) for c in boundaries["countries"]])
-    components, OWNERS = shapely.get_parts(countries, return_index=True)
-    TREE = shapely.STRtree(components)
+    COMPONENTS, OWNERS = shapely.get_parts(countries, return_index=True)
+    shapely.prepare(COMPONENTS)
+    TREE = shapely.STRtree(COMPONENTS)
     NCOUNTRIES = len(countries)
     HEAT, HREASON, metadata = heat_lookup(source_dir)
     HEIGHT, WIDTH = metadata[1]
@@ -137,7 +138,9 @@ def init_worker(boundaries, source_dir):
 def assign_countries(points):
     # Extra rows: unmatched point, multiple sovereign-country matches, unlocated geometry.
     countries = np.full(len(points), NCOUNTRIES, dtype=np.uint16)
-    point_i, part_i = TREE.query(points, predicate="covered_by")
+    point_i, part_i = TREE.query(points)
+    covered = shapely.covers(COMPONENTS[part_i], points[point_i])
+    point_i, part_i = point_i[covered], part_i[covered]
     pairs = np.unique(point_i.astype(np.int64) * NCOUNTRIES + OWNERS[part_i])
     if len(pairs):
         pi, ci = np.divmod(pairs, NCOUNTRIES)
