@@ -1,0 +1,87 @@
+{
+  "scope": "Free-plan engineering feasibility, not physical validation or national/global exposure",
+  "implementation_commit": "c6bff536b8f56127a124da3069e38548df219f4e",
+  "benchmark": {
+    "scope": "One complete purposive fragment; no national/global estimate",
+    "source_rows": 5002132,
+    "unique_ids": 5002132,
+    "duplicates": 0,
+    "conflicts": 0,
+    "cloud_seconds": 39.62776589393616,
+    "local_seconds": 189.0837378501892,
+    "cloud_instance": "m7i-flex.large; 2 vCPU, 8 GiB",
+    "scan_workers": 1,
+    "dedup_memory_limit": "2GB",
+    "source_projected_batches_sha256": "c53516541f4c68bfa631f76cb1b2650b08b157a8b25652cf84e88299b9baf529",
+    "run_signature": "0e9610172c71e400d93058973fdaa29cb223318a72f06f51fe8d0383b309546f",
+    "all_16_bucket_rows_match": true,
+    "source_batch_hash_match": true,
+    "source_fragment": {
+      "bbox": [
+        -180.0,
+        -84.29460906982422,
+        -85.67642211914062,
+        13.96748161315918
+      ],
+      "bytes": 533137080,
+      "id": "00000",
+      "rows": 5002132,
+      "stac_item_sha256": "d20ef26c4b6587ed4b002bee94ba662da6b20635269dda3290bba3013115edf4",
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00000-85375c54-5dfb-57c7-b21d-8b5e5245ad06-c000.zstd.parquet"
+    },
+    "cloud_archive_sha256": "6e4352c796d796a090f4e679deb9adbbd003925d3f19775aa7d27d9fa681e6c1",
+    "cloud_archive_bytes": 83008982,
+    "linear_scan_extrapolation_hours": 5.060070704778286,
+    "extrapolation_limit": "One purposive fragment; sustained CPU/network, geometry complexity, full-global spill and country export are unmeasured."
+  },
+  "compact_aggregation": {
+    "status": "passed",
+    "scope": "Compact streaming aggregation agrees with reference on one full source fragment",
+    "source_rows": 5002132,
+    "unique_ids": 5002132,
+    "all_16_tables_equal": true,
+    "input_ledger_checksums_verified": true,
+    "memory_limit": "2GB",
+    "national_results_available": false
+  },
+  "software_tests_passed": 10,
+  "files": {
+    "results/free-tier-benchmark.json": {
+      "sha256": "0b80ab1bbd9380ac13ec43c765eaabfc0f72a8b2495a93f84445b9117e0aae69",
+      "bytes": 1427
+    },
+    "results/compact-aggregation-verification.json": {
+      "sha256": "414d8c8f4699ac8d4a295dbbf2aa3ccfcaf5202e77c28af9aa030d865f7ff14a",
+      "bytes": 308
+    },
+    "results/free-tier-preflight-tests.txt": {
+      "sha256": "9d25c195d1e60e0ea2464e7405b049e91eec9864e8d10b3233f6c92d98bfe748",
+      "bytes": 1329
+    },
+    "docs/COMPUTE_ALTERNATIVES.md": {
+      "sha256": "2183056004c644a6a8222acc02affbada253232075c63fe85d4b24d859c1a936",
+      "bytes": 5284
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "bootstrap_not_started",
+      "terminated": true,
+      "limitation": "IMDS endpoint disabled; guest could not retrieve user data."
+    },
+    {
+      "attempt": 2,
+      "outcome": "terminated_before_computation_checkpoint",
+      "terminated": true,
+      "limitation": "No computation result; S3 transfer configuration subsequently changed and verified by scoped round-trip test."
+    },
+    {
+      "attempt": 3,
+      "outcome": "completed",
+      "terminated": true,
+      "source_rows": 5002132,
+      "all_16_buckets_match_local": true
+    }
+  ]
+}
