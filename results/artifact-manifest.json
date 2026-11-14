@@ -1,0 +1,117 @@
+{
+  "scope": "Independent indicator global preflight; not a global result",
+  "implementation_commit": "9200a1bb4dbac4dc7739cc1febebac39a728338d",
+  "implementation_tree": "216ce8f7fb318e01305a61bd0b2c876bdae10278",
+  "files": {
+    ".gitignore": {
+      "sha256": "075d1aeac577d250932e9097055bd507f08f1a271372a7008c72b617717ef04b",
+      "bytes": 52
+    },
+    "README.md": {
+      "sha256": "c12544613bae610de802966ff78ef12020bae9df107e5041fb530757740031f1",
+      "bytes": 2281
+    },
+    "config/countries.csv": {
+      "sha256": "6961cbb0e776b99b9f6fc2e4982838d1eb03a1800de026137ff245be5b0446ec",
+      "bytes": 6630
+    },
+    "docs/GITHUB_PROPOSAL.md": {
+      "sha256": "7a2833818f162a55c439e252e2242ec8625474cbc0ae6f851ce467c0ff1e8e24",
+      "bytes": 8220
+    },
+    "docs/GLOBAL_RUN_SPEC.md": {
+      "sha256": "a708b3255af7c2ce57c676519f2d1bc5baa94d2e331061cf3dd18ba930cc85de",
+      "bytes": 5302
+    },
+    "docs/INDICATOR_CARD.md": {
+      "sha256": "a4e674e1a3c9e6edcab9c7b37fe7ba8f651fbc098bc3daa68a614366a91fb415",
+      "bytes": 12706
+    },
+    "docs/PROVENANCE.md": {
+      "sha256": "77ae491b55ec80ea3b37103dddd3be7251353c2a30b4189f2db353f9ed4e21d8",
+      "bytes": 1707
+    },
+    "docs/proposal.json": {
+      "sha256": "466444f3d14a50ebccaeee8ae8f023e06bf258797a3e4ce290e08c489d6fc07d",
+      "bytes": 5883
+    },
+    "docs/receipts.json": {
+      "sha256": "29ec1abff34af3f5c67e96bba1ca1f33c94e8794fd87a9b40e90b32c1d44c618",
+      "bytes": 5225
+    },
+    "requirements.txt": {
+      "sha256": "516884ed0eecfccfb3297c8d5a83493b81aa375c4f6c82572200e2610968f84f",
+      "bytes": 107
+    },
+    "results/global-launch-status.json": {
+      "sha256": "736860e83de4f8173862938aa61d316a061582e6a02657ee9e32fada2d390770",
+      "bytes": 1534
+    },
+    "results/global-preflight-tests.txt": {
+      "sha256": "fc9d54beaafbed422e1ffa80e5b2b0818403b14b10ceb185577df571bc8b2c32",
+      "bytes": 1189
+    },
+    "results/pilot-result.json": {
+      "sha256": "4da05d497ce01579388e70d19a2e2220d70940efa39711a917cb5b3dd659ba39",
+      "bytes": 5856
+    },
+    "results/pilot-validation.json": {
+      "sha256": "d12e108b154ff360d926ee11e453e9b6f69190c61864b4d50d308a1f0791647c",
+      "bytes": 632
+    },
+    "results/source-inspection.json": {
+      "sha256": "a652895fe3fb9753a58448135b93973a40f15ef70ae138a88f7467dc94658307",
+      "bytes": 3055
+    },
+    "scripts/cloud_entrypoint.py": {
+      "sha256": "f7bf005dad898c93998dccbcbe1ef74301636d1682a525e17bcc45c46d6d956d",
+      "bytes": 3874
+    },
+    "scripts/global_wbgt.py": {
+      "sha256": "a38d493616d4c60b5746940443b27b7a64b5a8e0fa5d74f95fbcc1825aa2dbd6",
+      "bytes": 23154
+    },
+    "scripts/heat_overlay.py": {
+      "sha256": "1ff1ada42d1936d355d5a5a8f55d27a85261cdfb1b24aac06647fa0f7a01c078",
+      "bytes": 7507
+    },
+    "scripts/launch_global_worker.py": {
+      "sha256": "13d8c15a2f0cd7f648715b5442184860a63b12d4900a9d6214512f2fc10373a6",
+      "bytes": 6947
+    },
+    "scripts/pilot_extract.py": {
+      "sha256": "a56e9041420e471f89cfad0ccc6cc788638768e77b1b039b9a4202ead9aa0640",
+      "bytes": 3706
+    },
+    "scripts/prepare_global_sources.py": {
+      "sha256": "a0daa609007e90ce8d40d2033f811deda8e3842ce65f2db90e805670badbf1ae",
+      "bytes": 2590
+    },
+    "scripts/test_global_wbgt.py": {
+      "sha256": "f5cc162a39346cd7b1e99a2f7b0a7ac384380a602403a0b9f57914dd91f236ee",
+      "bytes": 5605
+    },
+    "scripts/test_heat_overlay.py": {
+      "sha256": "28ce0fee8171e15ad48a652c90d6fa8d368627491d1b28ad3c8c5e62ef0be0b9",
+      "bytes": 3078
+    },
+    "data/source/global/building-manifest.json": {
+      "sha256": "25677a571eeafc562ba2a67dce6e3c470c96142b4a2e18444e9a61a55e71ba4d",
+      "bytes": 256713
+    },
+    "data/source/global/division_area-manifest.json": {
+      "sha256": "523f3f8f0115e14a3292bb48ff8fed54c46b44c91de023d20e77bcd9afd0ac18",
+      "bytes": 4156
+    },
+    "data/global-preparation/boundaries.json": {
+      "sha256": "d79bb89d801fd56930ab59e161292ae3c738078898bc7b9680459a3b8c9971d9",
+      "bytes": 182914443
+    }
+  },
+  "global_execution_started": false,
+  "preflight_tests_passed": 9,
+  "original_pilot_unique_ids": 2831,
+  "source_release": "2026-10-21.0",
+  "source_fragments": 512,
+  "source_rows": 2533842612
+}

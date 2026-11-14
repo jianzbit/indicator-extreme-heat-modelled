@@ -1,0 +1,52 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "private_repository": "https://github.com/jianzbit/indicator-extreme-heat-modelled",
+  "github_issue": "https://github.com/jianzbit/indicator-extreme-heat-modelled/issues/1",
+  "work_session_id": "be96fd33-7247-4527-a40d-5db4bbfce31e",
+  "method_artifact_id": "274d5608-70f6-46a0-89c9-259953d09ed6",
+  "preflight_manifest_artifact_id": "116374da-d463-4d6b-beb7-4bfb962365e8",
+  "launch_failure_evidence_id": "750e186b-ee06-44d5-a05e-aceeaa94c114",
+  "finding_id": "f36cc659-11f2-4a52-87a5-c590fdc7b870",
+  "completion": {
+    "id": "be96fd33-7247-4527-a40d-5db4bbfce31e",
+    "kind": "work_session",
+    "status": "blocked",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "be96fd33-7247-4527-a40d-5db4bbfce31e",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-independent-global-20261114-start",
+      "request_hash": "026c64407740f39e4a1609b7a41c1ebb731b07fe576cad2121b2c52977c5a942",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Implement the independently adopted WBGT heat-hazard building exposure indicator, run latest Overture global building inventory, and produce country counts/shares for high/medium/low/very_low/unknown with explicit geographic assignment and input/identity completeness. User explicitly authorizes independent adoption, global execution and Forge/GitHub linkage. Retain baseline and zero-value uncertainty and do not present partial processing as a global result.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "blocked",
+      "summary": "Independent indicator adopted and personal private repository created per explicit user direction. Global implementation and frozen source manifests complete; nine preflight checks pass. Pushed personal branch and opened private execution issue #1. AWS refused the 32-vCPU instance because the current account only permits Free Tier instance types; verified no instance created. No global execution or global counts are claimed. Awaiting the user's enabled/selected paid compute account; preserve task bucket, no-ingress security group, client token and launch receipt for inspected resumption. Existing BIT placeholder remains empty and any later BIT import requires fresh tracked-repository commit consultation.",
+      "completion": {
+        "outcome": "blocked",
+        "summary": "Independent indicator adopted and personal private repository created per explicit user direction. Global implementation and frozen source manifests complete; nine preflight checks pass. Pushed personal branch and opened private execution issue #1. AWS refused the 32-vCPU instance because the current account only permits Free Tier instance types; verified no instance created. No global execution or global counts are claimed. Awaiting the user's enabled/selected paid compute account; preserve task bucket, no-ingress security group, client token and launch receipt for inspected resumption. Existing BIT placeholder remains empty and any later BIT import requires fresh tracked-repository commit consultation.",
+        "session_id": "be96fd33-7247-4527-a40d-5db4bbfce31e",
+        "finding_ids": [
+          "f36cc659-11f2-4a52-87a5-c590fdc7b870"
+        ],
+        "artifact_ids": [
+          "274d5608-70f6-46a0-89c9-259953d09ed6",
+          "116374da-d463-4d6b-beb7-4bfb962365e8"
+        ],
+        "idempotency_key": "wbgt-independent-global-20261114-resource-checkpoint"
+      },
+      "finish_key": "wbgt-independent-global-20261114-resource-checkpoint",
+      "finish_hash": "fa833bb10388ff9efaaf1c0d375e514351699c8b7f11c2f8eb4d49389d8bb6a1",
+      "created_at": "2026-11-14T07:01:07.080Z",
+      "finished_at": "2026-11-14T07:17:39.382Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  },
+  "global_execution_started": false,
+  "next_action": "Enable/select paid compute account, inspect client-token state, and resume with a new linked Forge work session. No new cloud worker should be launched until the account restriction is resolved."
+}
