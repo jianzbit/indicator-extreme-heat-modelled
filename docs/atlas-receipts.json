@@ -1,0 +1,136 @@
+{
+  "indicator_id": "p-1057ea4f934b286c7612",
+  "validation_receipt": {
+    "id": "4cf1dd03-1a4a-4d2b-8b81-edd7b797de88",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "4cf1dd03-1a4a-4d2b-8b81-edd7b797de88",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "atlas-native-point-validation-9b4087c30201b6fd9f5c7f31f487e5833723c287",
+      "request_hash": "d7fa368253749b26425f903af36bb9e1e66e38365be79dd678435889bcca5dde",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "9ff1e6b4-481f-43df-8496-7615c751d165",
+      "title": "Global atlas original-point reconstruction: independent GEOS and complete multi-country viewport validation",
+      "uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/9b4087c30201b6fd9f5c7f31f487e5833723c287/results/atlas/live-window-validation.json",
+      "sha256": "f087e86729f1e69363ac81fa458179b96d082f0de7d64eb5916c6f2c20914645",
+      "media_type": "application/json",
+      "bytes": null,
+      "content_text": null,
+      "provenance": {
+        "scope": "Implementation consistency of source-native browser window extraction; not national reruns or independent physical/scientific validation",
+        "release": "2026-10-21.0",
+        "code_commit": "9b4087c30201b6fd9f5c7f31f487e5833723c287",
+        "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+        "live_windows": [
+          {
+            "city": "Mexico City",
+            "points": 742,
+            "country": "MEX"
+          },
+          {
+            "city": "Toronto",
+            "points": 176,
+            "country": "CAN"
+          },
+          {
+            "city": "Mumbai",
+            "points": 991,
+            "country": "IND"
+          }
+        ],
+        "geometry_parity_uri": "https://github.com/jianzbit/indicator-extreme-heat-modelled/blob/9b4087c30201b6fd9f5c7f31f487e5833723c287/results/atlas/point-engine-parity.json",
+        "independent_reference": "DuckDB and Shapely/GEOS, original unclipped polygons and native WBGT cells",
+        "additional_geometry_parity_cases": 5030,
+        "maximum_coordinate_difference_degrees": 0,
+        "all_ID_coordinate_cell_and_class_matches": true
+      },
+      "created_at": "2026-11-14T19:41:35.863Z"
+    }
+  },
+  "presentation_receipt": {
+    "id": "46220ff6-b45a-4364-8078-401fe762b4c9",
+    "kind": "artifact",
+    "status": "recorded",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "46220ff6-b45a-4364-8078-401fe762b4c9",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "english-global-atlas-version-appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_c381a211fea881918c82bae0adbbc074",
+      "request_hash": "0d78ef9c05f3d3fa5fc1fc1500f724793df323248f8a15542bec61d452cdaf72",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "session_id": "9ff1e6b4-481f-43df-8496-7615c751d165",
+      "title": "English Building Heat Atlas: owner-private deployed version and reproducible presentation package",
+      "uri": "urn:openai:sites:version:appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_c381a211fea881918c82bae0adbbc074",
+      "sha256": "38d3a0fd525363d2f1ed70a2b3bcee5d059be814ee954c9bc11d0f858ee34977",
+      "media_type": "application/gzip",
+      "bytes": "34525546",
+      "content_text": null,
+      "provenance": {
+        "audience": "owner-private; native private publication succeeded; browser access requires the owner's ChatGPT sign-in",
+        "heat_grid": "Original4320x2160 native WBGT grid; no heat-resolution increase",
+        "code_commit": "9b4087c30201b6fd9f5c7f31f487e5833723c287",
+        "data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+        "site_live_url": "https://building-extreme-heat-atlas.building-ins-6797.chatgpt.site",
+        "qualifications": "Historical model, unverified zero semantics and baseline disagreement retained. MVT preview is not a counting source. Window counts are not national totals. Source availability/retention limited. No BIT migration, scientific validation approval or Forge code consultation claimed.",
+        "site_project_id": "appgprj_6af8ae83009481918b67c5b3f98cff6f",
+        "site_version_id": "appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_c381a211fea881918c82bae0adbbc074",
+        "deployment_status": "succeeded",
+        "hosted_html_sha256": "a2ce9820763bd07d0ee68eb7b145a0be4c951328bc1e358027700306b2a9d8c8",
+        "interface_language": "en",
+        "site_deployment_id": "appgdep_6af8b964fbd08191871e62c836cf2a4d",
+        "site_source_commit": "2610ddf299a54c311072f41500d62ae9fb56a076",
+        "native_country_rows": 195,
+        "offline_html_sha256": "7d5c22c8817e1ff16b389e26020282ab07999e96ea0cdc7fe5fac12f767dd3a4",
+        "validation_artifact_id": "4cf1dd03-1a4a-4d2b-8b81-edd7b797de88",
+        "processed_national_frames": 194,
+        "worldwide_original_points": "Source-native GeoParquet windows in every country; no sampling, clipped geometry or tile-centroid substitution",
+        "english_first_basemap_names": true,
+        "singapore_exact_retained_points": 235731
+      },
+      "created_at": "2026-11-14T19:42:55.615Z"
+    }
+  },
+  "work_session_receipt": {
+    "id": "9ff1e6b4-481f-43df-8496-7615c751d165",
+    "kind": "work_session",
+    "status": "completed",
+    "created": true,
+    "actor": "jian.zheng@building-insights.org",
+    "record": {
+      "id": "9ff1e6b4-481f-43df-8496-7615c751d165",
+      "actor": "jian.zheng@building-insights.org",
+      "idempotency_key": "wbgt-presentation-atlas-20261114-start",
+      "request_hash": "56066c7de553088067677705c8bad296c884933c45d57f5d7a4280bdb9723ac8",
+      "project_id": "indicator:p-1057ea4f934b286c7612",
+      "indicator_id": "p-1057ea4f934b286c7612",
+      "objective": "Build and privately deploy a standalone, presentation-ready atlas for the user. Reuse audited global national aggregates and all235731 Singapore source points. Provide unrestricted interactive zoom/pan within map bounds, full-screen presentation, world/Singapore navigation, native heat grid and original building-ID/coordinate inspection. Preserve unknown/null states and historical/coarse-grid qualifications; bundle data for offline use and retain source/build/QA/deployment provenance in private jianzbit GitHub and Forge. No new global computation or scientific approval.",
+      "harness": "Codex desktop",
+      "inspected_cards": [],
+      "status": "completed",
+      "summary": "Completed the user's English global atlas, freely zoomable/pannable with country/city navigation, presentation/full-screen controls, original building IDs/coordinates and native heat-cell/WBGT inspection. Unlike the initial Singapore-only point view, all countries use generic bounded original-GeoParquet window reads; same-release official building tiles are clearly preview-only. All235731 Singapore points remain embedded. Global native heat classes and original source-value assets are retained, with unknown/null and historical/coarse-grid qualifications. Source-native geometry engine matches5030 independent Shapely/GEOS cases exactly; all1909 original points across complete Mexico City,Toronto andMumbai windows match independent IDs,coordinates,cells andclasses exactly. UI verified English, English country/city names and preserved camera/presentation state. Private Site version is successfully deployed athttps://building-extreme-heat-atlas.building-ins-6797.chatgpt.site; owner's ChatGPT sign-in required. Existing local preview was restored in English and retained for the active user. Reproducible package, source, hashes and QA are on private jianzbit GitHub at9b4087c30201b6fd9f5c7f31f487e5833723c287; source native Site commit2610ddf299a54c311072f41500d62ae9fb56a076. No global rerun,BIT migration,public audience change,scientific approval or Forge code challenge is claimed.",
+      "completion": {
+        "outcome": "completed",
+        "summary": "Completed the user's English global atlas, freely zoomable/pannable with country/city navigation, presentation/full-screen controls, original building IDs/coordinates and native heat-cell/WBGT inspection. Unlike the initial Singapore-only point view, all countries use generic bounded original-GeoParquet window reads; same-release official building tiles are clearly preview-only. All235731 Singapore points remain embedded. Global native heat classes and original source-value assets are retained, with unknown/null and historical/coarse-grid qualifications. Source-native geometry engine matches5030 independent Shapely/GEOS cases exactly; all1909 original points across complete Mexico City,Toronto andMumbai windows match independent IDs,coordinates,cells andclasses exactly. UI verified English, English country/city names and preserved camera/presentation state. Private Site version is successfully deployed athttps://building-extreme-heat-atlas.building-ins-6797.chatgpt.site; owner's ChatGPT sign-in required. Existing local preview was restored in English and retained for the active user. Reproducible package, source, hashes and QA are on private jianzbit GitHub at9b4087c30201b6fd9f5c7f31f487e5833723c287; source native Site commit2610ddf299a54c311072f41500d62ae9fb56a076. No global rerun,BIT migration,public audience change,scientific approval or Forge code challenge is claimed.",
+        "session_id": "9ff1e6b4-481f-43df-8496-7615c751d165",
+        "finding_ids": [],
+        "artifact_ids": [
+          "4cf1dd03-1a4a-4d2b-8b81-edd7b797de88",
+          "46220ff6-b45a-4364-8078-401fe762b4c9"
+        ],
+        "idempotency_key": "english-global-atlas-20261114-complete",
+        "no_durable_finding_reason": "Presentation and source-native implementation QA of existing research outputs. Exact source/window/serialization agreement was measured and retained; no new physical or scientific finding or method adoption is asserted."
+      },
+      "finish_key": "english-global-atlas-20261114-complete",
+      "finish_hash": "14d0449dfae66ccaab32e792baa793a3886b90d553ea35a7d69a3fedaf8cbc81",
+      "created_at": "2026-11-14T18:55:16.611Z",
+      "finished_at": "2026-11-14T19:42:55.676Z",
+      "finished_by": "jian.zheng@building-insights.org",
+      "challenge_code": null,
+      "challenge_status": "not_issued"
+    }
+  }
+}

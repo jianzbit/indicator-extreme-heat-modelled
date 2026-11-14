@@ -1,0 +1,20 @@
+{
+  "id": "appgdep_6af8b964fbd08191871e62c836cf2a4d",
+  "project_id": "appgprj_6af8ae83009481918b67c5b3f98cff6f",
+  "title": "Building Heat Atlas — Global Building Exposure",
+  "version_id": "appgprj_6af8ae83009481918b67c5b3f98cff6f~appgver_c381a211fea881918c82bae0adbbc074",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://building-extreme-heat-atlas.building-ins-6797.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6af8b7b9a16081919b5bf367d025e638",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-11-14T19:41:34.947017+00:00",
+  "site_source_commit": "2610ddf299a54c311072f41500d62ae9fb56a076",
+  "github_code_commit": "9b4087c30201b6fd9f5c7f31f487e5833723c287",
+  "audience": "owner-private",
+  "browser_handoff": "Private host requires ChatGPT login; working English localhost preview restored with its current camera/presentation mode.",
+  "archive_sha256": "38d3a0fd525363d2f1ed70a2b3bcee5d059be814ee954c9bc11d0f858ee34977"
+}
