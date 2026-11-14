@@ -1,11 +1,11 @@
 {
   "status": "built",
-  "hosted_html_bytes": 12386135,
-  "offline_html_bytes": 38590288,
-  "hosted_html_sha256": "a2ce9820763bd07d0ee68eb7b145a0be4c951328bc1e358027700306b2a9d8c8",
-  "offline_html_sha256": "7d5c22c8817e1ff16b389e26020282ab07999e96ea0cdc7fe5fac12f767dd3a4",
+  "hosted_html_bytes": 13078299,
+  "offline_html_bytes": 39282452,
+  "hosted_html_sha256": "974cb62d4aaac3d4000855462c909b58532a3cc6e2a8ef6a069fdaa08b637369",
+  "offline_html_sha256": "ae96a56c88439c5ee93134c2f53b82491fb0c47739d877d1ae865afe9c2a7acf",
   "point_worker_bytes": 386562,
   "map_worker_bytes": 519309,
   "source_data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
-  "scope": "global native viewport points, global heat grid and audited national summaries"
+  "scope": "global native viewport points; 5/20/100-year exploratory WBGT intensity bands and original composite; audited country/native-cell reaggregation"
 }

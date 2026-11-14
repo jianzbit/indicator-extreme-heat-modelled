@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "reference": "Independent JavaScript full-grid comparison against original Float32 WBGT assets",
+  "scenarios": {
+    "5": {
+      "native_cells": 9331200,
+      "classification_mismatches": 0,
+      "unknown_cells": 7036284,
+      "singapore_points": 235731,
+      "singapore_counts": [
+        0,
+        233784,
+        0,
+        0,
+        1947
+      ],
+      "national_rows": 195
+    },
+    "20": {
+      "native_cells": 9331200,
+      "classification_mismatches": 0,
+      "unknown_cells": 7036284,
+      "singapore_points": 235731,
+      "singapore_counts": [
+        0,
+        233784,
+        0,
+        0,
+        1947
+      ],
+      "national_rows": 195
+    },
+    "100": {
+      "native_cells": 9331200,
+      "classification_mismatches": 0,
+      "unknown_cells": 7036284,
+      "singapore_points": 235731,
+      "singapore_counts": [
+        0,
+        233784,
+        0,
+        0,
+        1947
+      ],
+      "national_rows": 195
+    }
+  }
+}

@@ -37,5 +37,6 @@
       "bytes": 6605806
     }
   },
-  "scope": "All countries via source-native viewport queries; national totals remain fixed audited aggregates. Official MVT is preview only, not counted. No global rerun."
+  "return_period_audit_sha256": "d6265a58f596c76654f5cb49f1f91d21d9026808f426820bb1dd1291c93c9351",
+  "scope": "All countries via source-native viewport queries; national return-period counts reaggregate audited native-cell counts. Official MVT is preview only, not counted. No global rerun."
 }

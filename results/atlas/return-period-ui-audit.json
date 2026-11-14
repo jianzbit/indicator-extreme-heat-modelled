@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "surface": "Codex in-app browser, actual rendered atlas",
+  "checks": [
+    {
+      "rp": "5",
+      "value": "664,879,818",
+      "table": "High\n>32°C\n664,879,818\n26.24%\nMedium\n>28–32°C\n927,133,629\n36.59%\nLow\n>25–28°C\n560,586,280\n22.12%\nVery low\n≤25°C\n381,117,793\n15.04%\nUnknown\nUnassessed\n125,092\n<0.01%"
+    },
+    {
+      "rp": "20",
+      "value": "828,236,443",
+      "synced": "20"
+    },
+    {
+      "rp": "100",
+      "value": "981,241,798",
+      "synced": "100"
+    },
+    {
+      "reloadRp": "100",
+      "value": "981,241,798"
+    },
+    {
+      "rp": "composite",
+      "value": "664,879,818",
+      "label": "Composite hazard class"
+    },
+    {
+      "singaporeRP100": "High\n>32°C\n0\n0.00%\nMedium\n>28–32°C\n233,784\n99.17%\nLow\n>25–28°C\n0\n0.00%\nVery low\n≤25°C\n0\n0.00%\nUnknown\nUnassessed\n1,947\n0.83%",
+      "inspector": "NATIVE HEAT CELL\n100-year WBGT · 1% annual exceedance\nWBGT band Medium · >28–32°C · Assessed\nNative cell 4599886\n5-year\n29.47°C\n20-year\n29.85°C\n100-year · selected\n30.13°C",
+      "visible": "2028"
+    },
+    {
+      "highFilterVisible": "0",
+      "status": "Original points in view: 2,028 · Filtered: 0 (High) · 100-year · Window counts are not national totals"
+    },
+    {
+      "mediumFilterVisible": "2028"
+    },
+    {
+      "cairo5": "ORIGINAL BUILDING POINT\n056e8664-dbec-4326-88b8-fcc6f6b3b168\n5-year WBGT · 20% annual exceedance\nWBGT band Medium · >28–32°C · Assessed\nLongitude 31.24955054 · Latitude 30.05166345\nNative cell 3108615\nOriginal GeoParquet window point · Unclipped polygon\n5-year · selected\n31.87°C\n20-year\n32.46°C\n100-year\n32.89°C",
+      "cairo20": "ORIGINAL BUILDING POINT\n056e8664-dbec-4326-88b8-fcc6f6b3b168\n20-year WBGT · 5% annual exceedance\nWBGT band High · >32°C · Assessed\nLongitude 31.24955054 · Latitude 30.05166345\nNative cell 3108615\nOriginal GeoParquet window point · Unclipped polygon\n5-year\n31.87°C\n20-year · selected\n32.46°C\n100-year\n32.89°C",
+      "loadedPoints": "235"
+    },
+    {
+      "cairoMediumRP20": "0"
+    },
+    {
+      "cairoHighRP20": "235"
+    },
+    {
+      "palestine": "—",
+      "nullTable": "High\n>32°C\n—\n—\nMedium\n>28–32°C\n—\n—\nLow\n>25–28°C\n—\n—\nVery low\n≤25°C\n—\n—\nUnknown\nUnassessed\n—\n—"
+    },
+    {
+      "combinedFilterHash": "http://127.0.0.1:8787/#view=31.24802%2C30.05191%2C8.20&country=EGY&rp=20&hazard=medium_high&metric=share&points=-2",
+      "legend": "20-year · WBGT intensity bands · points and cells\nAll\nMedium + high >28°C\nHigh >32°C\nMedium >28–32°C\nLow >25–28°C\nVery low ≤25°C\nUnknown Unassessed\nSelect a band or table row to filter points. All grid cells remain visible for context. Grey footprints are inspection previews."
+    }
+  ]
+}

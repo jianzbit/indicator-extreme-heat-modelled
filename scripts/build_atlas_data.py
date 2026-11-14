@@ -14,6 +14,7 @@ import rasterio
 import shapely
 
 import global_wbgt
+import return_period_exposure
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'data/atlas-heat-site'
@@ -39,6 +40,7 @@ def main():
                 'assessed':int(r['assessed_buildings']) if total is not None else None,
                 'counts':{c:int(r[c+'_count']) if total is not None else None for c in global_wbgt.CLASSES},'bounds':b,'locator':p})
     heat,reason,meta=global_wbgt.heat_lookup(ROOT/'data/source')
+    rp_grids,rp_countries,rp_global,rp_audit=return_period_exposure.build(heat,reason)
     point_file=ROOT/'results/singapore-map/building-points.parquet';table=pq.read_table(point_file)
     n=len(table);dtype=np.dtype([('id','V16'),('x','<f8'),('y','<f8'),('cell','<i4')])
     assert dtype.itemsize==36
@@ -68,6 +70,8 @@ def main():
         'display_id_aliases':{'SDS':'SSD','PSX':'PSE'},
         'grid':{'width':meta[1][1],'height':meta[1][0],'x':c,'y':f,'dx':a,'dy':e},
         'heat_payload':base64.b64encode(classes).decode(),'reason_payload':base64.b64encode(reasons).decode(),
+        'return_period_payloads':{rp:base64.b64encode(gzip.compress(grid.tobytes(),mtime=0)).decode() for rp,grid in rp_grids.items()},
+        'return_period_country_counts':rp_countries,'return_period_global_counts':rp_global,
         'sgp_payload':base64.b64encode(point_bytes).decode(),'sgp_count':n,
         'sgp_cells':json.loads((ROOT/'results/singapore-map/native-heat-cells.json').read_text()),
         'sgp_basemap':json.loads((ROOT/'results/singapore-map/display-basemap.geojson').read_text()),
@@ -97,7 +101,8 @@ def main():
         'navigation_cities':len(city_rows),'navigation_city_source_sha256':global_wbgt.sha(ROOT/'atlas/vendor/navigation-cities.geojson'),
         'interface_language':'en','basemap_names':'English first, then Latin, then native fallback',
         'basemap_style_source_sha256':global_wbgt.sha(ROOT/'atlas/vendor/basemap-positron.json'),
-        'native_return_level_assets':source_hashes,'scope':'All countries via source-native viewport queries; national totals remain fixed audited aggregates. Official MVT is preview only, not counted. No global rerun.'}
+        'native_return_level_assets':source_hashes,'return_period_audit_sha256':global_wbgt.sha(OUT/'return-period-audit.json'),
+        'scope':'All countries via source-native viewport queries; national return-period counts reaggregate audited native-cell counts. Official MVT is preview only, not counted. No global rerun.'}
     (OUT/'data-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print(json.dumps(audit,indent=2))
 

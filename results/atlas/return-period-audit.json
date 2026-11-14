@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "method": "Exact reaggregation of audited country/native-cell counts; no new building run",
+  "classification": {
+    "high": ">32\u00b0C WBGT",
+    "medium": ">28 to \u226432\u00b0C WBGT",
+    "low": ">25 to \u226428\u00b0C WBGT",
+    "very_low": "\u226425\u00b0C WBGT",
+    "unknown": "Original joint source-quality mask / unassessed point retained"
+  },
+  "qualification": "Exploratory single-return-period intensity bands, not the source composite hazard classes",
+  "source_data_commit": "9479ad87bf902600f091ce802e74e3b849a068e5",
+  "source_country_cell_rows": 1273990,
+  "output_rows": 669,
+  "source_country_cell_sha256": "ec2b6b8a27593917b640a0242a9c5fb74f083a0a8ba89beaddbc78d7b9e84e41",
+  "source_raster_sha256": {
+    "5": "99b9fb8d7643656d919b022b11489cf22902498ede5af95a5e375096ecea4ca2",
+    "20": "c3a1f61fdd5faad47fbfe9da6d23fde19d98d5cb145bc732208fda989d856a9f",
+    "100": "e3e0fd785b00fa36b7064bb35a73c464d73bda973470f465f42201711bf2824a"
+  },
+  "csv_sha256": "ef72453764fa70be376ced2a17a7b671fff9cc139395afcb3e113195de4bd35c",
+  "global_counts": {
+    "5": {
+      "high": 664879818,
+      "medium": 927133629,
+      "low": 560586280,
+      "very_low": 381117793,
+      "unknown": 125092
+    },
+    "20": {
+      "high": 828236443,
+      "medium": 890064973,
+      "low": 514898758,
+      "very_low": 300517346,
+      "unknown": 125092
+    },
+    "100": {
+      "high": 981241798,
+      "medium": 879120329,
+      "low": 426780705,
+      "very_low": 246574688,
+      "unknown": 125092
+    }
+  },
+  "global_total_each_scenario": 2533842612,
+  "national_rows_each_scenario": 195,
+  "null_PSE_retained": true,
+  "unknown_count_each_scenario": 125092,
+  "checks": [
+    "Exact composite reconstruction for every country/class",
+    "Country and global five-band conservation",
+    "Unchanged unknown counts for every country",
+    "Monotonic >25, >28 and >32 exceedance counts for every country",
+    "Composite medium+high equals RP20 >28; composite very_low equals RP100 \u226425",
+    "Strict threshold edge cases",
+    "All 235731 Singapore points agree with every RP aggregate"
+  ],
+  "singapore_point_reaggregation": {
+    "5": {
+      "high": 0,
+      "medium": 233784,
+      "low": 0,
+      "very_low": 0,
+      "unknown": 1947
+    },
+    "20": {
+      "high": 0,
+      "medium": 233784,
+      "low": 0,
+      "very_low": 0,
+      "unknown": 1947
+    },
+    "100": {
+      "high": 0,
+      "medium": 233784,
+      "low": 0,
+      "very_low": 0,
+      "unknown": 1947
+    }
+  }
+}
